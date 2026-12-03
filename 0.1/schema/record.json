@@ -1,0 +1,218 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://amase.io/etalon/0.1/schema/record.json",
+  "title": "ETALON 0.1: record",
+  "description": "One record of a twin: a CloudEvents 1.0 event in JSON.",
+  "type": "object",
+  "properties": {
+    "specversion": {
+      "const": "1.0"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9+.-]*:\\S+$"
+    },
+    "type": {
+      "enum": [
+        "io.amase.etalon.Observation",
+        "io.amase.etalon.Added",
+        "io.amase.etalon.Updated",
+        "io.amase.etalon.Removed",
+        "io.amase.etalon.Signal",
+        "io.amase.etalon.Improvement"
+      ]
+    },
+    "subject": {
+      "type": "string",
+      "minLength": 1
+    },
+    "time": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$"
+    },
+    "data": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "specversion",
+    "id",
+    "source",
+    "type",
+    "subject",
+    "time",
+    "data"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "io.amase.etalon.Observation"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "$ref": "#/$defs/etalon.Observation"
+          }
+        },
+        "required": [
+          "data"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "io.amase.etalon.Added"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "$ref": "#/$defs/etalon.Added"
+          }
+        },
+        "required": [
+          "data"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "io.amase.etalon.Updated"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "$ref": "#/$defs/etalon.Updated"
+          }
+        },
+        "required": [
+          "data"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "io.amase.etalon.Removed"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "$ref": "#/$defs/etalon.Removed"
+          }
+        },
+        "required": [
+          "data"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "io.amase.etalon.Signal"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "$ref": "#/$defs/etalon.Signal"
+          }
+        },
+        "required": [
+          "data"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "io.amase.etalon.Improvement"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "$ref": "#/$defs/etalon.Improvement"
+          }
+        },
+        "required": [
+          "data"
+        ]
+      }
+    }
+  ],
+  "$defs": {
+    "id": {"type":"string","pattern":"^[A-Za-z0-9][A-Za-z0-9._:~-]{0,99}$"},
+    "etalon.Thing.summary": {"description":"One short line that says more than the name.","type":"string"},
+    "etalon.Thing.owner": {"description":"Who is accountable for it.","$ref":"#/$defs/id"},
+    "etalon.Thing.partOf": {"description":"What it is inside of.","$ref":"#/$defs/id"},
+    "etalon.Thing.links": {"description":"Where to read more: a repository, a dashboard, a document.","type":"array","items":{"type":"string","pattern":"^[a-z][a-z0-9+.-]*:\\S+$"},"uniqueItems":true},
+    "etalon.Thing.tags": {"description":"Free words to find it by. A tag never carries meaning a type could carry.","type":"array","items":{"type":"string"},"uniqueItems":true},
+    "etalon.Record.by": {"description":"Who or what caused it.","type":"string"},
+    "etalon.Record.via": {"description":"The tool it went through, for example an AI assistant.","type":"string"},
+    "etalon.Observation.metric": {"description":"What was measured.","type":"string"},
+    "etalon.Observation.value": {"description":"What was seen."},
+    "etalon.Observation.unit": {"description":"In what unit.","type":"string"},
+    "etalon.Change.of": {"description":"What kind of thing the subject is.","enum":["entity","relation","type","twin"]},
+    "etalon.Change.because": {"description":"The id of the decision or record that explains it.","type":"string"},
+    "etalon.Added.after": {"description":"The thing, whole."},
+    "etalon.Updated.before": {"description":"The fields that changed, as they were; a property is written properties.<name>. A field that was absent is left out."},
+    "etalon.Updated.after": {"description":"The same fields, as they are. A field that went is left out."},
+    "etalon.Removed.before": {"description":"The thing as it was, whole."},
+    "etalon.Signal.severity": {"description":"How urgent.","enum":["info","warning","critical"]},
+    "etalon.Signal.message": {"description":"What to know.","type":"string"},
+    "etalon.Signal.drawnFrom": {"description":"The ids of the records it was drawn from.","type":"array","items":{"type":"string"},"uniqueItems":true},
+    "etalon.Improvement.proposal": {"description":"What to change.","type":"string"},
+    "etalon.Improvement.drawnFrom": {"description":"The ids of the records it was learnt from.","type":"array","items":{"type":"string"},"uniqueItems":true},
+    "etalon.Improvement.status": {"description":"Where it stands.","enum":["proposed","accepted","rejected","done"]},
+    "etalon.Thing": {"title":"Thing","description":"Anything that has a name in the enterprise. The root of every type.","type":"object","properties":{"summary":{"$ref":"#/$defs/etalon.Thing.summary"},"owner":{"$ref":"#/$defs/etalon.Thing.owner"},"partOf":{"$ref":"#/$defs/etalon.Thing.partOf"},"links":{"$ref":"#/$defs/etalon.Thing.links"},"tags":{"$ref":"#/$defs/etalon.Thing.tags"}},"additionalProperties":false},
+    "etalon.Record": {"title":"Record","description":"Something that happened to the twin, written once and never edited.","type":"object","properties":{"summary":{"$ref":"#/$defs/etalon.Thing.summary"},"owner":{"$ref":"#/$defs/etalon.Thing.owner"},"partOf":{"$ref":"#/$defs/etalon.Thing.partOf"},"links":{"$ref":"#/$defs/etalon.Thing.links"},"tags":{"$ref":"#/$defs/etalon.Thing.tags"},"by":{"$ref":"#/$defs/etalon.Record.by"},"via":{"$ref":"#/$defs/etalon.Record.via"}},"additionalProperties":false},
+    "etalon.Observation": {"title":"Observation","description":"First order: a fact as it was seen, raw.","type":"object","properties":{"summary":{"$ref":"#/$defs/etalon.Thing.summary"},"owner":{"$ref":"#/$defs/etalon.Thing.owner"},"partOf":{"$ref":"#/$defs/etalon.Thing.partOf"},"links":{"$ref":"#/$defs/etalon.Thing.links"},"tags":{"$ref":"#/$defs/etalon.Thing.tags"},"by":{"$ref":"#/$defs/etalon.Record.by"},"via":{"$ref":"#/$defs/etalon.Record.via"},"metric":{"$ref":"#/$defs/etalon.Observation.metric"},"value":{"$ref":"#/$defs/etalon.Observation.value"},"unit":{"$ref":"#/$defs/etalon.Observation.unit"}},"required":["metric","value"],"additionalProperties":false},
+    "etalon.Change": {"title":"Change","description":"Second order: the move from one state of the twin to the next.","type":"object","properties":{"summary":{"$ref":"#/$defs/etalon.Thing.summary"},"owner":{"$ref":"#/$defs/etalon.Thing.owner"},"partOf":{"$ref":"#/$defs/etalon.Thing.partOf"},"links":{"$ref":"#/$defs/etalon.Thing.links"},"tags":{"$ref":"#/$defs/etalon.Thing.tags"},"by":{"$ref":"#/$defs/etalon.Record.by"},"via":{"$ref":"#/$defs/etalon.Record.via"},"of":{"$ref":"#/$defs/etalon.Change.of"},"because":{"$ref":"#/$defs/etalon.Change.because"}},"required":["of"],"additionalProperties":false},
+    "etalon.Added": {"title":"Added","description":"Something entered the twin.","type":"object","properties":{"summary":{"$ref":"#/$defs/etalon.Thing.summary"},"owner":{"$ref":"#/$defs/etalon.Thing.owner"},"partOf":{"$ref":"#/$defs/etalon.Thing.partOf"},"links":{"$ref":"#/$defs/etalon.Thing.links"},"tags":{"$ref":"#/$defs/etalon.Thing.tags"},"by":{"$ref":"#/$defs/etalon.Record.by"},"via":{"$ref":"#/$defs/etalon.Record.via"},"of":{"$ref":"#/$defs/etalon.Change.of"},"because":{"$ref":"#/$defs/etalon.Change.because"},"after":{"$ref":"#/$defs/etalon.Added.after"}},"required":["of","after"],"additionalProperties":false},
+    "etalon.Updated": {"title":"Updated","description":"Something in the twin changed.","type":"object","properties":{"summary":{"$ref":"#/$defs/etalon.Thing.summary"},"owner":{"$ref":"#/$defs/etalon.Thing.owner"},"partOf":{"$ref":"#/$defs/etalon.Thing.partOf"},"links":{"$ref":"#/$defs/etalon.Thing.links"},"tags":{"$ref":"#/$defs/etalon.Thing.tags"},"by":{"$ref":"#/$defs/etalon.Record.by"},"via":{"$ref":"#/$defs/etalon.Record.via"},"of":{"$ref":"#/$defs/etalon.Change.of"},"because":{"$ref":"#/$defs/etalon.Change.because"},"before":{"$ref":"#/$defs/etalon.Updated.before"},"after":{"$ref":"#/$defs/etalon.Updated.after"}},"required":["of","before","after"],"additionalProperties":false},
+    "etalon.Removed": {"title":"Removed","description":"Something left the twin.","type":"object","properties":{"summary":{"$ref":"#/$defs/etalon.Thing.summary"},"owner":{"$ref":"#/$defs/etalon.Thing.owner"},"partOf":{"$ref":"#/$defs/etalon.Thing.partOf"},"links":{"$ref":"#/$defs/etalon.Thing.links"},"tags":{"$ref":"#/$defs/etalon.Thing.tags"},"by":{"$ref":"#/$defs/etalon.Record.by"},"via":{"$ref":"#/$defs/etalon.Record.via"},"of":{"$ref":"#/$defs/etalon.Change.of"},"because":{"$ref":"#/$defs/etalon.Change.because"},"before":{"$ref":"#/$defs/etalon.Removed.before"}},"required":["of","before"],"additionalProperties":false},
+    "etalon.Signal": {"title":"Signal","description":"Third order: something worth a person's attention, drawn from observations and changes.","type":"object","properties":{"summary":{"$ref":"#/$defs/etalon.Thing.summary"},"owner":{"$ref":"#/$defs/etalon.Thing.owner"},"partOf":{"$ref":"#/$defs/etalon.Thing.partOf"},"links":{"$ref":"#/$defs/etalon.Thing.links"},"tags":{"$ref":"#/$defs/etalon.Thing.tags"},"by":{"$ref":"#/$defs/etalon.Record.by"},"via":{"$ref":"#/$defs/etalon.Record.via"},"severity":{"$ref":"#/$defs/etalon.Signal.severity"},"message":{"$ref":"#/$defs/etalon.Signal.message"},"drawnFrom":{"$ref":"#/$defs/etalon.Signal.drawnFrom"}},"required":["severity","message"],"additionalProperties":false},
+    "etalon.Improvement": {"title":"Improvement","description":"Fourth order: a way for the enterprise to evolve, learnt from the rest.","type":"object","properties":{"summary":{"$ref":"#/$defs/etalon.Thing.summary"},"owner":{"$ref":"#/$defs/etalon.Thing.owner"},"partOf":{"$ref":"#/$defs/etalon.Thing.partOf"},"links":{"$ref":"#/$defs/etalon.Thing.links"},"tags":{"$ref":"#/$defs/etalon.Thing.tags"},"by":{"$ref":"#/$defs/etalon.Record.by"},"via":{"$ref":"#/$defs/etalon.Record.via"},"proposal":{"$ref":"#/$defs/etalon.Improvement.proposal"},"drawnFrom":{"$ref":"#/$defs/etalon.Improvement.drawnFrom"},"status":{"$ref":"#/$defs/etalon.Improvement.status"}},"required":["proposal"],"additionalProperties":false}
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://amase.io/etalon/0.1/schema/vocabulary.json",
+  "etalon": "0.1",
+  "namespace": "insurance",
+  "version": "0.1.0",
+  "name": "Insurance",
+  "description": "An example of a vocabulary that extends the core for one industry.",
+  "types": {
+    "Claim": { "extends": "etalon:Dataset", "label": "Claim", "description": "A request to be paid under a policy, and everything known about it." },
+    "ClaimApi": { "extends": "etalon:Api", "label": "Claim API", "description": "Opens, reads and settles claims.", "properties": { "linesOfBusiness": { "enum": ["motor", "home", "health", "life", "travel", "liability"], "list": true, "required": true, "description": "The kinds of insurance it handles claims for." }, "settlementLimit": { "type": "number", "description": "The largest amount it settles without a person." }, "claims": { "ref": "insurance:Claim", "description": "The claims it gives access to." } } },
+    "ClaimsHandler": { "extends": "etalon:Employee", "label": "Claims handler", "description": "Decides claims." }
+  }
+}

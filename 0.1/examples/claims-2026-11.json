@@ -1,0 +1,28 @@
+{
+  "$schema": "https://amase.io/etalon/0.1/schema/twin.json",
+  "etalon": "0.1",
+  "id": "https://example.com/twins/claims",
+  "name": "Claims at Example Insurance",
+  "uses": ["../vocabularies/insurance.json"],
+  "entities": [
+    { "id": "example-insurance", "type": "etalon:Enterprise", "name": "Example Insurance", "properties": { "country": "LU" } },
+    { "id": "claims-team", "type": "etalon:Team", "name": "Claims team", "properties": { "partOf": "example-insurance" } },
+    { "id": "policyholder", "type": "etalon:Customer", "name": "Policyholder" },
+    { "id": "claims-app", "type": "etalon:Application", "name": "Claims portal", "properties": { "owner": "claims-team", "lifecycle": "live", "technology": "React" } },
+    { "id": "claim-api", "type": "insurance:ClaimApi", "name": "Claim API", "properties": { "owner": "claims-team", "lifecycle": "live", "protocol": "SOAP", "exposure": "internal", "linesOfBusiness": ["motor", "home"] } },
+    { "id": "api-gateway", "type": "etalon:ApiGateway", "name": "API gateway", "properties": { "apis": ["claim-api"] } },
+    { "id": "claims-vm", "type": "etalon:VirtualMachine", "name": "Claims server", "properties": { "lifecycle": "live", "operatingSystem": "Windows Server 2016", "cpu": 8, "memoryGb": 32 } },
+    { "id": "claims-db", "type": "etalon:RelationalDatabase", "name": "Claims database", "properties": { "personalData": true, "classification": "confidential" } },
+    { "id": "report-step", "type": "etalon:Step", "name": "Reports the damage", "properties": { "source": "policyholder", "target": "claims-app" } },
+    { "id": "damage-journey", "type": "etalon:Journey", "name": "My car was hit", "properties": { "traveller": "policyholder", "steps": ["report-step"] } },
+    { "id": "online-claim", "type": "etalon:Feature", "name": "Claim online", "properties": { "class": "main", "priority": "must", "elements": ["claims-app", "claim-api"] } },
+    { "id": "today", "type": "etalon:CurrentStateArchitecture", "name": "Claims today", "properties": { "asOf": "2026-11-30", "elements": ["claims-app", "claim-api", "api-gateway", "claims-vm", "claims-db"] } }
+  ],
+  "relations": [
+    { "id": "r1", "type": "etalon:Uses", "name": "reports a claim", "from": "policyholder", "to": "claims-app" },
+    { "id": "r2", "type": "etalon:Calls", "name": "opens a claim", "from": "claims-app", "to": "api-gateway" },
+    { "id": "r3", "type": "etalon:Calls", "name": "routes", "from": "api-gateway", "to": "claim-api" },
+    { "id": "r4", "type": "etalon:RunsOn", "name": "runs on", "from": "claim-api", "to": "claims-vm" },
+    { "id": "r5", "type": "etalon:Calls", "name": "reads and writes", "from": "claim-api", "to": "claims-db" }
+  ]
+}

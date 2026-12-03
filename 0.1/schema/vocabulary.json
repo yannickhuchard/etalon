@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://amase.io/etalon/0.1/schema/vocabulary.json",
+  "title": "ETALON 0.1: vocabulary",
+  "type": "object",
+  "properties": {
+    "$schema": { "type": "string" },
+    "etalon": { "const": "0.1" },
+    "namespace": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "name": { "type": "string", "minLength": 1 },
+    "description": { "type": "string" },
+    "types": { "type": "object", "propertyNames": { "pattern": "^[A-Z][A-Za-z0-9]*$" }, "additionalProperties": { "$ref": "#/$defs/type" } }
+  },
+  "required": ["etalon", "namespace", "version", "name", "types"],
+  "additionalProperties": false,
+  "$defs": {
+    "type-name": { "type": "string", "pattern": "^[a-z][a-z0-9-]*:[A-Z][A-Za-z0-9]*$" },
+    "type": {
+      "type": "object",
+      "properties": {
+        "extends": { "$ref": "#/$defs/type-name" },
+        "label": { "type": "string", "minLength": 1 },
+        "description": { "type": "string", "minLength": 1 },
+        "abstract": { "type": "boolean" },
+        "from": { "$ref": "#/$defs/type-name" },
+        "to": { "$ref": "#/$defs/type-name" },
+        "properties": { "type": "object", "propertyNames": { "pattern": "^[a-z][A-Za-z0-9]*$" }, "additionalProperties": { "$ref": "#/$defs/property" } }
+      },
+      "required": ["label", "description"],
+      "additionalProperties": false
+    },
+    "property": {
+      "type": "object",
+      "properties": {
+        "type": { "enum": ["string", "integer", "number", "boolean", "date", "datetime", "uri", "any"] },
+        "enum": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "ref": { "$ref": "#/$defs/type-name" },
+        "list": { "type": "boolean" },
+        "required": { "type": "boolean" },
+        "description": { "type": "string", "minLength": 1 }
+      },
+      "required": ["description"],
+      "oneOf": [{ "required": ["type"] }, { "required": ["enum"] }, { "required": ["ref"] }],
+      "additionalProperties": false
+    }
+  }
+}
