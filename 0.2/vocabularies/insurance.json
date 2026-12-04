@@ -1,0 +1,304 @@
+{
+  "etalonFormal": "0.2-formal",
+  "namespace": "ins",
+  "version": "0.2.0",
+  "name": "ETALON Universal Insurance & Reinsurance Vertical",
+  "extendsVocabularies": ["core"],
+  "dimensions": { "base": [], "units": {} },
+  "kinds": {
+    "ins:UnderwritingProduct": {
+      "parent": "core:Offering",
+      "abstract": false,
+      "description": "Insurance or reinsurance underwriting product.",
+      "properties": {
+        "linesOfBusiness": { "enum": ["motor", "home", "health", "life", "travel", "liability", "space", "cyber", "parametric"], "list": true, "required": true, "description": "Supported lines of business." }
+      }
+    },
+    "ins:InsurancePolicy": {
+      "parent": "core:Relator",
+      "abstract": false,
+      "isRelator": true,
+      "description": "Risk transfer contract binding insurer, policyholder, and insured subject.",
+      "properties": {
+        "insurer": { "ref": "core:LegalEntity", "required": true, "description": "Underwriting legal entity." },
+        "policyholder": { "ref": "core:Party", "required": true, "description": "Contracting policyholder." },
+        "insuredObject": { "ref": "core:Continuant", "required": true, "description": "Covered person, vehicle, or facility." },
+        "policyLimit": { "type": "quantity", "dimension": "CCY", "required": true, "description": "Maximum indemnity limit." },
+        "premium": { "type": "quantity", "dimension": "CCY", "required": true, "description": "Written premium." },
+        "oddLinked": { "type": "boolean", "description": "Whether coverage adapts dynamically to an OperationalDesignDomain." }
+      }
+    },
+    "ins:CoverageClause": {
+      "parent": "core:Rule",
+      "abstract": false,
+      "description": "Covered peril or coverage grant clause.",
+      "properties": {
+        "peril": { "type": "string", "required": true, "description": "Covered peril." }
+      }
+    },
+    "ins:ExclusionClause": {
+      "parent": "core:Rule",
+      "abstract": false,
+      "description": "Explicit policy exclusion clause.",
+      "properties": {
+        "excludedCondition": { "type": "string", "required": true, "description": "Excluded condition." }
+      }
+    },
+    "ins:RiskPool": {
+      "parent": "core:EconomicResource",
+      "abstract": false,
+      "description": "Actuarial risk pooling cohort.",
+      "properties": {
+        "scrCoverageRatio": { "type": "quantity", "dimension": "1", "description": "Solvency II SCR coverage ratio." }
+      }
+    },
+    "ins:ActuarialModel": {
+      "parent": "core:InformationEntity",
+      "abstract": false,
+      "description": "Pricing, reserving, or catastrophe model.",
+      "properties": {
+        "ifrs17Method": { "enum": ["BBA", "PAA", "VFA"], "description": "IFRS 17 measurement model." }
+      }
+    },
+    "ins:InsuranceLossEvent": {
+      "parent": "core:Occurrent",
+      "abstract": false,
+      "description": "Real-world insured loss occurrence distinct from any notice or claim dossier.",
+      "properties": {
+        "perilCode": { "type": "string", "required": true, "description": "Standardized peril code." },
+        "lossLocation": { "ref": "core:SpatialFrame", "description": "Spatial or jurisdictional location of loss." },
+        "causeSummary": { "type": "string", "description": "Observed cause summary." }
+      }
+    },
+    "ins:InsuranceClaimNotice": {
+      "parent": "core:Occurrent",
+      "abstract": false,
+      "description": "First Notice of Loss (FNOL) reporting an InsuranceLossEvent before or during policy identification.",
+      "properties": {
+        "lossEventRef": { "ref": "ins:InsuranceLossEvent", "required": true, "description": "Reported insurance loss event." },
+        "notifierRef": { "ref": "core:Party", "required": true, "description": "Reporting party." },
+        "candidatePolicyRef": { "ref": "ins:InsurancePolicy", "description": "Optional candidate insurance policy." },
+        "reportedChannel": { "type": "string", "description": "Intake channel." }
+      }
+    },
+    "ins:InsuranceClaim": {
+      "parent": "core:Occurrent",
+      "abstract": false,
+      "description": "Formal insurance claim dossier linked to an insured policy and optional loss event or notice.",
+      "properties": {
+        "policyRef": { "ref": "ins:InsurancePolicy", "required": true, "description": "Claimed policy." },
+        "claimedAmount": { "type": "quantity", "dimension": "CCY", "required": true, "description": "Claimed payout." },
+        "claimApproved": { "type": "boolean", "description": "Adjudication state." },
+        "lossEventRef": { "ref": "ins:InsuranceLossEvent", "description": "Underlying loss event." },
+        "noticeRef": { "ref": "ins:InsuranceClaimNotice", "description": "Originating FNOL notice." }
+      }
+    },
+    "ins:InsuranceClaimItem": {
+      "parent": "core:EconomicResource",
+      "abstract": false,
+      "description": "Specific claimed damage, liability, bodily injury, or assistance item inside an InsuranceClaim.",
+      "properties": {
+        "claimRef": { "ref": "ins:InsuranceClaim", "required": true, "description": "Parent insurance claim dossier." },
+        "itemCategory": {
+          "enum": ["property-damage", "bodily-injury", "liability", "death-benefit", "av-sensor-hardware", "roadside-assistance"],
+          "required": true,
+          "description": "Claim item classification."
+        },
+        "claimedMinorUnits": { "type": "integer", "required": true, "description": "Claimed amount in safe integer minor currency units (e.g. cents)." },
+        "itemCurrency": { "type": "string", "required": true, "description": "Explicit ISO 4217 currency code." }
+      }
+    },
+    "ins:InsuranceCoverageAssessment": {
+      "parent": "core:EpistemicConstruct",
+      "abstract": false,
+      "description": "Evidence-backed coverage review of an InsuranceClaimItem against a Policy and CoverageClause.",
+      "properties": {
+        "claimItemRef": { "ref": "ins:InsuranceClaimItem", "required": true, "description": "Assessed claim item." },
+        "policyRef": { "ref": "ins:InsurancePolicy", "required": true, "description": "Evaluated insurance policy." },
+        "coverageClauseRef": { "ref": "ins:CoverageClause", "required": true, "description": "Evaluated coverage clause." },
+        "evidenceRefs": { "ref": "core:AssuranceEvidence", "list": true, "required": true, "description": "Supporting verified assurance evidence." },
+        "assessmentConclusion": { "enum": ["covered", "excluded", "undetermined"], "required": true, "description": "Formal assessment conclusion." }
+      }
+    },
+    "ins:InsuranceClaimDecision": {
+      "parent": "core:Decision",
+      "abstract": false,
+      "description": "Motivated claim adjudication decision backed by an InsuranceCoverageAssessment.",
+      "properties": {
+        "claimRef": { "ref": "ins:InsuranceClaim", "required": true, "description": "Adjudicated insurance claim dossier." },
+        "assessmentRef": { "ref": "ins:InsuranceCoverageAssessment", "required": true, "description": "Grounding coverage assessment." },
+        "decisionOutcome": { "enum": ["approved", "rejected", "pending"], "required": true, "description": "Adjudication outcome." },
+        "approvedMinorUnits": { "type": "integer", "required": true, "description": "Authorized indemnity ceiling in minor currency units." },
+        "decisionCurrency": { "type": "string", "required": true, "description": "Explicit ISO 4217 currency code." }
+      }
+    },
+    "ins:InsuranceSettlementAllocation": {
+      "parent": "core:EconomicResource",
+      "abstract": false,
+      "description": "Authorized settlement allocation to a payee capped by an InsuranceClaimDecision.",
+      "properties": {
+        "claimDecisionRef": { "ref": "ins:InsuranceClaimDecision", "required": true, "description": "Authorizing claim decision." },
+        "payeeRef": { "ref": "core:Party", "required": true, "description": "Beneficiary or provider payee." },
+        "allocatedMinorUnits": { "type": "integer", "required": true, "description": "Allocated payout in minor currency units." },
+        "allocationCurrency": { "type": "string", "required": true, "description": "Explicit ISO 4217 currency code." }
+      }
+    },
+    "ins:InsuranceClaimPayment": {
+      "parent": "core:Interaction",
+      "abstract": false,
+      "description": "Executed payment interaction fulfilling an InsuranceSettlementAllocation.",
+      "properties": {
+        "allocationRef": { "ref": "ins:InsuranceSettlementAllocation", "required": true, "description": "Target settlement allocation." },
+        "paidMinorUnits": { "type": "integer", "required": true, "description": "Paid amount in minor currency units." },
+        "paymentCurrency": { "type": "string", "required": true, "description": "Explicit ISO 4217 currency code." }
+      }
+    },
+    "ins:ReserveBucket": {
+      "parent": "core:Ledger",
+      "abstract": false,
+      "description": "Technical reserve ledger (RBNS, IBNR, CSM).",
+      "properties": {
+        "reserveClass": { "enum": ["RBNS", "IBNR", "CSM", "RiskAdjustment"], "required": true, "description": "Actuarial reserve class." },
+        "reserveBalance": { "type": "quantity", "dimension": "CCY", "required": true, "description": "Booked technical reserve." }
+      }
+    },
+    "ins:ReinsuranceTreaty": {
+      "parent": "core:Relator",
+      "abstract": false,
+      "isRelator": true,
+      "description": "Ceded reinsurance agreement between cedent and reinsurer.",
+      "properties": {
+        "cedent": { "ref": "core:LegalEntity", "required": true, "description": "Ceding insurer." },
+        "reinsurer": { "ref": "core:LegalEntity", "required": true, "description": "Assuming reinsurer." },
+        "treatyType": { "enum": ["QuotaShare", "Surplus", "ExcessOfLoss", "CatBond"], "required": true, "description": "Treaty structure." },
+        "cededReserve": { "type": "quantity", "dimension": "CCY", "description": "Ceded technical reserve." }
+      }
+    },
+    "ins:ParametricTrigger": {
+      "parent": "core:Rule",
+      "abstract": false,
+      "description": "Automated oracle threshold triggering parametric settlement.",
+      "properties": {
+        "thresholdMetric": { "type": "string", "required": true, "description": "Oracle metric name." }
+      }
+    },
+    "ins:UnderwritingAppetiteEnvelope": {
+      "parent": "core:OperationalEnvelope",
+      "abstract": false,
+      "description": "PML, peril, and geographic underwriting boundary.",
+      "properties": {
+        "maxPml": { "type": "quantity", "dimension": "CCY", "required": true, "description": "Maximum Probable Maximum Loss." }
+      }
+    },
+    "ins:EmbeddedMarketplace": {
+      "parent": "core:Platform",
+      "abstract": false,
+      "description": "Insurance-as-a-Service platform exposing embedded product discovery, underwriting, claims, and third-party assistance.",
+      "properties": {
+        "discoveryApi": { "ref": "core:Api", "description": "Public or partner IaaS discovery API." },
+        "supportedVerticals": { "type": "string", "list": true, "description": "Supported vertical namespaces." }
+      }
+    },
+    "ins:AssistanceService": {
+      "parent": "core:Offering",
+      "abstract": false,
+      "description": "Third-party roadside, AV recovery, replacement mobility, or medical assistance offering.",
+      "properties": {
+        "assistanceKind": {
+          "enum": ["roadside-towing", "av-recovery-towing", "passenger-replacement-mobility", "remote-tele-diagnostics", "medical", "legal"],
+          "required": true,
+          "description": "Assistance service category."
+        },
+        "slaSeconds": { "type": "quantity", "dimension": "s", "description": "Contracted dispatch SLA duration." }
+      }
+    },
+    "ins:AssistanceDispatch": {
+      "parent": "core:Execution",
+      "abstract": false,
+      "description": "Third-party assistance intervention triggered for an active insurance claim.",
+      "properties": {
+        "claimRef": { "ref": "ins:InsuranceClaim", "required": true, "description": "Linked insurance claim." },
+        "assistanceServiceRef": { "ref": "ins:AssistanceService", "required": true, "description": "Dispatched assistance offering." },
+        "providerRef": { "ref": "core:LegalEntity", "required": true, "description": "Third-party assistance provider legal entity." },
+        "assistedAssetRef": { "ref": "core:Continuant", "required": true, "description": "Assisted vehicle or person." },
+        "dispatchCost": { "type": "quantity", "dimension": "CCY", "required": true, "description": "Settled intervention cost." }
+      }
+    }
+  },
+  "roles": {
+    "ins:ClaimsHandler": {
+      "category": "role",
+      "parent": "core:Employee",
+      "allowedKinds": ["core:NaturalAgent"],
+      "groundedByRelators": ["core:Employment"]
+    },
+    "ins:Underwriter": {
+      "category": "role",
+      "parent": "core:Employee",
+      "allowedKinds": ["core:NaturalAgent"],
+      "groundedByRelators": ["core:Employment"]
+    },
+    "ins:AssistanceProvider": {
+      "category": "role",
+      "parent": "core:Supplier",
+      "allowedKinds": ["core:LegalEntity"],
+      "groundedByRelators": ["core:Contract"]
+    }
+  },
+  "invariants": [
+    "actuarial-reserve-conservation",
+    "solvency-ii-scr",
+    "claim-coverage-consistency"
+  ],
+  "lexicon": [
+    { "concept": "ins:UnderwritingProduct", "lang": "en", "form": "embedded insurance product", "relation": "preferredLabel" },
+    { "concept": "ins:UnderwritingProduct", "lang": "en", "form": "insurance-as-a-service product", "relation": "exactSynonym" },
+    { "concept": "ins:UnderwritingProduct", "lang": "fr", "form": "produit d'assurance embarquée", "relation": "preferredLabel" },
+    { "concept": "ins:UnderwritingProduct", "lang": "fr", "form": "assurance embarquée flotte autonome", "relation": "exactSynonym" },
+    { "concept": "ins:UnderwritingProduct", "lang": "de", "form": "Eingebettetes Versicherungsprodukt", "relation": "preferredLabel" },
+    { "concept": "ins:UnderwritingProduct", "lang": "de", "form": "Eingebettete Flottenversicherung", "relation": "exactSynonym" },
+    { "concept": "ins:UnderwritingProduct", "lang": "es", "form": "producto de seguro embebido", "relation": "preferredLabel" },
+    { "concept": "ins:UnderwritingProduct", "lang": "ja", "form": "組込型保険商品", "relation": "preferredLabel" },
+    { "concept": "ins:InsurancePolicy", "lang": "en", "form": "insurance policy", "relation": "preferredLabel" },
+    { "concept": "ins:InsurancePolicy", "lang": "en", "form": "policy", "relation": "exactSynonym", "scope": { "vertical": "ins" } },
+    { "concept": "ins:InsurancePolicy", "lang": "fr", "form": "police d'assurance", "relation": "preferredLabel" },
+    { "concept": "ins:InsurancePolicy", "lang": "fr", "form": "contrat d'assurance", "relation": "exactSynonym" },
+    { "concept": "ins:InsurancePolicy", "lang": "fr", "form": "police", "relation": "altSynonym", "scope": { "vertical": "ins" } },
+    { "concept": "ins:InsurancePolicy", "lang": "de", "form": "Versicherungspolice", "relation": "preferredLabel" },
+    { "concept": "ins:InsurancePolicy", "lang": "es", "form": "póliza de seguro", "relation": "preferredLabel" },
+    { "concept": "ins:InsurancePolicy", "lang": "ja", "form": "保険証券", "relation": "preferredLabel" },
+    { "concept": "ins:InsuranceLossEvent", "lang": "en", "form": "insurance loss event", "relation": "preferredLabel" },
+    { "concept": "ins:InsuranceLossEvent", "lang": "fr", "form": "événement dommageable", "relation": "preferredLabel" },
+    { "concept": "ins:InsuranceLossEvent", "lang": "de", "form": "Schadenereignis", "relation": "preferredLabel" },
+    { "concept": "ins:InsuranceClaimNotice", "lang": "en", "form": "insurance claim notice", "relation": "preferredLabel" },
+    { "concept": "ins:InsuranceClaimNotice", "lang": "en", "form": "loss notice", "relation": "exactSynonym" },
+    { "concept": "ins:InsuranceClaimNotice", "lang": "fr", "form": "déclaration de sinistre", "relation": "preferredLabel" },
+    { "concept": "ins:InsuranceClaimNotice", "lang": "de", "form": "Schadensmeldung", "relation": "preferredLabel" },
+    { "concept": "ins:InsuranceClaimNotice", "lang": "es", "form": "aviso de siniestro", "relation": "preferredLabel" },
+    { "concept": "ins:InsuranceClaimNotice", "lang": "ja", "form": "事故通知", "relation": "preferredLabel" },
+    { "concept": "ins:InsuranceClaim", "lang": "en", "form": "insurance claim", "relation": "preferredLabel" },
+    { "concept": "ins:InsuranceClaim", "lang": "en", "form": "claim", "relation": "altSynonym", "scope": { "vertical": "ins" } },
+    { "concept": "ins:InsuranceClaim", "lang": "fr", "form": "sinistre", "relation": "preferredLabel" },
+    { "concept": "ins:InsuranceClaim", "lang": "fr", "form": "dossier de sinistre", "relation": "exactSynonym" },
+    { "concept": "ins:InsuranceClaim", "lang": "de", "form": "Schadenfall", "relation": "preferredLabel" },
+    { "concept": "ins:InsuranceClaim", "lang": "es", "form": "siniestro", "relation": "preferredLabel" },
+    { "concept": "ins:InsuranceClaim", "lang": "ja", "form": "保険金請求", "relation": "preferredLabel" },
+    { "concept": "ins:ReserveBucket", "lang": "en", "form": "technical reserve", "relation": "preferredLabel" },
+    { "concept": "ins:ReserveBucket", "lang": "fr", "form": "provision technique", "relation": "preferredLabel" },
+    { "concept": "ins:ReserveBucket", "lang": "fr", "form": "provision", "relation": "altSynonym", "scope": { "vertical": "ins" } },
+    { "concept": "ins:ReserveBucket", "lang": "de", "form": "Deckungsrückstellung", "relation": "preferredLabel" },
+    { "concept": "ins:ReserveBucket", "lang": "es", "form": "reserva técnica", "relation": "preferredLabel" },
+    { "concept": "ins:ReserveBucket", "lang": "ja", "form": "責任準備金", "relation": "preferredLabel" },
+    { "concept": "ins:AssistanceService", "lang": "en", "form": "roadside assistance", "relation": "preferredLabel" },
+    { "concept": "ins:AssistanceService", "lang": "en", "form": "AV roadside assistance", "relation": "exactSynonym" },
+    { "concept": "ins:AssistanceService", "lang": "fr", "form": "assistance dépannage", "relation": "preferredLabel" },
+    { "concept": "ins:AssistanceService", "lang": "fr", "form": "dépannage véhicule autonome", "relation": "exactSynonym" },
+    { "concept": "ins:AssistanceService", "lang": "de", "form": "Pannenhilfe", "relation": "preferredLabel" },
+    { "concept": "ins:AssistanceService", "lang": "es", "form": "asistencia en carretera", "relation": "preferredLabel" },
+    { "concept": "ins:AssistanceService", "lang": "ja", "form": "ロードアシスタンス", "relation": "preferredLabel" },
+    { "concept": "ins:AssistanceDispatch", "lang": "en", "form": "assistance dispatch", "relation": "preferredLabel" },
+    { "concept": "ins:AssistanceDispatch", "lang": "fr", "form": "intervention d'assistance", "relation": "preferredLabel" },
+    { "concept": "ins:AssistanceDispatch", "lang": "de", "form": "Hilfseinsatz", "relation": "preferredLabel" },
+    { "concept": "ins:AssistanceDispatch", "lang": "es", "form": "despacho de asistencia", "relation": "preferredLabel" }
+  ]
+}

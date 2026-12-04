@@ -1,0 +1,536 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://amase.io/etalon/0.2-formal/schema/twin.schema.json",
+  "title": "ETALON Formal Core Twin Snapshot Schema (Draft 0.2-formal)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "etalonFormal",
+    "twinId",
+    "name",
+    "world",
+    "asOfValid",
+    "asOfTx",
+    "uses",
+    "entities",
+    "relators"
+  ],
+  "$defs": {
+    "CanonicalId": {
+      "type": "string",
+      "pattern": "^urn:etalon:id:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+    },
+    "EpistemicMode": {
+      "enum": [
+        "Observed",
+        "Declared",
+        "Inferred",
+        "Planned",
+        "Assumed"
+      ]
+    },
+    "DimensionalQuantity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "unit"
+      ],
+      "properties": {
+        "value": {
+          "type": "number"
+        },
+        "unit": {
+          "enum": [
+            "1",
+            "A",
+            "EUR",
+            "GB",
+            "GiB",
+            "Hz",
+            "J",
+            "K",
+            "MVAr",
+            "MW",
+            "MWh",
+            "USD",
+            "V",
+            "VAr",
+            "W",
+            "Wh",
+            "bit",
+            "bit/s",
+            "dB",
+            "dBW",
+            "deg",
+            "gCO2e/kWh",
+            "kW",
+            "kg",
+            "kgCO2e",
+            "km",
+            "m",
+            "m/s",
+            "mm",
+            "mm/h",
+            "ms",
+            "ops",
+            "p.u.",
+            "rad",
+            "s",
+            "tok"
+          ]
+        },
+        "mode": {
+          "$ref": "#/$defs/EpistemicMode"
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "prov": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "Interval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "start"
+      ],
+      "properties": {
+        "start": {
+          "type": "string",
+          "minLength": 1
+        },
+        "end": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "EntityInstance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "properties"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/CanonicalId"
+        },
+        "kind": {
+          "enum": [
+            "aut:AutonomousVehicle",
+            "aut:AutonomyStack",
+            "aut:ByWireActuator",
+            "aut:DisengagementEvent",
+            "aut:HdMap",
+            "aut:OperationalDesignDomain",
+            "aut:OtaCampaign",
+            "aut:PerceptionSensor",
+            "aut:SafetyMonitor",
+            "aut:TripExecution",
+            "aut:V2xChannel",
+            "aut:VehicleFleet",
+            "aut:VehiclePlatform",
+            "aut:ZoneController",
+            "bnk:BankAccount",
+            "bnk:ClearingHouse",
+            "bnk:CollateralPool",
+            "bnk:CoreBankingLedger",
+            "bnk:FinancialInstrument",
+            "bnk:KycDossier",
+            "bnk:PaymentInstruction",
+            "bnk:PaymentRail",
+            "bnk:RiskAppetiteEnvelope",
+            "bnk:SanctionsScreeningService",
+            "bnk:SettlementEvent",
+            "core:AcquisitionEvent",
+            "core:Actuator",
+            "core:AiAgent",
+            "core:Api",
+            "core:Application",
+            "core:Architecture",
+            "core:AssuranceEvidence",
+            "core:Budget",
+            "core:BusinessUnit",
+            "core:Cache",
+            "core:Capability",
+            "core:Change",
+            "core:ChangeEndeavor",
+            "core:ComputeNode",
+            "core:ConservationInvariant",
+            "core:Consortium",
+            "core:Container",
+            "core:ControlLoop",
+            "core:CostCenter",
+            "core:Database",
+            "core:DatasetSeries",
+            "core:Decision",
+            "core:DivisionEvent",
+            "core:DomainConcept",
+            "core:EmbeddedFirmware",
+            "core:EnergyAsset",
+            "core:EnterpriseGroup",
+            "core:Equipment",
+            "core:EvolutionTrajectory",
+            "core:Execution",
+            "core:Facility",
+            "core:FinancialAccount",
+            "core:GovernanceBoard",
+            "core:Hazard",
+            "core:Improvement",
+            "core:Incident",
+            "core:IntellectualProperty",
+            "core:Interaction",
+            "core:JointVentureEvent",
+            "core:KnowledgeArtifact",
+            "core:KnowledgeBase",
+            "core:Ledger",
+            "core:LegalEntity",
+            "core:LegalJurisdiction",
+            "core:McpServer",
+            "core:Memory",
+            "core:MergerEvent",
+            "core:MinimalRiskCondition",
+            "core:ModelRuntime",
+            "core:ModelWeights",
+            "core:NaturalAgent",
+            "core:Network",
+            "core:NetworkNode",
+            "core:ObjectStorage",
+            "core:Observation",
+            "core:Offering",
+            "core:OperationalEnvelope",
+            "core:OrbitalFrame",
+            "core:Orchestrator",
+            "core:Pipeline",
+            "core:Platform",
+            "core:Port",
+            "core:ProcessSpec",
+            "core:Prompt",
+            "core:Risk",
+            "core:Rule",
+            "core:SafetyCase",
+            "core:Schema",
+            "core:Sdk",
+            "core:Sensor",
+            "core:Service",
+            "core:Signal",
+            "core:Skill",
+            "core:SourceCode",
+            "core:Stream",
+            "core:SystemicDebt",
+            "core:Team",
+            "core:TeleologicalGoal",
+            "core:TerrestrialLocation",
+            "core:TopologicalFrame",
+            "core:UserInterface",
+            "core:VehicleOrCraft",
+            "core:VirtualMachine",
+            "core:Vulnerability",
+            "core:Waiver",
+            "core:Zone",
+            "ins:ActuarialModel",
+            "ins:AssistanceDispatch",
+            "ins:AssistanceService",
+            "ins:CoverageClause",
+            "ins:EmbeddedMarketplace",
+            "ins:ExclusionClause",
+            "ins:InsuranceClaim",
+            "ins:InsuranceClaimDecision",
+            "ins:InsuranceClaimItem",
+            "ins:InsuranceClaimNotice",
+            "ins:InsuranceClaimPayment",
+            "ins:InsuranceCoverageAssessment",
+            "ins:InsuranceLossEvent",
+            "ins:InsuranceSettlementAllocation",
+            "ins:ParametricTrigger",
+            "ins:ReserveBucket",
+            "ins:RiskPool",
+            "ins:UnderwritingAppetiteEnvelope",
+            "ins:UnderwritingProduct",
+            "pwr:BatteryStorageSystem",
+            "pwr:Busbar",
+            "pwr:DerAggregator",
+            "pwr:EnergyDispatch",
+            "pwr:FeederLine",
+            "pwr:GenerationUnit",
+            "pwr:GridStabilityEnvelope",
+            "pwr:PowerPlant",
+            "pwr:ScadaController",
+            "pwr:SmartMeter",
+            "pwr:Substation",
+            "pwr:Transformer",
+            "spc:ConjunctionAssessment",
+            "spc:Constellation",
+            "spc:ContactWindow",
+            "spc:FlightAndLinkEnvelope",
+            "spc:GroundStation",
+            "spc:LaunchVehicle",
+            "spc:MissionControlCenter",
+            "spc:OrbitalManeuver",
+            "spc:Payload",
+            "spc:SpaceSubsystem",
+            "spc:Spacecraft"
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "properties": {
+          "type": "object"
+        },
+        "traits": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "aut:RemoteTaxiDriver",
+              "core:Customer",
+              "core:Employee",
+              "core:ExportControlled",
+              "core:GridOperator",
+              "core:HumanInTheLoop",
+              "core:Insured",
+              "core:LifecyclePhase",
+              "core:MissionOperator",
+              "core:Partner",
+              "core:Policyholder",
+              "core:Regulator",
+              "core:SafetyCritical",
+              "core:SecurityBoundary",
+              "core:Supplier",
+              "core:VehicleMode",
+              "ins:AssistanceProvider",
+              "ins:ClaimsHandler",
+              "ins:Underwriter"
+            ]
+          }
+        },
+        "phase": {
+          "type": "string"
+        }
+      }
+    },
+    "RelatorInstance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "participants",
+        "properties"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/CanonicalId"
+        },
+        "kind": {
+          "enum": [
+            "aut:RemoteAssistanceSession",
+            "bnk:CreditFacility",
+            "bnk:CustodyMandate",
+            "core:ClonedFrom",
+            "core:Contract",
+            "core:CorporateControlRelator",
+            "core:DataFlowBinding",
+            "core:Delegation",
+            "core:DeploymentBinding",
+            "core:Employment",
+            "core:IdentityEquivalence",
+            "core:LexicalAlignment",
+            "core:Ownership",
+            "core:PhysicalLink",
+            "core:ProtectionBinding",
+            "core:RealisationBinding",
+            "core:ServiceBinding",
+            "core:SuccessionRelator",
+            "core:TransitionServiceAgreement",
+            "ins:InsurancePolicy",
+            "ins:ReinsuranceTreaty",
+            "pwr:GridConnection",
+            "pwr:PowerPurchaseAgreement",
+            "spc:RfLinkBinding"
+          ]
+        },
+        "participants": {
+          "type": "object",
+          "minProperties": 2,
+          "additionalProperties": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/CanonicalId"
+              },
+              {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "$ref": "#/$defs/CanonicalId"
+                }
+              }
+            ]
+          }
+        },
+        "properties": {
+          "type": "object"
+        }
+      }
+    },
+    "RoleAssertion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "entityId",
+        "role",
+        "groundedBy"
+      ],
+      "properties": {
+        "entityId": {
+          "$ref": "#/$defs/CanonicalId"
+        },
+        "role": {
+          "enum": [
+            "aut:RemoteTaxiDriver",
+            "core:Customer",
+            "core:Employee",
+            "core:ExportControlled",
+            "core:GridOperator",
+            "core:HumanInTheLoop",
+            "core:Insured",
+            "core:LifecyclePhase",
+            "core:MissionOperator",
+            "core:Partner",
+            "core:Policyholder",
+            "core:Regulator",
+            "core:SafetyCritical",
+            "core:SecurityBoundary",
+            "core:Supplier",
+            "core:VehicleMode",
+            "ins:AssistanceProvider",
+            "ins:ClaimsHandler",
+            "ins:Underwriter"
+          ]
+        },
+        "groundedBy": {
+          "$ref": "#/$defs/CanonicalId"
+        },
+        "validInterval": {
+          "$ref": "#/$defs/Interval"
+        }
+      }
+    },
+    "WaiverRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "ruleId",
+        "targetIds",
+        "until",
+        "approvedBy",
+        "riskId"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/CanonicalId"
+        },
+        "ruleId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "targetIds": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/CanonicalId"
+          }
+        },
+        "until": {
+          "type": "string",
+          "minLength": 1
+        },
+        "approvedBy": {
+          "$ref": "#/$defs/CanonicalId"
+        },
+        "riskId": {
+          "$ref": "#/$defs/CanonicalId"
+        }
+      }
+    }
+  },
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "etalonFormal": {
+      "const": "0.2-formal"
+    },
+    "twinId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9+.-]*:\\S+$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "world": {
+      "type": "string",
+      "minLength": 1
+    },
+    "asOfValid": {
+      "type": "string",
+      "minLength": 1
+    },
+    "asOfTx": {
+      "type": "string",
+      "minLength": 1
+    },
+    "uses": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]*$"
+      }
+    },
+    "entities": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/EntityInstance"
+      }
+    },
+    "relators": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/RelatorInstance"
+      }
+    },
+    "roles": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/RoleAssertion"
+      }
+    },
+    "waivers": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/WaiverRecord"
+      }
+    },
+    "signals": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    }
+  }
+}

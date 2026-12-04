@@ -1,0 +1,145 @@
+{
+  "etalonFormal": "0.2-formal",
+  "namespace": "pwr",
+  "version": "0.2.0",
+  "name": "ETALON Power & Utilities Vertical",
+  "extendsVocabularies": ["core"],
+  "dimensions": { "base": [], "units": {} },
+  "kinds": {
+    "pwr:GenerationUnit": {
+      "parent": "core:EnergyAsset",
+      "abstract": false,
+      "description": "Thermal, nuclear, hydro, wind, or solar generation unit.",
+      "properties": {
+        "fuelSource": { "enum": ["solar", "wind", "hydro", "nuclear", "gas", "geothermal", "other"], "required": true, "description": "Primary energy source." },
+        "activePowerOutput": { "type": "quantity", "dimension": "W", "description": "Current active power generation." }
+      }
+    },
+    "pwr:PowerPlant": {
+      "parent": "core:Facility",
+      "abstract": false,
+      "description": "Power generation station.",
+      "properties": {
+        "nameplateCapacity": { "type": "quantity", "dimension": "W", "required": true, "description": "Total plant capacity." }
+      }
+    },
+    "pwr:Substation": {
+      "parent": "core:Facility",
+      "abstract": false,
+      "description": "Transmission or distribution substation enforcing Kirchhoff nodal balance.",
+      "properties": {
+        "nominalVoltage": { "type": "quantity", "dimension": "V", "required": true, "description": "Nominal bus voltage." },
+        "gridFrequency": { "type": "quantity", "dimension": "Hz", "description": "Measured grid frequency." },
+        "busGenPower": { "type": "quantity", "dimension": "W", "description": "Total incoming power at bus." },
+        "busLoadPower": { "type": "quantity", "dimension": "W", "description": "Total outgoing load power at bus." },
+        "busLossPower": { "type": "quantity", "dimension": "W", "description": "Technical line/transformer losses." }
+      }
+    },
+    "pwr:Transformer": {
+      "parent": "core:EnergyAsset",
+      "abstract": false,
+      "description": "Voltage step-up or step-down transformer.",
+      "properties": {
+        "primaryVoltage": { "type": "quantity", "dimension": "V", "required": true, "description": "Primary winding voltage." },
+        "secondaryVoltage": { "type": "quantity", "dimension": "V", "required": true, "description": "Secondary winding voltage." }
+      }
+    },
+    "pwr:Busbar": {
+      "parent": "core:EnergyAsset",
+      "abstract": false,
+      "description": "Electrical busbar node.",
+      "properties": {
+        "busVoltagePu": { "type": "quantity", "dimension": "1", "description": "Per-unit voltage." }
+      }
+    },
+    "pwr:FeederLine": {
+      "parent": "core:EnergyAsset",
+      "abstract": false,
+      "description": "Transmission or distribution power line.",
+      "properties": {
+        "thermalLimit": { "type": "quantity", "dimension": "A", "required": true, "description": "Maximum thermal ampacity." }
+      }
+    },
+    "pwr:BatteryStorageSystem": {
+      "parent": "core:EnergyAsset",
+      "abstract": false,
+      "description": "Grid-scale or distributed Battery Energy Storage System (BESS).",
+      "properties": {
+        "stateOfCharge": { "type": "quantity", "dimension": "1", "description": "Normalized SoC [0,1]." }
+      }
+    },
+    "pwr:SmartMeter": {
+      "parent": "core:Sensor",
+      "abstract": false,
+      "description": "Bi-directional smart revenue meter.",
+      "properties": {
+        "meterProtocol": { "type": "string", "description": "DLMS/COSEM or IEC protocol." }
+      }
+    },
+    "pwr:DerAggregator": {
+      "parent": "core:Service",
+      "abstract": false,
+      "description": "Distributed Energy Resource and V2G dispatch aggregator.",
+      "properties": {
+        "managedCapacity": { "type": "quantity", "dimension": "W", "description": "Aggregated flexible capacity." }
+      }
+    },
+    "pwr:ScadaController": {
+      "parent": "core:ComputeNode",
+      "abstract": false,
+      "description": "OT/ICS substation SCADA or RTU controller.",
+      "properties": {
+        "purdueLevel": { "type": "integer", "required": true, "description": "IEC 62443 / Purdue model level (0-2)." }
+      }
+    },
+    "pwr:PowerPurchaseAgreement": {
+      "parent": "core:Relator",
+      "abstract": false,
+      "isRelator": true,
+      "description": "Long-term electricity supply contract.",
+      "properties": {
+        "seller": { "ref": "core:Party", "required": true, "description": "Power producer." },
+        "buyer": { "ref": "core:Party", "required": true, "description": "Offtaker." },
+        "contractedPower": { "type": "quantity", "dimension": "W", "required": true, "description": "Contracted capacity." }
+      }
+    },
+    "pwr:GridConnection": {
+      "parent": "core:Relator",
+      "abstract": false,
+      "isRelator": true,
+      "description": "Physical grid interconnection binding an asset or V2G fleet to a substation.",
+      "properties": {
+        "asset": { "ref": "core:PhysicalArtifact", "required": true, "description": "Connected asset or vehicle." },
+        "substation": { "ref": "pwr:Substation", "required": true, "description": "Target substation." },
+        "bidirectional": { "type": "boolean", "required": true, "description": "Supports V2G / export power flow." }
+      }
+    },
+    "pwr:EnergyDispatch": {
+      "parent": "core:Interaction",
+      "abstract": false,
+      "description": "Active or reactive power dispatch interval.",
+      "properties": {
+        "dispatchedPower": { "type": "quantity", "dimension": "W", "required": true, "description": "Dispatched power." }
+      }
+    },
+    "pwr:GridStabilityEnvelope": {
+      "parent": "core:OperationalEnvelope",
+      "abstract": false,
+      "description": "Frequency, nodal voltage, and N-1 thermal stability envelope.",
+      "properties": {
+        "nominalHz": { "type": "quantity", "dimension": "Hz", "required": true, "description": "Nominal synchronous frequency (50 or 60 Hz)." }
+      }
+    }
+  },
+  "roles": {},
+  "invariants": [
+    "kirchhoff-nodal-balance",
+    "ot-it-dmz-isolation",
+    "grid-stability-envelope"
+  ],
+  "lexicon": [
+    { "concept": "pwr:Substation", "lang": "en", "form": "substation", "relation": "preferredLabel" },
+    { "concept": "pwr:Substation", "lang": "fr", "form": "poste électrique", "relation": "preferredLabel" },
+    { "concept": "pwr:Substation", "lang": "de", "form": "Umspannwerk", "relation": "preferredLabel" }
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "scenario": "Example Insurance Acquisition, Merger Coequalizer, and Example LifeCo Division",
+  "twinA_exampleInsurance": {
+    "etalonFormal": "0.2-formal",
+    "twinId": "urn:etalon:twin:example-insurance",
+    "name": "Example Insurance P&C",
+    "world": "actual",
+    "asOfValid": "2026-12-04T00:00:00Z",
+    "asOfTx": "2026-12-04T00:00:00Z",
+    "uses": ["core", "ins"],
+    "entities": [
+      {
+        "id": "urn:etalon:id:019c8e10-0001-7000-8000-000000000001",
+        "kind": "core:LegalEntity",
+        "name": "Example Insurance P&C SA",
+        "properties": {
+          "registrationId": "FR-RCS-8841200",
+          "country": "FR"
+        }
+      },
+      {
+        "id": "urn:etalon:id:019c8e10-0002-7000-8000-000000000002",
+        "kind": "core:Api",
+        "name": "claim-api",
+        "properties": {
+          "protocol": "REST",
+          "exposure": "partner",
+          "monthlyCost": { "value": 4200, "unit": "EUR", "mode": "Observed", "confidence": 0.99 }
+        }
+      },
+      {
+        "id": "urn:etalon:id:019c8e10-0003-7000-8000-000000000003",
+        "kind": "core:Database",
+        "name": "claims-db",
+        "properties": {
+          "dbEngine": "PostgreSQL",
+          "dataModel": "relational",
+          "storageCapacity": { "value": 500, "unit": "GiB", "mode": "Declared", "confidence": 1.0 }
+        }
+      },
+      {
+        "id": "urn:etalon:id:019c8e10-0004-7000-8000-000000000004",
+        "kind": "core:Service",
+        "name": "ex-sso-idp",
+        "traits": ["core:SecurityBoundary"],
+        "properties": {
+          "runtimeClass": "stateless"
+        }
+      },
+      {
+        "id": "urn:etalon:id:019c8e10-0005-7000-8000-000000000005",
+        "kind": "ins:ReserveBucket",
+        "name": "Example RBNS Reserve",
+        "properties": {
+          "ledgerKind": "actuarial",
+          "reserveClass": "RBNS",
+          "reserveBalance": { "value": 120000000, "unit": "EUR", "mode": "Declared", "confidence": 1.0 }
+        }
+      },
+      {
+        "id": "urn:etalon:id:019c8e00-9999-7000-8000-000000009999",
+        "kind": "core:LegalEntity",
+        "name": "Global Re SA",
+        "properties": {
+          "registrationId": "CH-CHE-991002",
+          "country": "CH"
+        }
+      },
+      {
+        "id": "urn:etalon:id:019c8e10-0101-7000-8000-000000000101",
+        "kind": "core:Api",
+        "name": "intake-gateway-ex",
+        "properties": {
+          "protocol": "REST",
+          "exposure": "public"
+        }
+      }
+    ],
+    "relators": [
+      {
+        "id": "urn:etalon:id:019c8e10-1001-7000-8000-000000001001",
+        "kind": "core:Ownership",
+        "participants": {
+          "ownerParty": "urn:etalon:id:019c8e10-0001-7000-8000-000000000001",
+          "asset": "urn:etalon:id:019c8e10-0002-7000-8000-000000000002"
+        },
+        "properties": {
+          "effectiveInterval": { "start": "2026-01-01T00:00:00Z", "end": null },
+          "relatorStatus": "active"
+        }
+      }
+    ]
+  },
+  "twinB_heliosMobility": {
+    "etalonFormal": "0.2-formal",
+    "twinId": "urn:etalon:twin:helios-mobility",
+    "name": "Helios Mobility Insure",
+    "world": "actual",
+    "asOfValid": "2026-12-04T00:00:00Z",
+    "asOfTx": "2026-12-04T00:00:00Z",
+    "uses": ["core", "ins"],
+    "entities": [
+      {
+        "id": "urn:etalon:id:019c8e20-0001-7000-8000-000000000001",
+        "kind": "core:LegalEntity",
+        "name": "Helios Mobility Insure GmbH",
+        "properties": {
+          "registrationId": "DE-HRB-441092",
+          "country": "DE"
+        }
+      },
+      {
+        "id": "urn:etalon:id:019c8e20-0002-7000-8000-000000000005",
+        "kind": "ins:ReserveBucket",
+        "name": "Helios RBNS Reserve",
+        "properties": {
+          "ledgerKind": "actuarial",
+          "reserveClass": "RBNS",
+          "reserveBalance": { "value": 45000000, "unit": "EUR", "mode": "Declared", "confidence": 1.0 }
+        }
+      },
+      {
+        "id": "urn:etalon:id:019c8e00-9999-7000-8000-000000009999",
+        "kind": "core:LegalEntity",
+        "name": "Global Re SA",
+        "properties": {
+          "registrationId": "CH-CHE-991002",
+          "country": "CH"
+        }
+      },
+      {
+        "id": "urn:etalon:id:019c8e20-0202-7000-8000-000000000202",
+        "kind": "core:Api",
+        "name": "intake-gateway-helios",
+        "properties": {
+          "protocol": "REST",
+          "exposure": "public"
+        }
+      }
+    ],
+    "relators": []
+  },
+  "mergerMetadata": {
+    "mergerEventId": "urn:etalon:id:019c9000-0001-7000-8000-000000000001",
+    "successorEntity": {
+      "id": "urn:etalon:id:019c9000-0002-7000-8000-000000000002",
+      "kind": "core:LegalEntity",
+      "name": "Example Merged Insurance SE",
+      "properties": {
+        "registrationId": "EU-SE-990123",
+        "country": "FR"
+      }
+    },
+    "predecessorIds": [
+      "urn:etalon:id:019c8e10-0001-7000-8000-000000000001",
+      "urn:etalon:id:019c8e20-0001-7000-8000-000000000001"
+    ],
+    "effectiveAt": "2027-09-01T00:00:00Z",
+    "recordedAt": "2027-09-01T00:00:00Z",
+    "deduplications": [
+      {
+        "relatorId": "urn:etalon:id:019c9000-0003-7000-8000-000000000003",
+        "canonicalId": "urn:etalon:id:019c8e10-0101-7000-8000-000000000101",
+        "duplicateId": "urn:etalon:id:019c8e20-0202-7000-8000-000000000202"
+      }
+    ],
+    "intercompanyEliminationEur": 5000000
+  }
+}

@@ -1,0 +1,622 @@
+{
+  "generatedAt": "2026-12-04T11:30:05Z",
+  "twinId": "urn:etalon:twin:eurocover-embedded-iaas",
+  "snapshotsCount": 7,
+  "commitsCount": 6,
+  "finalEntityCount": 56,
+  "finalRelatorCount": 13,
+  "finalRoleCount": 7,
+  "groupoidUndoExactMatch": true,
+  "multilingualEquivalences": [
+    {
+      "pair": "'assurance embarquée flotte autonome' (fr) ≡ 'Eingebettete Flottenversicherung' (de)",
+      "canonicalConcept": "ins:UnderwritingProduct"
+    },
+    {
+      "pair": "'télé-conducteur de taxi' (fr) ≡ 'Fernsteuerungs-Taxifahrer' (de)",
+      "canonicalConcept": "aut:RemoteTaxiDriver"
+    },
+    {
+      "pair": "'déclaration de sinistre' (fr) ≡ 'Schadensmeldung' (de)",
+      "canonicalConcept": "ins:InsuranceClaimNotice"
+    },
+    {
+      "pair": "'sinistre' (fr) ≡ 'Schadenfall' (de)",
+      "canonicalConcept": "ins:InsuranceClaim"
+    },
+    {
+      "pair": "'dépannage véhicule autonome' (fr) ≡ 'AV roadside assistance' (en)",
+      "canonicalConcept": "ins:AssistanceService"
+    },
+    {
+      "pair": "'véhicule autonome' (fr) ≡ '自動運転車' (ja)",
+      "canonicalConcept": "aut:AutonomousVehicle"
+    }
+  ],
+  "disambiguations": {
+    "unscopedStatus": "ambiguous",
+    "unscopedSignalKind": "lexical-ambiguity",
+    "insScopedConcept": "ins:ReserveBucket",
+    "coreScopedConcept": "core:DeploymentBinding"
+  },
+  "claimTranslations": {
+    "fr": "sinistre",
+    "de": "Schadenfall",
+    "en": "insurance claim",
+    "es": "siniestro",
+    "ja": "保険金請求"
+  },
+  "cascade": [
+    "1. [Lexicon Trigger] FR/DE/EN/ES/JA queries + fr:'provision' ambiguity -> ADR-01 + core:LexicalAlignment -> 0-ambiguity shared vocabulary",
+    "2. [IaaS Bind] Underwriting envelope (15M <= 25M EUR) + Signed OTA Evidence -> ADR-02 + ins:InsurancePolicy + 24,000 EUR SEPA settlement (Ledger=524,000 EUR)",
+    "3. [Physical/Space->Auto] Urban GNSS multipath (0.28m > 0.15m ODD) -> Immediate MinimalRiskCondition (<=12s) -> RemoteAssistanceSession (Marc Lefevre = aut:RemoteTaxiDriver) -> DisengagementEvent(sev2)",
+    "4. [Auto->Insurance] DisengagementEvent + evOtaId + evTeleopId -> ADR-03 -> ins:InsuranceClaim (8,430 EUR approved) -> RBNS Reserve (+8,430 EUR = 85,008,430 EUR) -> Canonical FR/DE/EN/ES/JA projection",
+    "5. [Insurance->3rd-Party] Approved Claim -> ADR-04 -> Dual AssistanceDispatch: EuroTow ES (1500s <= 1800s, 1,450 EUR) + SwiftCare FR (600s <= 900s, 180 EUR) -> evSlaId",
+    "6. [3rd-Party->Banking->Improvement] evSlaId -> 3x KYC-verified SEPA payouts (1,450 + 180 + 6,800 = 8,430 EUR; Ledger=532,430 EUR, residual=0) -> Signal(advisory) -> Improvement(LEO-PNT dual-constellation receiver)"
+  ],
+  "decisions": [
+    {
+      "id": "urn:etalon:id:019cb000-4001-7000-8000-000000004001",
+      "name": "ADR-01: Zero-Ambiguity Multilingual Consortium Lexicon",
+      "decidedOn": "2026-12-04",
+      "context": "Disambiguate fr:'provision' by vertical scope and register consortium synonym fr:'télé-pilote robotaxi' -> aut:RemoteTaxiDriver."
+    },
+    {
+      "id": "urn:etalon:id:019cb000-4003-7000-8000-000000004003",
+      "name": "ADR-02: Bind ODD-Linked Embedded Fleet Policy",
+      "decidedOn": "2026-12-04",
+      "context": "NovaFleet Robotaxi 701 satisfies EU L4 UnderwritingAppetiteEnvelope (15M EUR <= 25M EUR maxPml) and carries verified UNECE R156 signed OTA evidence."
+    },
+    {
+      "id": "urn:etalon:id:019cb000-4010-7000-8000-000000004010",
+      "name": "ADR-03: Approve Embedded AV Claim CLM-2026-701-01",
+      "decidedOn": "2026-12-04",
+      "context": "Active policy, verified CoverageClause (collision & recovery), ExclusionClause ruled out by signed OTA evidence evOtaId and MRC handover evidence evTeleopId."
+    },
+    {
+      "id": "urn:etalon:id:019cb000-4011-7000-8000-000000004011",
+      "name": "ADR-04: Dispatch Dual Third-Party Assistance Providers",
+      "decidedOn": "2026-12-04",
+      "context": "Orchestrate EuroTow (ES) for AV specialized towing (<= 1800s SLA) and SwiftCare (FR) for passenger shuttle (<= 900s SLA)."
+    }
+  ],
+  "evidences": [
+    {
+      "id": "urn:etalon:id:019cb000-0030-7000-8000-000000000030",
+      "name": "Verified Signed Firmware Evidence",
+      "verifiedAt": "2026-12-04T08:50:00Z",
+      "artifactRef": "urn:etalon:id:019cb000-0029-7000-8000-000000000029"
+    },
+    {
+      "id": "urn:etalon:id:019cb000-4009-7000-8000-000000004009",
+      "name": "Verified ODD Exit & MRC Handover Evidence",
+      "verifiedAt": "2026-12-04T10:17:10Z",
+      "artifactRef": "urn:etalon:id:019cb000-4008-7000-8000-000000004008"
+    },
+    {
+      "id": "urn:etalon:id:019cb000-4013-7000-8000-000000004013",
+      "name": "Verified Dual SLA Completion Evidence (1500s <= 1800s; 600s <= 900s)",
+      "verifiedAt": "2026-12-04T10:46:00Z",
+      "artifactRef": "urn:etalon:id:019cb000-4012-7000-8000-000000004012"
+    }
+  ],
+  "controls": [
+    {
+      "controlId": "C1",
+      "name": "Schema Pushout & Axiom I2/I3 (Closed-World & Monotonicity)",
+      "standardRef": "ETALON §2.1 / §2.4 Thm 2.1",
+      "status": "PASS",
+      "evaluatedScope": "core + ins + pwr + spc + bnk + aut (7 snapshots)",
+      "evidenceOrRule": "Zero property redefinitions, zero undeclared fields, 56 entities & 13 relators valid"
+    },
+    {
+      "controlId": "C2",
+      "name": "Zero-Ambiguity Multilingual Equivalence & Homonym Control",
+      "standardRef": "ETALON §2.5 (Lexical Functor Λ)",
+      "status": "PASS",
+      "evaluatedScope": "FR/DE/EN/ES/JA consortium queries + core:LexicalAlignment",
+      "evidenceOrRule": "Scoped resolution maps fr:'provision' -> ins:ReserveBucket (ins) / core:DeploymentBinding (core)",
+      "adversarialProbe": {
+        "probeName": "Unscoped homonym query fr:'provision'",
+        "detectedSignalOrError": "lexical-ambiguity",
+        "passed": true
+      }
+    },
+    {
+      "controlId": "C3",
+      "name": "AI Accountable Agency & Guardrail Protection",
+      "standardRef": "ETALON §4.2 Thm 4.1 (EU AI Act Alignment)",
+      "status": "PASS",
+      "evaluatedScope": "core:AiAgent (acts-alone) -> core:Delegation -> Marc Lefevre",
+      "evidenceOrRule": "Active acyclic Delegation + ProtectionBinding guardrail verified",
+      "adversarialProbe": {
+        "probeName": "Remove ProtectionBinding on acts-alone AiAgent",
+        "detectedSignalOrError": "ai-accountable-agency",
+        "passed": true
+      }
+    },
+    {
+      "controlId": "C4",
+      "name": "6D Identity Injectivity & Worldline Kind Rigidity",
+      "standardRef": "ETALON §3.2 Thm 3.1",
+      "status": "PASS",
+      "evaluatedScope": "Snapshots t0..t6 (56 canonical urn:etalon:id:... worldlines)",
+      "evidenceOrRule": "Zero duplicate UUIDs; zero cross-snapshot rigid kind mutations"
+    },
+    {
+      "controlId": "C5",
+      "name": "ODD-to-MRC Autonomous Safety & Signed OTA Exclusion Check",
+      "standardRef": "ISO 26262 / ISO 21448 SOTIF / UNECE R156",
+      "status": "PASS",
+      "evaluatedScope": "Robotaxi 701 (0.28 m > 0.15 m ODD) + aut:RemoteAssistanceSession",
+      "evidenceOrRule": "Transitioned to MinimalRiskCondition; signed OTA evidence rules out ExclusionClause",
+      "adversarialProbe": {
+        "probeName": "Keep vehiclePhase='Automated' while localizationErrorM=0.28 m",
+        "detectedSignalOrError": "odd-to-mrc-safety-invariant",
+        "passed": true
+      }
+    },
+    {
+      "controlId": "C6",
+      "name": "Underwriting Appetite & Actuarial Reserve Conservation",
+      "standardRef": "Solvency II / IFRS 17",
+      "status": "PASS",
+      "evaluatedScope": "Policy limit 15M EUR <= 25M EUR maxPml; RBNS delta +8,430 EUR",
+      "evidenceOrRule": "Solvency reserve delta matches approved claim 8,430 EUR exactly"
+    },
+    {
+      "controlId": "C7",
+      "name": "Third-Party Assistance SLA & Sovereign Data Residency",
+      "standardRef": "ETALON §4.2 Thm 4.2 (GDPR / Contract SLA)",
+      "status": "PASS",
+      "evaluatedScope": "EuroTow 1500s <= 1800s; SwiftCare 600s <= 900s; EU Claims DB in Frankfurt EU-GDPR",
+      "evidenceOrRule": "Evidence evSlaId verified; zero cross-border PII residency violations"
+    },
+    {
+      "controlId": "C8",
+      "name": "Double-Entry Banking Ledger Conservation & AML/KYC Gate",
+      "standardRef": "Basel III / PSD2 / AMLD / DORA",
+      "status": "PASS",
+      "evaluatedScope": "EuroCover Settlement Ledger (532,430 EUR) & 4 PaymentInstructions",
+      "evidenceOrRule": "All 4 PaymentInstructions kycVerified=true; debits = credits = 532,430 EUR",
+      "adversarialProbe": {
+        "probeName": "Imbalance CoreBankingLedger credits by -100 EUR",
+        "detectedSignalOrError": "double-entry-ledger-conservation",
+        "passed": true
+      }
+    },
+    {
+      "controlId": "C9",
+      "name": "Causal Commit Chain Integrity & Exact Groupoid Invertibility",
+      "standardRef": "ETALON §7.3 (Patch Groupoid)",
+      "status": "PASS",
+      "evaluatedScope": "6 SHA-256 CloudEvents commits (32 elementary patch ops)",
+      "evidenceOrRule": "verifyCommitChain passed; invertPatchSequence restored baseline state identically"
+    }
+  ],
+  "semirings": {
+    "apiCriticalLatencyMs": 30,
+    "dbFailureBlastRadiusCount": 3,
+    "ledgerFinalEur": 532430,
+    "rbnsReserveEur": 85008430
+  },
+  "stages": [
+    {
+      "stage": 1,
+      "title": "Multilingual IaaS Discovery, Homonym Detection & Consortium Alignment",
+      "commitId": "urn:etalon:commit:019cb000-9001-7000-8000-000000000001",
+      "commitHash": "sha256:2d68bdc8649db67c81d3b011736d64bedda895b6655e75d1f727855087d53a01",
+      "parents": [],
+      "validAt": "2026-12-04T09:05:00Z",
+      "txAt": "2026-12-04T09:05:00Z",
+      "actor": "urn:etalon:id:019cb000-0005-7000-8000-000000000005 (EuroCover Consortium)",
+      "viaTool": "eurocover-lexicon-governor/2.0",
+      "decisionId": "urn:etalon:id:019cb000-4001-7000-8000-000000004001",
+      "triggers": [
+        "FR query: 'assurance embarquée flotte autonome', 'télé-conducteur de taxi', 'déclaration de sinistre', 'dépannage véhicule autonome'",
+        "Homonym probe: unscoped fr:'provision' -> Signal 'lexical-ambiguity'"
+      ],
+      "inputs": {
+        "queriesFr": [
+          "assurance embarquée flotte autonome",
+          "télé-conducteur de taxi",
+          "provision (unscoped)"
+        ],
+        "newSynonymFr": "télé-pilote robotaxi"
+      },
+      "outputs": {
+        "equivalencesVerified": 6,
+        "disambiguatedInsProvision": "ins:ReserveBucket",
+        "disambiguatedCoreProvision": "core:DeploymentBinding",
+        "registeredSynonymConcept": "aut:RemoteTaxiDriver"
+      },
+      "stateTransitions": [
+        {
+          "target": "core:Decision (ADR-01: Zero-Ambiguity Multilingual Consortium Lexicon)",
+          "change": "ADD entity urn:etalon:id:019cb000-4001-7000-8000-000000004001"
+        },
+        {
+          "target": "core:LexicalAlignment (urn:etalon:id:019cb000-4002-7000-8000-000000004002)",
+          "change": "BIND relator {\"aligningParty\":\"urn:etalon:id:019cb000-0005-7000-8000-000000000005\",\"alignedTarget\":\"urn:etalon:id:019cb000-0010-7000-8000-000000000010\"}"
+        }
+      ],
+      "eventsEmitted": [
+        "Signal(lexical-ambiguity on unscoped fr:'provision')",
+        "Commit #1 (CloudEvents 1.0)"
+      ],
+      "evidenceIds": [],
+      "controlsChecked": [
+        "C1",
+        "C2",
+        "C4"
+      ],
+      "validationValid": true,
+      "activeSignals": 0
+    },
+    {
+      "stage": 2,
+      "title": "Embedded IaaS Policy Subscription & Premium SEPA Settlement",
+      "commitId": "urn:etalon:commit:019cb000-9002-7000-8000-000000000002",
+      "commitHash": "sha256:17e433b32232475e9aca982da283188cb161e4f466cb7b7a7ba5256bc04e3b8c",
+      "parents": [
+        "sha256:2d68bdc8649db67c81d3b011736d64bedda895b6655e75d1f727855087d53a01"
+      ],
+      "validAt": "2026-12-04T09:10:02Z",
+      "txAt": "2026-12-04T09:10:02Z",
+      "actor": "urn:etalon:id:019cb000-0026-7000-8000-000000000026 (NovaFleet AI Agent, delegated by Marc Lefevre)",
+      "viaTool": "eurocover-iaas-api/2.0",
+      "decisionId": "urn:etalon:id:019cb000-4003-7000-8000-000000004003",
+      "triggers": [
+        "Underwriting check: 15,000,000 EUR <= 25,000,000 EUR maxPml",
+        "Signed OTA firmware assurance evidence evOtaId verified"
+      ],
+      "inputs": {
+        "subscriber": "NovaFleet Mobility SAS (FR)",
+        "insurer": "Helios Mobility Insure SE (DE)",
+        "insuredVehicle": "Robotaxi 701",
+        "premiumEur": 24000,
+        "limitEur": 15000000
+      },
+      "outputs": {
+        "policyId": "urn:etalon:id:019cb000-3001-7000-8000-000000003001",
+        "oddLinked": true,
+        "ledgerBalanceEur": 524000
+      },
+      "stateTransitions": [
+        {
+          "target": "core:Decision (ADR-02: Bind ODD-Linked Embedded Fleet Policy)",
+          "change": "ADD entity urn:etalon:id:019cb000-4003-7000-8000-000000004003"
+        },
+        {
+          "target": "ins:InsurancePolicy (urn:etalon:id:019cb000-3001-7000-8000-000000003001)",
+          "change": "BIND relator {\"insurer\":\"urn:etalon:id:019cb000-0002-7000-8000-000000000002\",\"policyholder\":\"urn:etalon:id:019cb000-0001-7000-8000-000000000001\",\"insuredObject\":\"urn:etalon:id:019cb000-0018-7000-8000-000000000018\"}"
+        },
+        {
+          "target": "bnk:PaymentInstruction (Embedded Policy Premium Transfer)",
+          "change": "ADD entity urn:etalon:id:019cb000-4004-7000-8000-000000004004"
+        },
+        {
+          "target": "bnk:SettlementEvent (Premium SEPA-Instant Settlement)",
+          "change": "ADD entity urn:etalon:id:019cb000-4005-7000-8000-000000004005"
+        },
+        {
+          "target": "urn:etalon:id:019cb000-0021-7000-8000-000000000021",
+          "change": "SET debitsTotal: {\"value\":500000,\"unit\":\"EUR\",\"mode\":\"Observed\",\"confidence\":1} -> {\"value\":524000,\"unit\":\"EUR\",\"mode\":\"Observed\",\"confidence\":1}"
+        },
+        {
+          "target": "urn:etalon:id:019cb000-0021-7000-8000-000000000021",
+          "change": "SET creditsTotal: {\"value\":500000,\"unit\":\"EUR\",\"mode\":\"Observed\",\"confidence\":1} -> {\"value\":524000,\"unit\":\"EUR\",\"mode\":\"Observed\",\"confidence\":1}"
+        }
+      ],
+      "eventsEmitted": [
+        "PaymentInstruction(24,000 EUR)",
+        "SettlementEvent(succeeded)",
+        "Commit #2 (CloudEvents 1.0)"
+      ],
+      "evidenceIds": [
+        "urn:etalon:id:019cb000-0030-7000-8000-000000000030",
+        "urn:etalon:id:019cb000-0031-7000-8000-000000000031"
+      ],
+      "controlsChecked": [
+        "C1",
+        "C3",
+        "C4",
+        "C6",
+        "C8"
+      ],
+      "validationValid": true,
+      "activeSignals": 0
+    },
+    {
+      "stage": 3,
+      "title": "Autonomous Trip, GNSS Multipath Observation & Remote Taxi Driver MRC Takeover",
+      "commitId": "urn:etalon:commit:019cb000-9003-7000-8000-000000000003",
+      "commitHash": "sha256:09ac994cf5fdb8cdb364b8e8fca6359a37f80b2c57a359c9ecf31a5490bd9656",
+      "parents": [
+        "sha256:17e433b32232475e9aca982da283188cb161e4f466cb7b7a7ba5256bc04e3b8c"
+      ],
+      "validAt": "2026-12-04T10:17:00Z",
+      "txAt": "2026-12-04T10:17:10Z",
+      "actor": "urn:etalon:id:019cb000-0007-7000-8000-000000000007 (Marc Lefevre, Remote Taxi Driver)",
+      "viaTool": "novafleet-teleop-console/1.4",
+      "decisionId": null,
+      "triggers": [
+        "Observation obsGnssId: gnss_localization_error_m = 0.28 m > 0.15 m Paris L4 ODD limit",
+        "Automatic ODD exit -> MinimalRiskCondition (12s max) + RemoteAssistanceSession handover"
+      ],
+      "inputs": {
+        "tripDistanceM": 4200,
+        "observedLocErrorM": 0.28,
+        "oddMaxLocErrorM": 0.15
+      },
+      "outputs": {
+        "vehiclePhase": "MinimalRiskCondition",
+        "remoteOperatorRole": "aut:RemoteTaxiDriver",
+        "disengagementSeverity": "sev2"
+      },
+      "stateTransitions": [
+        {
+          "target": "aut:TripExecution (Paris Trip #4091 (Robotaxi 701))",
+          "change": "ADD entity urn:etalon:id:019cb000-4007-7000-8000-000000004007"
+        },
+        {
+          "target": "core:Observation (GNSS Multipath Localization Error Observation)",
+          "change": "ADD entity urn:etalon:id:019cb000-4006-7000-8000-000000004006"
+        },
+        {
+          "target": "urn:etalon:id:019cb000-0018-7000-8000-000000000018",
+          "change": "SET localizationErrorM: {\"value\":0.07,\"unit\":\"m\",\"mode\":\"Observed\",\"confidence\":0.99} -> {\"value\":0.28,\"unit\":\"m\",\"mode\":\"Observed\",\"confidence\":0.99}"
+        },
+        {
+          "target": "urn:etalon:id:019cb000-0018-7000-8000-000000000018",
+          "change": "SET vehiclePhase: \"Automated\" -> \"MinimalRiskCondition\""
+        },
+        {
+          "target": "aut:RemoteAssistanceSession (urn:etalon:id:019cb000-3002-7000-8000-000000003002)",
+          "change": "BIND relator {\"operator\":\"urn:etalon:id:019cb000-0007-7000-8000-000000000007\",\"vehicle\":\"urn:etalon:id:019cb000-0018-7000-8000-000000000018\"}"
+        },
+        {
+          "target": "aut:DisengagementEvent (MRC Pullover Curb LiDAR Clip)",
+          "change": "ADD entity urn:etalon:id:019cb000-3003-7000-8000-000000003003"
+        },
+        {
+          "target": "core:KnowledgeArtifact (Robotaxi 701 Black-Box & Tele-Op Log Digest)",
+          "change": "ADD entity urn:etalon:id:019cb000-4008-7000-8000-000000004008"
+        },
+        {
+          "target": "core:AssuranceEvidence (Verified ODD Exit & MRC Handover Evidence)",
+          "change": "ADD entity urn:etalon:id:019cb000-4009-7000-8000-000000004009"
+        }
+      ],
+      "eventsEmitted": [
+        "TripExecution(aborted)",
+        "Observation(0.28 m)",
+        "DisengagementEvent(sev2)",
+        "Commit #3 (CloudEvents 1.0)"
+      ],
+      "evidenceIds": [
+        "urn:etalon:id:019cb000-4009-7000-8000-000000004009"
+      ],
+      "controlsChecked": [
+        "C1",
+        "C4",
+        "C5",
+        "C7"
+      ],
+      "validationValid": true,
+      "activeSignals": 0
+    },
+    {
+      "stage": 4,
+      "title": "Automated Embedded Claim Adjudication & Multilingual RBNS Reserve Update",
+      "commitId": "urn:etalon:commit:019cb000-9004-7000-8000-000000000004",
+      "commitHash": "sha256:549704e619a78ed19b74b63dc2ab828b26ae1a22642b9d65ddde5ab43d1d6db7",
+      "parents": [
+        "sha256:09ac994cf5fdb8cdb364b8e8fca6359a37f80b2c57a359c9ecf31a5490bd9656"
+      ],
+      "validAt": "2026-12-04T10:18:00Z",
+      "txAt": "2026-12-04T10:18:02Z",
+      "actor": "urn:etalon:id:019cb000-0026-7000-8000-000000000026 (NovaFleet Claims FNOL Agent)",
+      "viaTool": "eurocover-claims-fnol/2.0",
+      "decisionId": "urn:etalon:id:019cb000-4010-7000-8000-000000004010",
+      "triggers": [
+        "DisengagementEvent(sev2) linked to active ins:InsurancePolicy",
+        "CoverageClause confirmed; ExclusionClause (unsigned OTA) ruled out by evOtaId & evTeleopId"
+      ],
+      "inputs": {
+        "policyRef": "urn:etalon:id:019cb000-3001-7000-8000-000000003001",
+        "repairEstimateEur": 6800,
+        "assistanceEstimateEur": 1630
+      },
+      "outputs": {
+        "claimId": "urn:etalon:id:019cb000-3004-7000-8000-000000003004",
+        "claimApproved": true,
+        "claimedAmountEur": 8430,
+        "rbnsReserveEur": 85008430,
+        "claimTranslations": {
+          "fr": "sinistre",
+          "de": "Schadenfall",
+          "en": "insurance claim",
+          "es": "siniestro",
+          "ja": "保険金請求"
+        }
+      },
+      "stateTransitions": [
+        {
+          "target": "core:Decision (ADR-03: Approve Embedded AV Claim CLM-2026-701-01)",
+          "change": "ADD entity urn:etalon:id:019cb000-4010-7000-8000-000000004010"
+        },
+        {
+          "target": "ins:InsuranceClaim (Claim CLM-2026-701-01)",
+          "change": "ADD entity urn:etalon:id:019cb000-3004-7000-8000-000000003004"
+        },
+        {
+          "target": "urn:etalon:id:019cb000-0016-7000-8000-000000000016",
+          "change": "SET reserveBalance: {\"value\":85000000,\"unit\":\"EUR\",\"mode\":\"Declared\",\"confidence\":1} -> {\"value\":85008430,\"unit\":\"EUR\",\"mode\":\"Declared\",\"confidence\":1}"
+        }
+      ],
+      "eventsEmitted": [
+        "InsuranceClaim(CLM-2026-701-01, 8,430 EUR)",
+        "Commit #4 (CloudEvents 1.0)"
+      ],
+      "evidenceIds": [
+        "urn:etalon:id:019cb000-0030-7000-8000-000000000030",
+        "urn:etalon:id:019cb000-4009-7000-8000-000000004009"
+      ],
+      "controlsChecked": [
+        "C1",
+        "C2",
+        "C3",
+        "C6",
+        "C7"
+      ],
+      "validationValid": true,
+      "activeSignals": 0
+    },
+    {
+      "stage": 5,
+      "title": "Third-Party Assistance Platform Orchestration & SLA Verification",
+      "commitId": "urn:etalon:commit:019cb000-9005-7000-8000-000000000005",
+      "commitHash": "sha256:3dd64f0d3c88944aba237994ad4016fcac36cc95e9341edb851cdd83ffce6487",
+      "parents": [
+        "sha256:549704e619a78ed19b74b63dc2ab828b26ae1a22642b9d65ddde5ab43d1d6db7"
+      ],
+      "validAt": "2026-12-04T10:46:00Z",
+      "txAt": "2026-12-04T10:46:00Z",
+      "actor": "urn:etalon:id:019cb000-0002-7000-8000-000000000002 (Helios Mobility Insure SE)",
+      "viaTool": "eurocover-assistance-broker/2.0",
+      "decisionId": "urn:etalon:id:019cb000-4011-7000-8000-000000004011",
+      "triggers": [
+        "Approved claim CLM-2026-701-01 + Robotaxi 701 immobilized in MinimalRiskCondition",
+        "Platform broker matches ES AV towing (EuroTow) + FR passenger shuttle (SwiftCare)"
+      ],
+      "inputs": {
+        "provider1": "EuroTow & AV Recovery SL (ES) — SLA 1800s",
+        "provider2": "SwiftCare Replacement Mobility SAS (FR) — SLA 900s"
+      },
+      "outputs": {
+        "euroTowActualSec": 1500,
+        "euroTowCostEur": 1450,
+        "swiftCareActualSec": 600,
+        "swiftCareCostEur": 180
+      },
+      "stateTransitions": [
+        {
+          "target": "core:Decision (ADR-04: Dispatch Dual Third-Party Assistance Providers)",
+          "change": "ADD entity urn:etalon:id:019cb000-4011-7000-8000-000000004011"
+        },
+        {
+          "target": "ins:AssistanceDispatch (EuroTow AV Recovery Dispatch)",
+          "change": "ADD entity urn:etalon:id:019cb000-3005-7000-8000-000000003005"
+        },
+        {
+          "target": "ins:AssistanceDispatch (SwiftCare Passenger Shuttle Dispatch)",
+          "change": "ADD entity urn:etalon:id:019cb000-3006-7000-8000-000000003006"
+        },
+        {
+          "target": "core:KnowledgeArtifact (Assistance SLA & Geo-Timestamped Completion Report)",
+          "change": "ADD entity urn:etalon:id:019cb000-4012-7000-8000-000000004012"
+        },
+        {
+          "target": "core:AssuranceEvidence (Verified Dual SLA Completion Evidence (1500s <= 1800s; 600s <= 900s))",
+          "change": "ADD entity urn:etalon:id:019cb000-4013-7000-8000-000000004013"
+        }
+      ],
+      "eventsEmitted": [
+        "AssistanceDispatch(EuroTow, 1,450 EUR, 1500s <= 1800s)",
+        "AssistanceDispatch(SwiftCare, 180 EUR, 600s <= 900s)",
+        "Commit #5 (CloudEvents 1.0)"
+      ],
+      "evidenceIds": [
+        "urn:etalon:id:019cb000-4013-7000-8000-000000004013"
+      ],
+      "controlsChecked": [
+        "C1",
+        "C4",
+        "C7"
+      ],
+      "validationValid": true,
+      "activeSignals": 0
+    },
+    {
+      "stage": 6,
+      "title": "Direct Multi-Party SEPA-Instant Settlement, Order-4 Improvement & Audit Closure",
+      "commitId": "urn:etalon:commit:019cb000-9006-7000-8000-000000000006",
+      "commitHash": "sha256:14d4332b591ea419f6e281778c9b279bdd0cefc48ffc56ae7c01f8dd4d2577a8",
+      "parents": [
+        "sha256:3dd64f0d3c88944aba237994ad4016fcac36cc95e9341edb851cdd83ffce6487"
+      ],
+      "validAt": "2026-12-04T11:30:05Z",
+      "txAt": "2026-12-04T11:30:05Z",
+      "actor": "urn:etalon:id:019cb000-0002-7000-8000-000000000002 (Helios SEPA Settlement Engine)",
+      "viaTool": "sepa-iso20022-settlement/2.0",
+      "decisionId": null,
+      "triggers": [
+        "Verified SLA completion evidence evSlaId + NovaFleet repair invoice (6,800 EUR)",
+        "Closed-loop Order-4 architectural improvement proposal"
+      ],
+      "inputs": {
+        "payoutEuroTowEur": 1450,
+        "payoutSwiftCareEur": 180,
+        "payoutNovaFleetEur": 6800
+      },
+      "outputs": {
+        "totalSettledEur": 8430,
+        "ledgerFinalBalanceEur": 532430,
+        "ledgerResidualEur": 0,
+        "improvementId": "urn:etalon:id:019cb000-4019-7000-8000-000000004019"
+      },
+      "stateTransitions": [
+        {
+          "target": "bnk:PaymentInstruction (Direct Assistance Payout -> EuroTow (ES))",
+          "change": "ADD entity urn:etalon:id:019cb000-4014-7000-8000-000000004014"
+        },
+        {
+          "target": "bnk:PaymentInstruction (Direct Assistance Payout -> SwiftCare (FR))",
+          "change": "ADD entity urn:etalon:id:019cb000-4015-7000-8000-000000004015"
+        },
+        {
+          "target": "bnk:PaymentInstruction (LiDAR Repair Indemnity -> NovaFleet (FR))",
+          "change": "ADD entity urn:etalon:id:019cb000-4016-7000-8000-000000004016"
+        },
+        {
+          "target": "bnk:SettlementEvent (Multi-Party Claim & Assistance SEPA-Instant Settlement)",
+          "change": "ADD entity urn:etalon:id:019cb000-4017-7000-8000-000000004017"
+        },
+        {
+          "target": "urn:etalon:id:019cb000-0021-7000-8000-000000000021",
+          "change": "SET debitsTotal: {\"value\":524000,\"unit\":\"EUR\",\"mode\":\"Observed\",\"confidence\":1} -> {\"value\":532430,\"unit\":\"EUR\",\"mode\":\"Observed\",\"confidence\":1}"
+        },
+        {
+          "target": "urn:etalon:id:019cb000-0021-7000-8000-000000000021",
+          "change": "SET creditsTotal: {\"value\":524000,\"unit\":\"EUR\",\"mode\":\"Observed\",\"confidence\":1} -> {\"value\":532430,\"unit\":\"EUR\",\"mode\":\"Observed\",\"confidence\":1}"
+        },
+        {
+          "target": "core:Signal (Urban GNSS Multipath Risk Advisory)",
+          "change": "ADD entity urn:etalon:id:019cb000-4018-7000-8000-000000004018"
+        },
+        {
+          "target": "core:Improvement (Order-4 Improvement: Add LEO-PNT Dual-Constellation Receiver)",
+          "change": "ADD entity urn:etalon:id:019cb000-4019-7000-8000-000000004019"
+        }
+      ],
+      "eventsEmitted": [
+        "3x PaymentInstruction(kycVerified=true)",
+        "SettlementEvent(8,430 EUR)",
+        "Signal(info: urban GNSS multipath advisory)",
+        "Improvement(LEO-PNT receiver upgrade)",
+        "Commit #6 (CloudEvents 1.0)"
+      ],
+      "evidenceIds": [
+        "urn:etalon:id:019cb000-4013-7000-8000-000000004013"
+      ],
+      "controlsChecked": [
+        "C1",
+        "C8",
+        "C9"
+      ],
+      "validationValid": true,
+      "activeSignals": 0
+    }
+  ]
+}

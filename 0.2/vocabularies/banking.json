@@ -1,0 +1,135 @@
+{
+  "etalonFormal": "0.2-formal",
+  "namespace": "bnk",
+  "version": "0.2.0",
+  "name": "ETALON Banking, Payments & Capital Markets Vertical",
+  "extendsVocabularies": ["core"],
+  "dimensions": { "base": [], "units": {} },
+  "kinds": {
+    "bnk:BankAccount": {
+      "parent": "core:FinancialAccount",
+      "abstract": false,
+      "description": "Checking, savings, nostro, vostro, escrow, or custody account.",
+      "properties": {
+        "accountKind": { "enum": ["checking", "savings", "nostro", "vostro", "escrow", "custody"], "required": true, "description": "Banking account role." },
+        "iban": { "type": "string", "description": "IBAN or routing account identifier." }
+      }
+    },
+    "bnk:CoreBankingLedger": {
+      "parent": "core:Ledger",
+      "abstract": false,
+      "description": "Double-entry banking general and sub-ledger.",
+      "properties": {
+        "iso20022Enabled": { "type": "boolean", "description": "Supports ISO 20022 settlement messaging." }
+      }
+    },
+    "bnk:PaymentRail": {
+      "parent": "core:Service",
+      "abstract": false,
+      "description": "Payment clearing and settlement rail (SEPA, SWIFT/ISO20022, RTGS).",
+      "properties": {
+        "railStandard": { "enum": ["SEPA-Instant", "SWIFT-ISO20022", "FEDNOW", "RTGS", "CardNetwork"], "required": true, "description": "Payment rail standard." }
+      }
+    },
+    "bnk:ClearingHouse": {
+      "parent": "core:LegalEntity",
+      "abstract": false,
+      "description": "Central counterparty or clearing house.",
+      "properties": {
+        "clearingScope": { "type": "string", "description": "Cleared asset classes." }
+      }
+    },
+    "bnk:FinancialInstrument": {
+      "parent": "core:EconomicResource",
+      "abstract": false,
+      "description": "Loan, bond, derivative, or equity instrument.",
+      "properties": {
+        "isin": { "type": "string", "description": "ISIN identifier." },
+        "instrumentKind": { "enum": ["loan", "bond", "derivative", "equity"], "required": true, "description": "Instrument class." }
+      }
+    },
+    "bnk:CollateralPool": {
+      "parent": "core:EconomicResource",
+      "abstract": false,
+      "description": "Pledged collateral pool.",
+      "properties": {
+        "haircut": { "type": "quantity", "dimension": "1", "description": "Valuation haircut." }
+      }
+    },
+    "bnk:KycDossier": {
+      "parent": "core:InformationEntity",
+      "abstract": false,
+      "description": "Customer due diligence and AML KYC dossier.",
+      "properties": {
+        "kycStatus": { "enum": ["verified", "pending", "expired", "rejected"], "required": true, "description": "KYC verification status." }
+      }
+    },
+    "bnk:SanctionsScreeningService": {
+      "parent": "core:Service",
+      "abstract": false,
+      "description": "Automated AML and sanctions screening gate.",
+      "properties": {
+        "watchlists": { "type": "string", "list": true, "description": "Screened sanctions lists." }
+      }
+    },
+    "bnk:PaymentInstruction": {
+      "parent": "core:Interaction",
+      "abstract": false,
+      "description": "ISO 20022 or real-time payment transfer instruction.",
+      "properties": {
+        "amount": { "type": "quantity", "dimension": "CCY", "required": true, "description": "Transfer amount." },
+        "railRef": { "ref": "bnk:PaymentRail", "required": true, "description": "Settlement rail." },
+        "kycVerified": { "type": "boolean", "required": true, "description": "KYC/Sanctions clearance flag." }
+      }
+    },
+    "bnk:SettlementEvent": {
+      "parent": "core:Execution",
+      "abstract": false,
+      "description": "Finality settlement posting on a core banking ledger.",
+      "properties": {
+        "ledger": { "ref": "bnk:CoreBankingLedger", "required": true, "description": "Target ledger." },
+        "settledAmount": { "type": "quantity", "dimension": "CCY", "required": true, "description": "Settled monetary amount." }
+      }
+    },
+    "bnk:CreditFacility": {
+      "parent": "core:Relator",
+      "abstract": false,
+      "isRelator": true,
+      "description": "Credit line binding lender and borrower.",
+      "properties": {
+        "lender": { "ref": "core:LegalEntity", "required": true, "description": "Lending institution." },
+        "borrower": { "ref": "core:Party", "required": true, "description": "Borrowing party." },
+        "facilityLimit": { "type": "quantity", "dimension": "CCY", "required": true, "description": "Maximum credit line." }
+      }
+    },
+    "bnk:CustodyMandate": {
+      "parent": "core:Relator",
+      "abstract": false,
+      "isRelator": true,
+      "description": "Asset custody relationship.",
+      "properties": {
+        "custodian": { "ref": "core:LegalEntity", "required": true, "description": "Custodian bank." },
+        "beneficialOwner": { "ref": "core:Party", "required": true, "description": "Beneficial asset owner." }
+      }
+    },
+    "bnk:RiskAppetiteEnvelope": {
+      "parent": "core:OperationalEnvelope",
+      "abstract": false,
+      "description": "Basel III/IV CET1, LCR, NSFR, and VaR liquidity boundary.",
+      "properties": {
+        "minLcrRatio": { "type": "quantity", "dimension": "1", "required": true, "description": "Minimum Liquidity Coverage Ratio (>= 1.0)." }
+      }
+    }
+  },
+  "roles": {},
+  "invariants": [
+    "double-entry-ledger-conservation",
+    "aml-sanctions-before-settlement",
+    "basel-liquidity-envelope"
+  ],
+  "lexicon": [
+    { "concept": "bnk:CoreBankingLedger", "lang": "en", "form": "core banking ledger", "relation": "preferredLabel" },
+    { "concept": "bnk:CoreBankingLedger", "lang": "fr", "form": "grand livre bancaire", "relation": "preferredLabel" },
+    { "concept": "bnk:CoreBankingLedger", "lang": "de", "form": "Kernbank-Hauptbuch", "relation": "preferredLabel" }
+  ]
+}

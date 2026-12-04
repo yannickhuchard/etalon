@@ -1,0 +1,497 @@
+{
+  "$schema": "../schemas/twin.schema.json",
+  "etalonFormal": "0.2-formal",
+  "twinId": "urn:etalon:twin:eurocover-embedded-iaas",
+  "name": "EuroCover Embedded IaaS Consortium — Autonomous Fleet & Remote Taxi Drivers",
+  "world": "actual",
+  "asOfValid": "2026-12-04T09:00:00Z",
+  "asOfTx": "2026-12-04T09:00:00Z",
+  "uses": ["core", "ins", "aut", "spc", "bnk"],
+  "entities": [
+    {
+      "id": "urn:etalon:id:019cb000-0001-7000-8000-000000000001",
+      "kind": "core:LegalEntity",
+      "name": "NovaFleet Mobility SAS",
+      "properties": {
+        "registrationId": "FR-RCS-9102441",
+        "country": "FR"
+      }
+    },
+    {
+      "id": "urn:etalon:id:019cb000-0002-7000-8000-000000000002",
+      "kind": "core:LegalEntity",
+      "name": "Helios Mobility Insure SE",
+      "properties": {
+        "registrationId": "DE-HRB-774011",
+        "country": "DE"
+      }
+    },
+    {
+      "id": "urn:etalon:id:019cb000-0003-7000-8000-000000000003",
+      "kind": "core:LegalEntity",
+      "name": "EuroTow & AV Recovery SL",
+      "properties": {
+        "registrationId": "ES-CIF-B998120",
+        "country": "ES"
+      }
+    },
+    {
+      "id": "urn:etalon:id:019cb000-0004-7000-8000-000000000004",
+      "kind": "core:LegalEntity",
+      "name": "SwiftCare Replacement Mobility SAS",
+      "properties": {
+        "registrationId": "FR-RCS-5520198",
+        "country": "FR"
+      }
+    },
+    {
+      "id": "urn:etalon:id:019cb000-0005-7000-8000-000000000005",
+      "kind": "core:EnterpriseGroup",
+      "name": "EuroCover Mobility Consortium",
+      "properties": {
+        "ultimateParent": "urn:etalon:id:019cb000-0002-7000-8000-000000000002",
+        "consolidationPolicy": "Full-IaaS-Consortium"
+      }
+    },
+    {
+      "id": "urn:etalon:id:019cb000-0006-7000-8000-000000000006",
+      "kind": "core:LegalJurisdiction",
+      "name": "European Union GDPR & Motor Directive Zone",
+      "properties": {
+        "frameStandard": "ISO-3166-EU",
+        "isoCode": "EU-GDPR"
+      }
+    },
+    {
+      "id": "urn:etalon:id:019cb000-0007-7000-8000-000000000007",
+      "kind": "core:NaturalAgent",
+      "name": "Marc Lefevre (Remote Taxi Driver)",
+      "properties": {
+        "legalName": "Marc Lefevre",
+        "jurisdiction": "urn:etalon:id:019cb000-0006-7000-8000-000000000006"
+      }
+    },
+    {
+      "id": "urn:etalon:id:019cb000-0008-7000-8000-000000000008",
+      "kind": "core:Api",
+      "name": "EuroCover IaaS Discovery & Bind API",
+      "properties": {
+        "protocol": "REST",
+        "exposure": "partner"
+      }
+    },
+    {
+      "id": "urn:etalon:id:019cb000-0009-7000-8000-000000000009",
+      "kind": "ins:EmbeddedMarketplace",
+      "name": "EuroCover IaaS Platform",
+      "properties": {
+        "platformKind": "paas",
+        "discoveryApi": "urn:etalon:id:019cb000-0008-7000-8000-000000000008",
+        "supportedVerticals": ["ins", "aut", "bnk", "spc"]
+      }
+    },
+    {
+      "id": "urn:etalon:id:019cb000-0010-7000-8000-000000000010",
+      "kind": "ins:UnderwritingProduct",
+      "name": "Autonomous Fleet Embedded IaaS",
+      "properties": {
+        "offeringKind": "product",
+        "linesOfBusiness": ["motor", "liability", "parametric"]
+      }
+    },
+    {
+      "id": "urn:etalon:id:019cb000-0011-7000-8000-000000000011",
+      "kind": "ins:UnderwritingAppetiteEnvelope",
+      "name": "EU L4 Fleet Underwriting Envelope",
+      "properties": {
+        "bounds": { "maxPmlEur": { "start": "0", "end": "25000000" } },
+        "maxPml": { "value": 25000000, "unit": "EUR", "mode": "Declared", "confidence": 1.0 }
+      }
+    },
+    {
+      "id": "urn:etalon:id:019cb000-0012-7000-8000-000000000012",
+      "kind": "ins:CoverageClause",
+      "name": "AV Collision, Recovery & Passenger Care",
+      "properties": {
+        "ruleKind": "policy",
+        "peril": "autonomous-collision-and-roadside-recovery"
+      }
+    },
+    {
+      "id": "urn:etalon:id:019cb000-0013-7000-8000-000000000013",
+      "kind": "ins:ExclusionClause",
+      "name": "Unsigned OTA Firmware Exclusion",
+      "properties": {
+        "ruleKind": "policy",
+        "excludedCondition": "operation-with-unsigned-ota-firmware"
+      }
+    },
+    {
+      "id": "urn:etalon:id:019cb000-0014-7000-8000-000000000014",
+      "kind": "ins:AssistanceService",
+      "name": "AV Specialized Recovery Towing",
+      "properties": {
+        "offeringKind": "business-service",
+        "assistanceKind": "av-recovery-towing",
+        "slaSeconds": { "value": 1800, "unit": "s", "mode": "Declared", "confidence": 1.0 }
+      }
+    },
+    {
+      "id": "urn:etalon:id:019cb000-0015-7000-8000-000000000015",
+      "kind": "ins:AssistanceService",
+      "name": "Passenger Replacement Mobility Shuttle",
+      "properties": {
+        "offeringKind": "business-service",
+        "assistanceKind": "passenger-replacement-mobility",
+        "slaSeconds": { "value": 900, "unit": "s", "mode": "Declared", "confidence": 1.0 }
+      }
+    },
+    {
+      "id": "urn:etalon:id:019cb000-0016-7000-8000-000000000016",
+      "kind": "ins:ReserveBucket",
+      "name": "Helios Mobility RBNS Reserve",
+      "properties": {
+        "ledgerKind": "actuarial",
+        "reserveClass": "RBNS",
+        "reserveBalance": { "value": 85000000, "unit": "EUR", "mode": "Declared", "confidence": 1.0 }
+      }
+    },
+    {
+      "id": "urn:etalon:id:019cb000-0017-7000-8000-000000000017",
+      "kind": "aut:OperationalDesignDomain",
+      "name": "Paris L4 Urban ODD",
+      "properties": {
+        "bounds": { "maxRainMmH": { "start": "0", "end": "15" } },
+        "maxRainMmH": { "value": 15, "unit": "mm/h", "mode": "Declared", "confidence": 1.0 },
+        "maxLocalizationErrorM": { "value": 0.15, "unit": "m", "mode": "Declared", "confidence": 1.0 },
+        "maxSpeedMs": { "value": 13.9, "unit": "m/s", "mode": "Declared", "confidence": 1.0 }
+      }
+    },
+    {
+      "id": "urn:etalon:id:019cb000-0018-7000-8000-000000000018",
+      "kind": "aut:AutonomousVehicle",
+      "name": "Robotaxi 701",
+      "properties": {
+        "vin": "VF1NOVAROBOTAXI701",
+        "saeMaxLevel": "L4",
+        "drivingMode": "Automated",
+        "vehiclePhase": "Automated",
+        "oddRef": "urn:etalon:id:019cb000-0017-7000-8000-000000000017",
+        "currentRainMmH": { "value": 3.0, "unit": "mm/h", "mode": "Observed", "confidence": 0.99 },
+        "localizationErrorM": { "value": 0.07, "unit": "m", "mode": "Observed", "confidence": 0.99 },
+        "currentSpeedMs": { "value": 10.5, "unit": "m/s", "mode": "Observed", "confidence": 0.99 }
+      }
+    },
+    {
+      "id": "urn:etalon:id:019cb000-0019-7000-8000-000000000019",
+      "kind": "spc:Constellation",
+      "name": "Galileo PNT Constellation",
+      "properties": {
+        "constellationName": "Galileo",
+        "activeSatellites": { "value": 24, "unit": "1", "mode": "Observed", "confidence": 1.0 },
+        "ephemerisAge": { "value": 10, "unit": "s", "mode": "Observed", "confidence": 1.0 }
+      }
+    },
+    {
+      "id": "urn:etalon:id:019cb000-0020-7000-8000-000000000020",
+      "kind": "spc:FlightAndLinkEnvelope",
+      "name": "Galileo Link Margin Envelope",
+      "properties": {
+        "bounds": { "minLinkMarginDb": { "start": "3", "end": null } },
+        "minLinkMarginDb": { "value": 3, "unit": "dB", "mode": "Declared", "confidence": 1.0 }
+      }
+    },
+    {
+      "id": "urn:etalon:id:019cb000-0021-7000-8000-000000000021",
+      "kind": "bnk:CoreBankingLedger",
+      "name": "EuroCover IaaS Settlement Ledger",
+      "properties": {
+        "ledgerKind": "accounting",
+        "iso20022Enabled": true,
+        "debitsTotal": { "value": 500000, "unit": "EUR", "mode": "Observed", "confidence": 1.0 },
+        "creditsTotal": { "value": 500000, "unit": "EUR", "mode": "Observed", "confidence": 1.0 }
+      }
+    },
+    {
+      "id": "urn:etalon:id:019cb000-0022-7000-8000-000000000022",
+      "kind": "bnk:PaymentRail",
+      "name": "SEPA Instant Rail",
+      "properties": {
+        "railStandard": "SEPA-Instant"
+      }
+    },
+    {
+      "id": "urn:etalon:id:019cb000-0023-7000-8000-000000000023",
+      "kind": "core:ModelWeights",
+      "name": "ProcurementGuard-LLM",
+      "properties": {
+        "classification": "confidential",
+        "digest": "sha256:99887766",
+        "parameterCount": { "value": 32000000000, "unit": "1", "mode": "Declared", "confidence": 1.0 }
+      }
+    },
+    {
+      "id": "urn:etalon:id:019cb000-0024-7000-8000-000000000024",
+      "kind": "core:ModelRuntime",
+      "name": "ProcurementGuard Runtime",
+      "properties": {
+        "weights": "urn:etalon:id:019cb000-0023-7000-8000-000000000023",
+        "modelHosting": "cloud"
+      }
+    },
+    {
+      "id": "urn:etalon:id:019cb000-0025-7000-8000-000000000025",
+      "kind": "core:Service",
+      "name": "IaaS Agent Guardrail",
+      "traits": ["core:SecurityBoundary"],
+      "properties": {
+        "runtimeClass": "stateless"
+      }
+    },
+    {
+      "id": "urn:etalon:id:019cb000-0026-7000-8000-000000000026",
+      "kind": "core:AiAgent",
+      "name": "NovaFleet Embedded Procurement Agent",
+      "properties": {
+        "goal": "Discover, bind, and trigger embedded fleet insurance and assistance within delegated caps.",
+        "modelRuntime": "urn:etalon:id:019cb000-0024-7000-8000-000000000024",
+        "autonomy": "acts-alone"
+      }
+    },
+    {
+      "id": "urn:etalon:id:019cb000-0027-7000-8000-000000000027",
+      "kind": "core:Hazard",
+      "name": "Urban Canyon GNSS Multipath Localization Degradation",
+      "properties": {
+        "hazardSeverity": "critical",
+        "appliesTo": ["urn:etalon:id:019cb000-0018-7000-8000-000000000018"]
+      }
+    },
+    {
+      "id": "urn:etalon:id:019cb000-0028-7000-8000-000000000028",
+      "kind": "core:MinimalRiskCondition",
+      "name": "Safe Curbside Pullover MRC",
+      "properties": {
+        "targetState": "Vehicle halted safely at curbside with hazard lights active and remote tele-operator handover complete.",
+        "maxTransitionTime": { "value": 12, "unit": "s", "mode": "Declared", "confidence": 1.0 }
+      }
+    },
+    {
+      "id": "urn:etalon:id:019cb000-0029-7000-8000-000000000029",
+      "kind": "core:KnowledgeArtifact",
+      "name": "UNECE R156 Signed OTA Firmware & ASIL-D Certificate",
+      "properties": {
+        "classification": "internal",
+        "docKind": "architecture-desc",
+        "docUrl": "https://compliance.novafleet.eu/cert/unece-r156-ota-v4.2.pdf"
+      }
+    },
+    {
+      "id": "urn:etalon:id:019cb000-0030-7000-8000-000000000030",
+      "kind": "core:AssuranceEvidence",
+      "name": "Verified Signed Firmware Evidence",
+      "properties": {
+        "evidenceArtifact": "urn:etalon:id:019cb000-0029-7000-8000-000000000029",
+        "verifiedAt": "2026-12-04T08:50:00Z"
+      }
+    },
+    {
+      "id": "urn:etalon:id:019cb000-0031-7000-8000-000000000031",
+      "kind": "core:SafetyCase",
+      "name": "Paris L4 Robotaxi Safety Case",
+      "properties": {
+        "hazards": ["urn:etalon:id:019cb000-0027-7000-8000-000000000027"],
+        "evidence": ["urn:etalon:id:019cb000-0030-7000-8000-000000000030"]
+      }
+    },
+    {
+      "id": "urn:etalon:id:019cb000-0032-7000-8000-000000000032",
+      "kind": "core:DomainConcept",
+      "name": "Fleet Claim & Rider Telemetry PII",
+      "properties": {
+        "classification": "confidential",
+        "infoPersonalData": true,
+        "canonicalDefinition": "EU trip localization, rider shuttle dispatch, and embedded claim identifiers.",
+        "allowedJurisdictions": ["urn:etalon:id:019cb000-0006-7000-8000-000000000006"]
+      }
+    },
+    {
+      "id": "urn:etalon:id:019cb000-0033-7000-8000-000000000033",
+      "kind": "core:Database",
+      "name": "EU Claims & Telemetry DB",
+      "properties": {
+        "dbEngine": "PostgreSQL",
+        "dataModel": "relational",
+        "storageCapacity": { "value": 4096, "unit": "GiB", "mode": "Declared", "confidence": 1.0 }
+      }
+    },
+    {
+      "id": "urn:etalon:id:019cb000-0034-7000-8000-000000000034",
+      "kind": "core:Facility",
+      "name": "Frankfurt EU DC-2",
+      "properties": {
+        "facilityKind": "datacentre",
+        "spatialLocation": "urn:etalon:id:019cb000-0006-7000-8000-000000000006"
+      }
+    }
+  ],
+  "relators": [
+    {
+      "id": "urn:etalon:id:019cb000-1001-7000-8000-000000001001",
+      "kind": "core:Employment",
+      "participants": {
+        "employer": "urn:etalon:id:019cb000-0001-7000-8000-000000000001",
+        "employee": "urn:etalon:id:019cb000-0007-7000-8000-000000000007"
+      },
+      "properties": {
+        "effectiveInterval": { "start": "2026-01-01T00:00:00Z", "end": null },
+        "relatorStatus": "active",
+        "roleTitle": "Certified Remote Taxi Driver"
+      }
+    },
+    {
+      "id": "urn:etalon:id:019cb000-1002-7000-8000-000000001002",
+      "kind": "core:Delegation",
+      "participants": {
+        "principal": "urn:etalon:id:019cb000-0007-7000-8000-000000000007",
+        "delegate": "urn:etalon:id:019cb000-0026-7000-8000-000000000026"
+      },
+      "properties": {
+        "effectiveInterval": { "start": "2026-01-01T00:00:00Z", "end": null },
+        "relatorStatus": "active",
+        "scope": "embedded-insurance-discovery-and-claims"
+      }
+    },
+    {
+      "id": "urn:etalon:id:019cb000-1003-7000-8000-000000001003",
+      "kind": "core:ProtectionBinding",
+      "participants": {
+        "guard": "urn:etalon:id:019cb000-0025-7000-8000-000000000025",
+        "protectedTarget": "urn:etalon:id:019cb000-0026-7000-8000-000000000026"
+      },
+      "properties": {
+        "effectiveInterval": { "start": "2026-01-01T00:00:00Z", "end": null },
+        "relatorStatus": "active"
+      }
+    },
+    {
+      "id": "urn:etalon:id:019cb000-1004-7000-8000-000000001004",
+      "kind": "core:Contract",
+      "participants": {
+        "contractParties": [
+          "urn:etalon:id:019cb000-0002-7000-8000-000000000002",
+          "urn:etalon:id:019cb000-0003-7000-8000-000000000003"
+        ],
+        "subjectRefs": ["urn:etalon:id:019cb000-0014-7000-8000-000000000014"]
+      },
+      "properties": {
+        "effectiveInterval": { "start": "2026-01-01T00:00:00Z", "end": "2028-12-31T23:59:59Z" },
+        "relatorStatus": "active"
+      }
+    },
+    {
+      "id": "urn:etalon:id:019cb000-1005-7000-8000-000000001005",
+      "kind": "core:Contract",
+      "participants": {
+        "contractParties": [
+          "urn:etalon:id:019cb000-0002-7000-8000-000000000002",
+          "urn:etalon:id:019cb000-0004-7000-8000-000000000004"
+        ],
+        "subjectRefs": ["urn:etalon:id:019cb000-0015-7000-8000-000000000015"]
+      },
+      "properties": {
+        "effectiveInterval": { "start": "2026-01-01T00:00:00Z", "end": "2028-12-31T23:59:59Z" },
+        "relatorStatus": "active"
+      }
+    },
+    {
+      "id": "urn:etalon:id:019cb000-1006-7000-8000-000000001006",
+      "kind": "spc:RfLinkBinding",
+      "participants": {
+        "transmitter": "urn:etalon:id:019cb000-0019-7000-8000-000000000019",
+        "receiver": "urn:etalon:id:019cb000-0018-7000-8000-000000000018"
+      },
+      "properties": {
+        "effectiveInterval": { "start": "2026-12-04T00:00:00Z", "end": null },
+        "relatorStatus": "active",
+        "linkMarginDb": { "value": 7.8, "unit": "dB", "mode": "Observed", "confidence": 0.99 }
+      }
+    },
+    {
+      "id": "urn:etalon:id:019cb000-1007-7000-8000-000000001007",
+      "kind": "core:DeploymentBinding",
+      "participants": {
+        "workload": "urn:etalon:id:019cb000-0033-7000-8000-000000000033",
+        "host": "urn:etalon:id:019cb000-0034-7000-8000-000000000034"
+      },
+      "properties": {
+        "effectiveInterval": { "start": "2026-01-01T00:00:00Z", "end": null },
+        "relatorStatus": "active"
+      }
+    },
+    {
+      "id": "urn:etalon:id:019cb000-1008-7000-8000-000000001008",
+      "kind": "core:DataFlowBinding",
+      "participants": {
+        "flowSource": "urn:etalon:id:019cb000-0018-7000-8000-000000000018",
+        "flowTarget": "urn:etalon:id:019cb000-0033-7000-8000-000000000033",
+        "carriedInfo": ["urn:etalon:id:019cb000-0032-7000-8000-000000000032"]
+      },
+      "properties": {
+        "effectiveInterval": { "start": "2026-01-01T00:00:00Z", "end": null },
+        "relatorStatus": "active",
+        "flowMode": "stream"
+      }
+    },
+    {
+      "id": "urn:etalon:id:019cb000-1009-7000-8000-000000001009",
+      "kind": "core:ServiceBinding",
+      "participants": {
+        "caller": "urn:etalon:id:019cb000-0018-7000-8000-000000000018",
+        "callee": "urn:etalon:id:019cb000-0008-7000-8000-000000000008"
+      },
+      "properties": {
+        "effectiveInterval": { "start": "2026-01-01T00:00:00Z", "end": null },
+        "relatorStatus": "active",
+        "bindingProtocol": "REST",
+        "latencyMs": { "value": 18, "unit": "ms", "mode": "Observed", "confidence": 0.99 }
+      }
+    },
+    {
+      "id": "urn:etalon:id:019cb000-1010-7000-8000-000000001010",
+      "kind": "core:ServiceBinding",
+      "participants": {
+        "caller": "urn:etalon:id:019cb000-0008-7000-8000-000000000008",
+        "callee": "urn:etalon:id:019cb000-0033-7000-8000-000000000033"
+      },
+      "properties": {
+        "effectiveInterval": { "start": "2026-01-01T00:00:00Z", "end": null },
+        "relatorStatus": "active",
+        "bindingProtocol": "SQL-TLS",
+        "latencyMs": { "value": 12, "unit": "ms", "mode": "Observed", "confidence": 0.99 }
+      }
+    }
+  ],
+  "roles": [
+    {
+      "entityId": "urn:etalon:id:019cb000-0007-7000-8000-000000000007",
+      "role": "core:Employee",
+      "groundedBy": "urn:etalon:id:019cb000-1001-7000-8000-000000001001"
+    },
+    {
+      "entityId": "urn:etalon:id:019cb000-0007-7000-8000-000000000007",
+      "role": "core:HumanInTheLoop",
+      "groundedBy": "urn:etalon:id:019cb000-1002-7000-8000-000000001002"
+    },
+    {
+      "entityId": "urn:etalon:id:019cb000-0003-7000-8000-000000000003",
+      "role": "ins:AssistanceProvider",
+      "groundedBy": "urn:etalon:id:019cb000-1004-7000-8000-000000001004"
+    },
+    {
+      "entityId": "urn:etalon:id:019cb000-0004-7000-8000-000000000004",
+      "role": "ins:AssistanceProvider",
+      "groundedBy": "urn:etalon:id:019cb000-1005-7000-8000-000000001005"
+    }
+  ]
+}

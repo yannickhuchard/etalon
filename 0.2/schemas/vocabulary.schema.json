@@ -1,0 +1,296 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://amase.io/etalon/0.2-formal/schema/vocabulary.schema.json",
+  "title": "ETALON Formal Core Vocabulary Schema (Draft 0.2-formal)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "etalonFormal",
+    "namespace",
+    "version",
+    "name",
+    "extendsVocabularies",
+    "dimensions",
+    "kinds",
+    "roles",
+    "invariants"
+  ],
+  "properties": {
+    "etalonFormal": {
+      "const": "0.2-formal"
+    },
+    "namespace": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "extendsVocabularies": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]*$"
+      }
+    },
+    "dimensions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "base",
+        "units"
+      ],
+      "properties": {
+        "base": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "units": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "base",
+              "factor"
+            ],
+            "properties": {
+              "base": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "integer"
+                }
+              },
+              "factor": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "kinds": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9-]*:[A-Z][A-Za-z0-9]*$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "parent",
+          "abstract",
+          "description",
+          "properties"
+        ],
+        "properties": {
+          "parent": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[a-z][a-z0-9-]*:[A-Z][A-Za-z0-9]*$"
+          },
+          "abstract": {
+            "type": "boolean"
+          },
+          "isRelator": {
+            "type": "boolean"
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "properties": {
+            "type": "object",
+            "propertyNames": {
+              "pattern": "^[a-z][A-Za-z0-9]*$"
+            },
+            "additionalProperties": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "description"
+              ],
+              "properties": {
+                "type": {
+                  "enum": [
+                    "string",
+                    "integer",
+                    "number",
+                    "boolean",
+                    "date",
+                    "datetime",
+                    "interval",
+                    "uri",
+                    "uuid",
+                    "map",
+                    "quantity",
+                    "any"
+                  ]
+                },
+                "enum": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "ref": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9-]*:[A-Z][A-Za-z0-9]*$"
+                },
+                "dimension": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "list": {
+                  "type": "boolean"
+                },
+                "required": {
+                  "type": "boolean"
+                },
+                "description": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "oneOf": [
+                {
+                  "required": [
+                    "type"
+                  ]
+                },
+                {
+                  "required": [
+                    "enum"
+                  ]
+                },
+                {
+                  "required": [
+                    "ref"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "roles": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9-]*:[A-Z][A-Za-z0-9]*$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "category",
+          "parent",
+          "allowedKinds",
+          "groundedByRelators"
+        ],
+        "properties": {
+          "category": {
+            "enum": [
+              "role",
+              "phase",
+              "trait"
+            ]
+          },
+          "parent": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[a-z][a-z0-9-]*:[A-Z][A-Za-z0-9]*$"
+          },
+          "allowedKinds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*:[A-Z][A-Za-z0-9]*$"
+            }
+          },
+          "groundedByRelators": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*:[A-Z][A-Za-z0-9]*$"
+            }
+          }
+        }
+      }
+    },
+    "invariants": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "lexicon": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "concept",
+          "lang",
+          "form",
+          "relation"
+        ],
+        "properties": {
+          "concept": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*:[A-Z][A-Za-z0-9]*$"
+          },
+          "lang": {
+            "type": "string",
+            "minLength": 2
+          },
+          "form": {
+            "type": "string",
+            "minLength": 1
+          },
+          "relation": {
+            "enum": [
+              "preferredLabel",
+              "exactSynonym",
+              "altSynonym",
+              "narrowerSynonym",
+              "broaderSynonym",
+              "deprecatedAlias"
+            ]
+          },
+          "scope": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "vertical": {
+                "type": "string"
+              },
+              "jurisdiction": {
+                "type": "string"
+              },
+              "legalEntity": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
