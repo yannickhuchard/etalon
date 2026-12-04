@@ -1,0 +1,249 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://amase.io/etalon/0.2-formal/schema/commit.schema.json",
+  "title": "ETALON Formal Core Causal Commit Schema (CloudEvents 1.0)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "specversion",
+    "id",
+    "source",
+    "type",
+    "subject",
+    "time",
+    "datacontenttype",
+    "data"
+  ],
+  "$defs": {
+    "CanonicalId": {
+      "type": "string",
+      "pattern": "^urn:etalon:id:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+    },
+    "PatchOp": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "entity"
+          ],
+          "properties": {
+            "op": {
+              "const": "AddEntity"
+            },
+            "entity": {
+              "type": "object",
+              "required": [
+                "id",
+                "kind",
+                "properties"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "entity"
+          ],
+          "properties": {
+            "op": {
+              "const": "DelEntity"
+            },
+            "entity": {
+              "type": "object",
+              "required": [
+                "id",
+                "kind",
+                "properties"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "target",
+            "path",
+            "before",
+            "after"
+          ],
+          "properties": {
+            "op": {
+              "const": "SetAttr"
+            },
+            "target": {
+              "$ref": "#/$defs/CanonicalId"
+            },
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "before": {},
+            "after": {}
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "relator"
+          ],
+          "properties": {
+            "op": {
+              "const": "BindRel"
+            },
+            "relator": {
+              "type": "object",
+              "required": [
+                "id",
+                "kind",
+                "participants",
+                "properties"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "relator"
+          ],
+          "properties": {
+            "op": {
+              "const": "UnbindRel"
+            },
+            "relator": {
+              "type": "object",
+              "required": [
+                "id",
+                "kind",
+                "participants",
+                "properties"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "vocabulary"
+          ],
+          "properties": {
+            "op": {
+              "const": "SchemaExt"
+            },
+            "vocabulary": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "vocabulary"
+          ],
+          "properties": {
+            "op": {
+              "const": "SchemaRetract"
+            },
+            "vocabulary": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      ]
+    }
+  },
+  "properties": {
+    "specversion": {
+      "const": "1.0"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^urn:etalon:commit:[0-9a-fA-F-]+$"
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1
+    },
+    "type": {
+      "const": "io.amase.etalon.formal.Commit"
+    },
+    "subject": {
+      "$ref": "#/$defs/CanonicalId"
+    },
+    "time": {
+      "type": "string",
+      "minLength": 1
+    },
+    "datacontenttype": {
+      "const": "application/json"
+    },
+    "data": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "parents",
+        "commitHash",
+        "world",
+        "validAt",
+        "by",
+        "via",
+        "patches"
+      ],
+      "properties": {
+        "parents": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          }
+        },
+        "commitHash": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "world": {
+          "type": "string",
+          "minLength": 1
+        },
+        "validAt": {
+          "type": "string",
+          "minLength": 1
+        },
+        "by": {
+          "$ref": "#/$defs/CanonicalId"
+        },
+        "via": {
+          "type": "string",
+          "minLength": 1
+        },
+        "because": {
+          "$ref": "#/$defs/CanonicalId"
+        },
+        "patches": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/PatchOp"
+          }
+        }
+      }
+    }
+  }
+}

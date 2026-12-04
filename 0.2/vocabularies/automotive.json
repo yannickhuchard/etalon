@@ -1,0 +1,178 @@
+{
+  "etalonFormal": "0.2-formal",
+  "namespace": "aut",
+  "version": "0.2.0",
+  "name": "ETALON Automobile & Self-Driving Vehicles Vertical",
+  "extendsVocabularies": ["core"],
+  "dimensions": { "base": [], "units": {} },
+  "kinds": {
+    "aut:VehiclePlatform": {
+      "parent": "core:InformationEntity",
+      "abstract": false,
+      "description": "OEM E/E and chassis platform specification.",
+      "properties": {
+        "saeLevel": { "enum": ["L0", "L1", "L2", "L3", "L4", "L5"], "required": true, "description": "SAE J3016 automation level." }
+      }
+    },
+    "aut:AutonomousVehicle": {
+      "parent": "core:VehicleOrCraft",
+      "abstract": false,
+      "description": "Software-defined or autonomous road vehicle.",
+      "properties": {
+        "vin": { "type": "string", "required": true, "description": "Vehicle Identification Number." },
+        "saeMaxLevel": { "enum": ["L0", "L1", "L2", "L3", "L4", "L5"], "required": true, "description": "Certified SAE level." },
+        "drivingMode": { "enum": ["Manual", "Automated"], "required": true, "description": "Current driving engagement mode." },
+        "vehiclePhase": { "enum": ["Manual", "Automated", "TransitionToMRC", "MinimalRiskCondition"], "required": true, "description": "Operational safety phase." },
+        "oddRef": { "ref": "aut:OperationalDesignDomain", "required": true, "description": "Assigned Operational Design Domain." },
+        "currentRainMmH": { "type": "quantity", "dimension": "m/s", "description": "Observed precipitation intensity." },
+        "localizationErrorM": { "type": "quantity", "dimension": "m", "description": "Observed GNSS/SLAM localization uncertainty." },
+        "currentSpeedMs": { "type": "quantity", "dimension": "m/s", "description": "Observed vehicle speed." }
+      }
+    },
+    "aut:VehicleFleet": {
+      "parent": "core:Continuant",
+      "abstract": false,
+      "description": "Managed robotaxi or commercial vehicle fleet.",
+      "properties": {
+        "fleetSize": { "type": "quantity", "dimension": "1", "description": "Active vehicle count." }
+      }
+    },
+    "aut:ZoneController": {
+      "parent": "core:ComputeNode",
+      "abstract": false,
+      "description": "Zonal E/E compute controller or central AD compute unit.",
+      "properties": {
+        "busProtocol": { "enum": ["CAN-FD", "AutomotiveEthernet", "LIN", "FlexRay"], "required": true, "description": "Primary in-vehicle bus." }
+      }
+    },
+    "aut:PerceptionSensor": {
+      "parent": "core:Sensor",
+      "abstract": false,
+      "description": "LiDAR, radar, camera, IMU, or GNSS perception sensor.",
+      "properties": {
+        "perceptionType": { "enum": ["Lidar", "Radar", "Camera", "IMU", "GNSS"], "required": true, "description": "Sensor technology." }
+      }
+    },
+    "aut:ByWireActuator": {
+      "parent": "core:Actuator",
+      "abstract": false,
+      "description": "Steer-by-wire, brake-by-wire, or traction inverter actuator.",
+      "properties": {
+        "byWireSubsystem": { "enum": ["SteerByWire", "BrakeByWire", "PropulsionInverter"], "required": true, "description": "By-wire function." }
+      }
+    },
+    "aut:AutonomyStack": {
+      "parent": "core:EmbeddedFirmware",
+      "abstract": false,
+      "description": "Localization, perception, prediction, and motion-planning stack.",
+      "properties": {
+        "stackRelease": { "type": "string", "required": true, "description": "Signed autonomy release tag." }
+      }
+    },
+    "aut:SafetyMonitor": {
+      "parent": "core:EmbeddedFirmware",
+      "abstract": false,
+      "description": "ASIL-D hardware/software safety monitor gating actuator commands.",
+      "properties": {
+        "gatedActuators": { "ref": "aut:ByWireActuator", "list": true, "required": true, "description": "Monitored actuators." }
+      }
+    },
+    "aut:HdMap": {
+      "parent": "core:InformationEntity",
+      "abstract": false,
+      "description": "High-definition semantic lane and localization map.",
+      "properties": {
+        "mapAge": { "type": "quantity", "dimension": "s", "description": "Time since map verification." }
+      }
+    },
+    "aut:V2xChannel": {
+      "parent": "core:Network",
+      "abstract": false,
+      "description": "C-V2X or DSRC vehicle-to-everything communication channel.",
+      "properties": {
+        "v2xStandard": { "enum": ["C-V2X", "DSRC", "5G-NR"], "description": "Radio standard." }
+      }
+    },
+    "aut:OtaCampaign": {
+      "parent": "core:Execution",
+      "abstract": false,
+      "description": "UNECE R156 governed Over-The-Air software update campaign.",
+      "properties": {
+        "safetyCase": { "ref": "core:SafetyCase", "required": true, "description": "Approved safety case for target firmware." },
+        "rollbackReady": { "type": "boolean", "required": true, "description": "Verified A/B partition rollback." }
+      }
+    },
+    "aut:TripExecution": {
+      "parent": "core:Execution",
+      "abstract": false,
+      "description": "Autonomous or human-driven vehicle trip execution.",
+      "properties": {
+        "distance": { "type": "quantity", "dimension": "m", "required": true, "description": "Trip distance." }
+      }
+    },
+    "aut:DisengagementEvent": {
+      "parent": "core:Incident",
+      "abstract": false,
+      "description": "Automated driving disengagement or MRC takeover event.",
+      "properties": {
+        "cause": { "type": "string", "required": true, "description": "Root cause of disengagement." }
+      }
+    },
+    "aut:RemoteAssistanceSession": {
+      "parent": "core:Relator",
+      "abstract": false,
+      "isRelator": true,
+      "description": "Tele-guidance binding between human operator and autonomous vehicle.",
+      "properties": {
+        "operator": { "ref": "core:NaturalAgent", "required": true, "description": "Supervising remote operator." },
+        "vehicle": { "ref": "aut:AutonomousVehicle", "required": true, "description": "Assisted vehicle." }
+      }
+    },
+    "aut:OperationalDesignDomain": {
+      "parent": "core:OperationalEnvelope",
+      "abstract": false,
+      "description": "Formal ODD bounding weather, localization error, speed, and road class.",
+      "properties": {
+        "maxRainMmH": { "type": "quantity", "dimension": "m/s", "required": true, "description": "Maximum allowed precipitation." },
+        "maxLocalizationErrorM": { "type": "quantity", "dimension": "m", "required": true, "description": "Maximum allowed localization error." },
+        "maxSpeedMs": { "type": "quantity", "dimension": "m/s", "required": true, "description": "Maximum authorized speed." }
+      }
+    }
+  },
+  "roles": {
+    "aut:RemoteTaxiDriver": {
+      "category": "role",
+      "parent": "core:HumanInTheLoop",
+      "allowedKinds": ["core:NaturalAgent"],
+      "groundedByRelators": ["aut:RemoteAssistanceSession"]
+    }
+  },
+  "invariants": [
+    "odd-to-mrc-safety-invariant",
+    "asil-d-actuator-gating",
+    "unece-r156-ota-safety-case"
+  ],
+  "lexicon": [
+    { "concept": "aut:AutonomousVehicle", "lang": "en", "form": "autonomous vehicle", "relation": "preferredLabel" },
+    { "concept": "aut:AutonomousVehicle", "lang": "en", "form": "robotaxi", "relation": "exactSynonym" },
+    { "concept": "aut:AutonomousVehicle", "lang": "fr", "form": "véhicule autonome", "relation": "preferredLabel" },
+    { "concept": "aut:AutonomousVehicle", "lang": "fr", "form": "robotaxi", "relation": "exactSynonym" },
+    { "concept": "aut:AutonomousVehicle", "lang": "de", "form": "autonomes Fahrzeug", "relation": "preferredLabel" },
+    { "concept": "aut:AutonomousVehicle", "lang": "es", "form": "vehículo autónomo", "relation": "preferredLabel" },
+    { "concept": "aut:AutonomousVehicle", "lang": "ja", "form": "自動運転車", "relation": "preferredLabel" },
+    { "concept": "aut:RemoteTaxiDriver", "lang": "en", "form": "remote taxi driver", "relation": "preferredLabel" },
+    { "concept": "aut:RemoteTaxiDriver", "lang": "en", "form": "tele-operator", "relation": "exactSynonym" },
+    { "concept": "aut:RemoteTaxiDriver", "lang": "fr", "form": "télé-conducteur de taxi", "relation": "preferredLabel" },
+    { "concept": "aut:RemoteTaxiDriver", "lang": "fr", "form": "télé-conducteur", "relation": "exactSynonym" },
+    { "concept": "aut:RemoteTaxiDriver", "lang": "de", "form": "Fernsteuerungs-Taxifahrer", "relation": "preferredLabel" },
+    { "concept": "aut:RemoteTaxiDriver", "lang": "es", "form": "conductor remoto de taxi", "relation": "preferredLabel" },
+    { "concept": "aut:RemoteTaxiDriver", "lang": "ja", "form": "遠隔タクシードライバー", "relation": "preferredLabel" },
+    { "concept": "aut:OperationalDesignDomain", "lang": "en", "form": "operational design domain", "relation": "preferredLabel" },
+    { "concept": "aut:OperationalDesignDomain", "lang": "en", "form": "ODD", "relation": "exactSynonym" },
+    { "concept": "aut:OperationalDesignDomain", "lang": "fr", "form": "domaine de conception opérationnelle", "relation": "preferredLabel" },
+    { "concept": "aut:OperationalDesignDomain", "lang": "de", "form": "Betriebsauslegungsbereich", "relation": "preferredLabel" },
+    { "concept": "aut:DisengagementEvent", "lang": "en", "form": "disengagement", "relation": "preferredLabel" },
+    { "concept": "aut:DisengagementEvent", "lang": "fr", "form": "désengagement", "relation": "preferredLabel" },
+    { "concept": "aut:DisengagementEvent", "lang": "de", "form": "Übernahmeereignis", "relation": "preferredLabel" }
+  ]
+}

@@ -1,0 +1,1321 @@
+{
+  "etalonFormal": "0.2-formal",
+  "namespace": "core",
+  "version": "0.2.0",
+  "name": "ETALON Formal Core L1-L2 Ontology",
+  "extendsVocabularies": [],
+  "dimensions": {
+    "base": ["m", "kg", "s", "A", "K", "mol", "cd", "bit", "CCY", "CO2e", "ops", "tok"],
+    "units": {
+      "1": { "base": {}, "factor": 1 },
+      "m": { "base": { "m": 1 }, "factor": 1 },
+      "km": { "base": { "m": 1 }, "factor": 1000 },
+      "mm": { "base": { "m": 1 }, "factor": 0.001 },
+      "kg": { "base": { "kg": 1 }, "factor": 1 },
+      "s": { "base": { "s": 1 }, "factor": 1 },
+      "ms": { "base": { "s": 1 }, "factor": 0.001 },
+      "A": { "base": { "A": 1 }, "factor": 1 },
+      "K": { "base": { "K": 1 }, "factor": 1 },
+      "deg": { "base": {}, "factor": 0.017453292519943295 },
+      "rad": { "base": {}, "factor": 1 },
+      "Hz": { "base": { "s": -1 }, "factor": 1 },
+      "m/s": { "base": { "m": 1, "s": -1 }, "factor": 1 },
+      "mm/h": { "base": { "m": 1, "s": -1 }, "factor": 2.777777777777778e-7 },
+      "W": { "base": { "kg": 1, "m": 2, "s": -3 }, "factor": 1 },
+      "kW": { "base": { "kg": 1, "m": 2, "s": -3 }, "factor": 1000 },
+      "MW": { "base": { "kg": 1, "m": 2, "s": -3 }, "factor": 1000000 },
+      "V": { "base": { "kg": 1, "m": 2, "s": -3, "A": -1 }, "factor": 1 },
+      "VAr": { "base": { "kg": 1, "m": 2, "s": -3 }, "factor": 1 },
+      "MVAr": { "base": { "kg": 1, "m": 2, "s": -3 }, "factor": 1000000 },
+      "J": { "base": { "kg": 1, "m": 2, "s": -2 }, "factor": 1 },
+      "Wh": { "base": { "kg": 1, "m": 2, "s": -2 }, "factor": 3600 },
+      "MWh": { "base": { "kg": 1, "m": 2, "s": -2 }, "factor": 3600000000 },
+      "bit": { "base": { "bit": 1 }, "factor": 1 },
+      "bit/s": { "base": { "bit": 1, "s": -1 }, "factor": 1 },
+      "GB": { "base": { "bit": 1 }, "factor": 8000000000 },
+      "GiB": { "base": { "bit": 1 }, "factor": 8589934592 },
+      "EUR": { "base": { "CCY": 1 }, "factor": 1 },
+      "USD": { "base": { "CCY": 1 }, "factor": 1 },
+      "kgCO2e": { "base": { "CO2e": 1 }, "factor": 1 },
+      "gCO2e/kWh": { "base": { "CO2e": 1, "kg": -1, "m": -2, "s": 2 }, "factor": 2.777777777777778e-10 },
+      "ops": { "base": { "ops": 1 }, "factor": 1 },
+      "tok": { "base": { "tok": 1 }, "factor": 1 },
+      "dB": { "base": {}, "factor": 1 },
+      "dBW": { "base": { "kg": 1, "m": 2, "s": -3 }, "factor": 1 },
+      "p.u.": { "base": {}, "factor": 1 }
+    }
+  },
+  "kinds": {
+    "core:Thing": {
+      "parent": null,
+      "abstract": true,
+      "description": "Unique root of the ETALON Formal Core rigid kind tree.",
+      "properties": {
+        "summary": { "type": "string", "description": "Concise human-readable description." },
+        "aliases": { "type": "map", "description": "Scoped external aliases such as etalon01Uri." },
+        "links": { "type": "uri", "list": true, "description": "External reference URIs." },
+        "tags": { "type": "string", "list": true, "description": "Non-semantic indexing labels." }
+      }
+    },
+    "core:Continuant": {
+      "parent": "core:Thing",
+      "abstract": true,
+      "description": "Endurant entity bearing rigid identity across time.",
+      "properties": {
+        "lifespan": { "type": "interval", "description": "Valid-time existence interval." },
+        "owner": { "ref": "core:Party", "description": "Primary accountable party." },
+        "partOf": { "ref": "core:Continuant", "description": "Acyclic mereological parent." }
+      }
+    },
+    "core:Occurrent": {
+      "parent": "core:Thing",
+      "abstract": true,
+      "description": "Perdurant event, execution, or interaction unfolding over an interval.",
+      "properties": {
+        "validInterval": { "type": "interval", "required": true, "description": "Valid-time occurrence bounds." },
+        "recordedAt": { "type": "datetime", "required": true, "description": "Transaction timestamp." },
+        "participants": { "ref": "core:Thing", "list": true, "description": "Involved entities." }
+      }
+    },
+    "core:Relator": {
+      "parent": "core:Thing",
+      "abstract": true,
+      "isRelator": true,
+      "description": "Reified n-ary truthmaker connecting two or more participants.",
+      "properties": {
+        "effectiveInterval": { "type": "interval", "required": true, "description": "Validity interval of the binding." },
+        "relatorStatus": { "enum": ["active", "suspended", "expired"], "description": "Current lifecycle status of the relator." }
+      }
+    },
+    "core:Normative": {
+      "parent": "core:Thing",
+      "abstract": true,
+      "description": "Deontic or teleological constraint, rule, goal, or safety boundary.",
+      "properties": {
+        "modality": { "enum": ["O", "P", "F", "T"], "description": "Obligation, Permission, Prohibition, or Teleological." },
+        "normStatus": { "enum": ["proposed", "accepted", "superseded", "retired"], "description": "Governance status." },
+        "appliesTo": { "ref": "core:Thing", "list": true, "description": "Targeted subjects." }
+      }
+    },
+    "core:EpistemicConstruct": {
+      "parent": "core:Thing",
+      "abstract": true,
+      "description": "Meta-level architectural views, trajectories, and 4-order telemetry records.",
+      "properties": {
+        "world": { "type": "string", "required": true, "description": "Scenario or counterfactual world identifier." },
+        "asOfValid": { "type": "datetime", "description": "Valid-time reference instant." },
+        "asOfTx": { "type": "datetime", "description": "Transaction-time reference instant." }
+      }
+    },
+    "core:Party": {
+      "parent": "core:Continuant",
+      "abstract": true,
+      "description": "Agentive continuant capable of accountability and legal bindings.",
+      "properties": {
+        "jurisdiction": { "ref": "core:LegalJurisdiction", "description": "Primary legal jurisdiction." }
+      }
+    },
+    "core:NaturalAgent": {
+      "parent": "core:Party",
+      "abstract": false,
+      "description": "Biological human agent.",
+      "properties": {
+        "legalName": { "type": "string", "description": "Human legal name." },
+        "skills": { "ref": "core:Skill", "list": true, "description": "Demonstrated skills." }
+      }
+    },
+    "core:CollectiveAgent": {
+      "parent": "core:Party",
+      "abstract": true,
+      "description": "Organized collective of parties.",
+      "properties": {
+        "members": { "ref": "core:Party", "list": true, "description": "Member parties." }
+      }
+    },
+    "core:EnterpriseGroup": {
+      "parent": "core:CollectiveAgent",
+      "abstract": false,
+      "description": "Multi-entity corporate conglomerate or holding structure.",
+      "properties": {
+        "ultimateParent": { "ref": "core:LegalEntity", "required": true, "description": "Ultimate controlling legal entity." },
+        "consolidationPolicy": { "type": "string", "description": "Accounting and governance consolidation rule." }
+      }
+    },
+    "core:LegalEntity": {
+      "parent": "core:CollectiveAgent",
+      "abstract": false,
+      "description": "Incorporated entity bearing legal and regulatory accountability.",
+      "properties": {
+        "registrationId": { "type": "string", "required": true, "description": "Official registry identifier." },
+        "country": { "type": "string", "required": true, "description": "ISO 3166 country code." },
+        "legalForm": { "type": "string", "description": "Corporate legal form." },
+        "incorporationDate": { "type": "date", "description": "Date of legal incorporation." }
+      }
+    },
+    "core:BusinessUnit": {
+      "parent": "core:CollectiveAgent",
+      "abstract": false,
+      "description": "Organizational subdivision within a legal entity.",
+      "properties": {
+        "parentEntity": { "ref": "core:LegalEntity", "required": true, "description": "Controlling legal entity." },
+        "costCenter": { "ref": "core:CostCenter", "description": "Primary cost center." }
+      }
+    },
+    "core:Team": {
+      "parent": "core:CollectiveAgent",
+      "abstract": false,
+      "description": "Operational working team.",
+      "properties": {
+        "lead": { "ref": "core:NaturalAgent", "description": "Team lead." }
+      }
+    },
+    "core:GovernanceBoard": {
+      "parent": "core:CollectiveAgent",
+      "abstract": false,
+      "description": "Body authorized to approve architectural decisions and waivers.",
+      "properties": {
+        "charter": { "ref": "core:KnowledgeArtifact", "description": "Board governance charter." }
+      }
+    },
+    "core:Consortium": {
+      "parent": "core:CollectiveAgent",
+      "abstract": false,
+      "description": "Multi-enterprise alliance or standards consortium.",
+      "properties": {
+        "consortiumPurpose": { "type": "string", "description": "Mandate of the consortium." }
+      }
+    },
+    "core:Artifact": {
+      "parent": "core:Continuant",
+      "abstract": true,
+      "description": "Engineered software, data, physical, or virtual resource.",
+      "properties": {
+        "criticality": { "enum": ["low", "medium", "high", "vital"], "description": "Business or safety criticality." },
+        "monthlyCost": { "type": "quantity", "dimension": "CCY", "description": "Run-rate cost." },
+        "carbonFootprint": { "type": "quantity", "dimension": "CO2e", "description": "Attributed greenhouse gas emissions." }
+      }
+    },
+    "core:SoftwareArtifact": {
+      "parent": "core:Artifact",
+      "abstract": true,
+      "description": "Executable software component or model runtime.",
+      "properties": {
+        "repository": { "type": "uri", "description": "Source repository URI." },
+        "softwareVersion": { "type": "string", "description": "Semantic version or digest." },
+        "personalData": { "type": "boolean", "description": "Whether personal data is processed." },
+        "sbom": { "ref": "core:KnowledgeArtifact", "description": "Software bill of materials." }
+      }
+    },
+    "core:Application": {
+      "parent": "core:SoftwareArtifact",
+      "abstract": false,
+      "description": "Cohesive software application.",
+      "properties": {
+        "hosting": { "enum": ["saas", "cloud", "on-prem", "hybrid", "edge", "embedded"], "description": "Deployment model." },
+        "activeUsers": { "type": "quantity", "dimension": "1", "description": "Active user count." }
+      }
+    },
+    "core:Service": {
+      "parent": "core:SoftwareArtifact",
+      "abstract": false,
+      "description": "Modular runtime service.",
+      "properties": {
+        "runtimeClass": { "enum": ["stateless", "stateful", "daemon"], "description": "Execution profile." }
+      }
+    },
+    "core:Api": {
+      "parent": "core:SoftwareArtifact",
+      "abstract": false,
+      "description": "Network-addressable programmatic interface.",
+      "properties": {
+        "protocol": { "enum": ["REST", "GraphQL", "gRPC", "SOAP", "WebSocket", "Async", "other"], "description": "Wire protocol." },
+        "exposure": { "enum": ["internal", "partner", "public"], "description": "Audience exposure." },
+        "apiSpec": { "ref": "core:Schema", "description": "Interface contract specification." }
+      }
+    },
+    "core:McpServer": {
+      "parent": "core:SoftwareArtifact",
+      "abstract": false,
+      "description": "Model Context Protocol server exposing tools.",
+      "properties": {
+        "tools": { "type": "string", "list": true, "description": "Exposed tool names." },
+        "transport": { "enum": ["stdio", "http"], "description": "MCP transport." }
+      }
+    },
+    "core:AiAgent": {
+      "parent": "core:SoftwareArtifact",
+      "abstract": false,
+      "description": "Rigid software artifact exercising delegated autonomous action.",
+      "properties": {
+        "goal": { "type": "string", "required": true, "description": "Agent objective." },
+        "modelRuntime": { "ref": "core:ModelRuntime", "required": true, "description": "Backing model runtime." },
+        "toolRefs": { "ref": "core:SoftwareArtifact", "list": true, "description": "Bound tool artifacts." },
+        "autonomy": { "enum": ["informational", "suggests", "acts-with-approval", "acts-alone"], "required": true, "description": "Autonomy tier." }
+      }
+    },
+    "core:Orchestrator": {
+      "parent": "core:SoftwareArtifact",
+      "abstract": false,
+      "description": "Workflow or multi-agent coordinator.",
+      "properties": {
+        "engineType": { "type": "string", "description": "Orchestration engine classification." }
+      }
+    },
+    "core:ModelRuntime": {
+      "parent": "core:SoftwareArtifact",
+      "abstract": false,
+      "description": "Inference runtime serving model weights.",
+      "properties": {
+        "weights": { "ref": "core:ModelWeights", "required": true, "description": "Served model weights." },
+        "contextTokens": { "type": "quantity", "dimension": "tok", "description": "Maximum context window." },
+        "modelHosting": { "enum": ["api", "cloud", "self-hosted", "on-device"], "description": "Model hosting mode." }
+      }
+    },
+    "core:Pipeline": {
+      "parent": "core:SoftwareArtifact",
+      "abstract": false,
+      "description": "Data, ML training, or CI/CD execution pipeline.",
+      "properties": {
+        "pipelineMode": { "enum": ["batch", "stream", "on-demand", "ci-cd"], "description": "Execution trigger mode." },
+        "schedule": { "type": "string", "description": "Cron or cadence expression." }
+      }
+    },
+    "core:UserInterface": {
+      "parent": "core:SoftwareArtifact",
+      "abstract": false,
+      "description": "Human-facing interaction surface.",
+      "properties": {
+        "uiModality": { "enum": ["web", "mobile", "desktop", "voice", "cli", "chat", "xr"], "description": "Interaction channel." },
+        "languages": { "type": "string", "list": true, "description": "Supported BCP-47 locales." }
+      }
+    },
+    "core:Sdk": {
+      "parent": "core:SoftwareArtifact",
+      "abstract": false,
+      "description": "Embeddable client software development kit.",
+      "properties": {
+        "targetLanguage": { "type": "string", "description": "Programming language target." }
+      }
+    },
+    "core:EmbeddedFirmware": {
+      "parent": "core:SoftwareArtifact",
+      "abstract": false,
+      "description": "Real-time deterministic control firmware.",
+      "properties": {
+        "rtos": { "type": "string", "description": "Real-time operating system." },
+        "silLevel": { "enum": ["QM", "ASIL-A", "ASIL-B", "ASIL-C", "ASIL-D", "SIL1", "SIL2", "SIL3", "SIL4"], "description": "Safety integrity level." }
+      }
+    },
+    "core:DataCarrier": {
+      "parent": "core:Artifact",
+      "abstract": true,
+      "description": "Storage or transport medium distinct from encoded information content.",
+      "properties": {
+        "storageCapacity": { "type": "quantity", "dimension": "bit", "description": "Allocated storage capacity." },
+        "encryptionAtRest": { "type": "boolean", "description": "Whether encryption at rest is enabled." },
+        "retention": { "type": "string", "description": "Retention policy duration." },
+        "mediaType": { "type": "string", "description": "IANA media type for DCAT 3 Distribution alignment." },
+        "checksumSha256": { "type": "string", "description": "SHA-256 content digest for SPDX/DCAT 3 checksum alignment." }
+      }
+    },
+    "core:Database": {
+      "parent": "core:DataCarrier",
+      "abstract": false,
+      "description": "Persistent structured database engine.",
+      "properties": {
+        "dbEngine": { "type": "string", "required": true, "description": "Database technology." },
+        "dataModel": { "enum": ["relational", "document", "graph", "vector", "timeseries"], "description": "Storage paradigm." }
+      }
+    },
+    "core:ObjectStorage": {
+      "parent": "core:DataCarrier",
+      "abstract": false,
+      "description": "Immutable or versioned object bucket store.",
+      "properties": {
+        "immutableLock": { "type": "boolean", "description": "WORM object lock state." }
+      }
+    },
+    "core:Stream": {
+      "parent": "core:DataCarrier",
+      "abstract": false,
+      "description": "Ordered event stream, topic, or message queue.",
+      "properties": {
+        "delivery": { "enum": ["at-most-once", "at-least-once", "exactly-once"], "description": "Delivery guarantee." },
+        "ordered": { "type": "boolean", "description": "Partition ordering guarantee." }
+      }
+    },
+    "core:Cache": {
+      "parent": "core:DataCarrier",
+      "abstract": false,
+      "description": "Low-latency ephemeral cache.",
+      "properties": {
+        "evictionPolicy": { "type": "string", "description": "Cache eviction strategy." }
+      }
+    },
+    "core:Memory": {
+      "parent": "core:DataCarrier",
+      "abstract": false,
+      "description": "Stateful conversational or agentic memory store.",
+      "properties": {
+        "memoryScope": { "enum": ["session", "person", "team", "enterprise"], "description": "Visibility scope." }
+      }
+    },
+    "core:KnowledgeBase": {
+      "parent": "core:DataCarrier",
+      "abstract": false,
+      "description": "Indexed retrieval repository.",
+      "properties": {
+        "retrievalMode": { "enum": ["lexical", "vector", "hybrid", "graph"], "description": "Search retrieval mode." }
+      }
+    },
+    "core:PhysicalArtifact": {
+      "parent": "core:Artifact",
+      "abstract": true,
+      "description": "Matter- and energy-bearing physical asset.",
+      "properties": {
+        "serialNumber": { "type": "string", "description": "Manufacturer serial number." },
+        "spatialLocation": { "ref": "core:SpatialFrame", "description": "Assigned spatial or jurisdictional frame." },
+        "mass": { "type": "quantity", "dimension": "kg", "description": "Physical mass." },
+        "powerDraw": { "type": "quantity", "dimension": "W", "description": "Nominal electrical power draw." }
+      }
+    },
+    "core:Facility": {
+      "parent": "core:PhysicalArtifact",
+      "abstract": false,
+      "description": "Physical building, plant, datacentre, or site.",
+      "properties": {
+        "facilityKind": { "enum": ["datacentre", "factory", "substation", "plant", "ground-station", "launch-site", "office"], "description": "Facility role." }
+      }
+    },
+    "core:ComputeNode": {
+      "parent": "core:PhysicalArtifact",
+      "abstract": false,
+      "description": "Physical compute hardware node.",
+      "properties": {
+        "cpuCores": { "type": "quantity", "dimension": "1", "description": "Physical core count." },
+        "memorySize": { "type": "quantity", "dimension": "bit", "description": "Installed RAM." },
+        "accelerator": { "type": "string", "description": "GPU/TPU/NPU hardware." }
+      }
+    },
+    "core:NetworkNode": {
+      "parent": "core:PhysicalArtifact",
+      "abstract": false,
+      "description": "Physical router, switch, firewall, or RF transceiver.",
+      "properties": {
+        "throughput": { "type": "quantity", "dimension": "bit/s", "description": "Rated forwarding throughput." }
+      }
+    },
+    "core:Sensor": {
+      "parent": "core:PhysicalArtifact",
+      "abstract": false,
+      "description": "Physical measurement transducer.",
+      "properties": {
+        "sensorModality": { "type": "string", "required": true, "description": "Sensed physical phenomenon." },
+        "sampleRate": { "type": "quantity", "dimension": "Hz", "description": "Sampling frequency." },
+        "accuracySpec": { "type": "string", "description": "Calibrated error specification." }
+      }
+    },
+    "core:Actuator": {
+      "parent": "core:PhysicalArtifact",
+      "abstract": false,
+      "description": "Physical control effector.",
+      "properties": {
+        "actuationDomain": { "enum": ["mechanical", "electrical", "hydraulic", "propulsive"], "description": "Physical actuation domain." }
+      }
+    },
+    "core:VehicleOrCraft": {
+      "parent": "core:PhysicalArtifact",
+      "abstract": false,
+      "description": "Mobile road, rail, marine, air, or space platform.",
+      "properties": {
+        "craftDomain": { "enum": ["road", "rail", "marine", "air", "space"], "description": "Operating medium." }
+      }
+    },
+    "core:EnergyAsset": {
+      "parent": "core:PhysicalArtifact",
+      "abstract": false,
+      "description": "Generation, storage, or grid power asset.",
+      "properties": {
+        "ratedPower": { "type": "quantity", "dimension": "W", "description": "Nameplate power rating." },
+        "energyCapacity": { "type": "quantity", "dimension": "J", "description": "Stored energy capacity." }
+      }
+    },
+    "core:Equipment": {
+      "parent": "core:PhysicalArtifact",
+      "abstract": false,
+      "description": "Industrial machinery or edge device.",
+      "properties": {
+        "equipmentClass": { "type": "string", "description": "Equipment classification." }
+      }
+    },
+    "core:VirtualResource": {
+      "parent": "core:Artifact",
+      "abstract": true,
+      "description": "Software-defined compute, network, or isolation resource.",
+      "properties": {
+        "hostRef": { "ref": "core:Artifact", "description": "Underlying execution host." }
+      }
+    },
+    "core:Container": {
+      "parent": "core:VirtualResource",
+      "abstract": false,
+      "description": "OCI container workload.",
+      "properties": {
+        "image": { "type": "string", "required": true, "description": "Container image reference." },
+        "replicas": { "type": "quantity", "dimension": "1", "description": "Replica count." },
+        "cpuLimit": { "type": "quantity", "dimension": "1", "description": "vCPU limit." },
+        "memoryLimit": { "type": "quantity", "dimension": "bit", "description": "Memory limit." }
+      }
+    },
+    "core:VirtualMachine": {
+      "parent": "core:VirtualResource",
+      "abstract": false,
+      "description": "Hypervisor virtual machine.",
+      "properties": {
+        "operatingSystem": { "type": "string", "description": "Guest OS." },
+        "vcpu": { "type": "quantity", "dimension": "1", "description": "Allocated vCPUs." },
+        "vmMemory": { "type": "quantity", "dimension": "bit", "description": "Allocated RAM." }
+      }
+    },
+    "core:Platform": {
+      "parent": "core:VirtualResource",
+      "abstract": false,
+      "description": "Runtime hosting platform.",
+      "properties": {
+        "platformKind": { "enum": ["k8s", "paas", "serverless", "mainframe"], "description": "Platform architecture." }
+      }
+    },
+    "core:Network": {
+      "parent": "core:VirtualResource",
+      "abstract": false,
+      "description": "Logical network segment, VLAN, or fieldbus.",
+      "properties": {
+        "cidr": { "type": "string", "description": "Address range." },
+        "isolation": { "enum": ["public", "private", "air-gapped"], "description": "Isolation posture." }
+      }
+    },
+    "core:Zone": {
+      "parent": "core:VirtualResource",
+      "abstract": false,
+      "description": "Security trust zone or SDLC environment.",
+      "properties": {
+        "trustLevel": { "enum": ["untrusted", "restricted", "trusted", "safety-isolated"], "description": "Trust classification." },
+        "realData": { "type": "boolean", "description": "Whether production data is permitted." }
+      }
+    },
+    "core:SpatialFrame": {
+      "parent": "core:Continuant",
+      "abstract": true,
+      "description": "Generalized terrestrial, orbital, topological, or legal space.",
+      "properties": {
+        "frameStandard": { "type": "string", "required": true, "description": "Coordinate or jurisdictional standard." }
+      }
+    },
+    "core:TerrestrialLocation": {
+      "parent": "core:SpatialFrame",
+      "abstract": false,
+      "description": "WGS84 terrestrial coordinate frame.",
+      "properties": {
+        "lat": { "type": "quantity", "dimension": "1", "description": "Latitude in degrees." },
+        "lon": { "type": "quantity", "dimension": "1", "description": "Longitude in degrees." },
+        "alt": { "type": "quantity", "dimension": "m", "description": "Altitude above ellipsoid." }
+      }
+    },
+    "core:OrbitalFrame": {
+      "parent": "core:SpatialFrame",
+      "abstract": false,
+      "description": "Celestial mechanics reference frame.",
+      "properties": {
+        "regime": { "enum": ["LEO", "MEO", "GEO", "HEO", "Lagrange", "Cislunar"], "required": true, "description": "Orbital regime." },
+        "referenceFrame": { "enum": ["ECI-J2000", "ECEF"], "required": true, "description": "Coordinate axes." }
+      }
+    },
+    "core:TopologicalFrame": {
+      "parent": "core:SpatialFrame",
+      "abstract": false,
+      "description": "Graph topology for grids, roads, or AS networks.",
+      "properties": {
+        "graphKind": { "enum": ["grid", "road", "network", "rail"], "description": "Topology type." }
+      }
+    },
+    "core:LegalJurisdiction": {
+      "parent": "core:SpatialFrame",
+      "abstract": false,
+      "description": "Sovereign or regulatory jurisdiction.",
+      "properties": {
+        "isoCode": { "type": "string", "required": true, "description": "Jurisdiction code such as EU-GDPR or US-CA." },
+        "authority": { "ref": "core:CollectiveAgent", "description": "Supervising regulatory body." }
+      }
+    },
+    "core:EconomicResource": {
+      "parent": "core:Continuant",
+      "abstract": true,
+      "description": "Financial or value-bearing enterprise resource.",
+      "properties": {
+        "currency": { "type": "string", "description": "ISO 4217 currency code." },
+        "bookValue": { "type": "quantity", "dimension": "CCY", "description": "Current valuation." }
+      }
+    },
+    "core:FinancialAccount": {
+      "parent": "core:EconomicResource",
+      "abstract": false,
+      "description": "Account tracking monetary balances.",
+      "properties": {
+        "accountNumber": { "type": "string", "description": "Account identifier." },
+        "balance": { "type": "quantity", "dimension": "CCY", "required": true, "description": "Current account balance." }
+      }
+    },
+    "core:Ledger": {
+      "parent": "core:EconomicResource",
+      "abstract": false,
+      "description": "Conservation-governed accounting, actuarial, or energy ledger.",
+      "properties": {
+        "ledgerKind": { "enum": ["accounting", "actuarial", "energy", "carbon"], "required": true, "description": "Conservation domain." },
+        "debitsTotal": { "type": "quantity", "dimension": "CCY", "description": "Cumulative debits." },
+        "creditsTotal": { "type": "quantity", "dimension": "CCY", "description": "Cumulative credits." }
+      }
+    },
+    "core:Budget": {
+      "parent": "core:EconomicResource",
+      "abstract": false,
+      "description": "Time-bounded financial spending limit.",
+      "properties": {
+        "cap": { "type": "quantity", "dimension": "CCY", "required": true, "description": "Authorized cap." },
+        "budgetPeriod": { "type": "interval", "required": true, "description": "Budget validity window." }
+      }
+    },
+    "core:CostCenter": {
+      "parent": "core:EconomicResource",
+      "abstract": false,
+      "description": "Organizational cost attribution unit.",
+      "properties": {
+        "costCode": { "type": "string", "required": true, "description": "Accounting code." }
+      }
+    },
+    "core:IntellectualProperty": {
+      "parent": "core:EconomicResource",
+      "abstract": false,
+      "description": "Protected patent, copyright, or trade secret.",
+      "properties": {
+        "ipKind": { "enum": ["patent", "copyright", "trademark", "trade-secret"], "description": "Legal IP category." }
+      }
+    },
+    "core:Offering": {
+      "parent": "core:EconomicResource",
+      "abstract": false,
+      "description": "Market-facing product or business service.",
+      "properties": {
+        "offeringKind": { "enum": ["product", "business-service"], "description": "Offering classification." },
+        "capabilities": { "ref": "core:Capability", "list": true, "description": "Delivered capabilities." }
+      }
+    },
+    "core:IntrinsicDisposition": {
+      "parent": "core:Continuant",
+      "abstract": true,
+      "description": "Capability, skill, port, loop, or debt borne by a continuant.",
+      "properties": {
+        "bearer": { "ref": "core:Continuant", "required": true, "description": "Hosting continuant." }
+      }
+    },
+    "core:Capability": {
+      "parent": "core:IntrinsicDisposition",
+      "abstract": false,
+      "description": "Organizational or technical capability.",
+      "properties": {
+        "maturity": { "enum": ["initial", "repeatable", "defined", "managed", "optimised"], "description": "Maturity level." }
+      }
+    },
+    "core:Skill": {
+      "parent": "core:IntrinsicDisposition",
+      "abstract": false,
+      "description": "Competency level and sourcing availability.",
+      "properties": {
+        "skillLevel": { "enum": ["basic", "working", "expert"], "description": "Proficiency tier." },
+        "sourcing": { "enum": ["internal", "external", "scarce"], "description": "Market availability." }
+      }
+    },
+    "core:Vulnerability": {
+      "parent": "core:IntrinsicDisposition",
+      "abstract": false,
+      "description": "Exploitable hardware or software weakness.",
+      "properties": {
+        "cveId": { "type": "string", "description": "CVE identifier." },
+        "cvss": { "type": "quantity", "dimension": "1", "description": "CVSS base score." }
+      }
+    },
+    "core:SystemicDebt": {
+      "parent": "core:IntrinsicDisposition",
+      "abstract": false,
+      "description": "Accumulated technical, architectural, or regulatory remediation debt.",
+      "properties": {
+        "debtKind": { "enum": ["technical", "architectural", "data", "regulatory"], "description": "Debt category." },
+        "interest": { "type": "string", "description": "Compounding operational drag." }
+      }
+    },
+    "core:Port": {
+      "parent": "core:IntrinsicDisposition",
+      "abstract": false,
+      "description": "Typed boundary interface for decorated-cospan assembly.",
+      "properties": {
+        "direction": { "enum": ["in", "out", "inout"], "required": true, "description": "Flow polarity." },
+        "portKind": { "enum": ["api", "event", "power", "rf", "mechanical", "telemetry"], "required": true, "description": "Interface medium." },
+        "portContract": { "ref": "core:Schema", "description": "Bound contract schema." }
+      }
+    },
+    "core:ControlLoop": {
+      "parent": "core:IntrinsicDisposition",
+      "abstract": false,
+      "description": "Closed cyber-physical sensor-controller-actuator feedback loop.",
+      "properties": {
+        "sensors": { "ref": "core:Sensor", "list": true, "description": "Input sensors." },
+        "controller": { "ref": "core:SoftwareArtifact", "description": "Control logic." },
+        "actuators": { "ref": "core:Actuator", "list": true, "description": "Output effectors." },
+        "cycleTime": { "type": "quantity", "dimension": "s", "description": "Control loop period." }
+      }
+    },
+    "core:InformationEntity": {
+      "parent": "core:Continuant",
+      "abstract": true,
+      "description": "Abstract informational content independent of physical or digital carrier.",
+      "properties": {
+        "classification": { "enum": ["public", "internal", "confidential", "secret"], "required": true, "description": "Sensitivity tier." },
+        "infoPersonalData": { "type": "boolean", "description": "Contains PII/personal data." },
+        "allowedJurisdictions": { "ref": "core:LegalJurisdiction", "list": true, "description": "Authorized sovereign jurisdictions." },
+        "datasetVersion": { "type": "string", "description": "Version identifier for DCAT 3 dcat:version alignment." },
+        "temporalResolution": { "type": "string", "description": "ISO 8601 duration for DCAT 3 temporalResolution." },
+        "spatialResolutionMeters": { "type": "quantity", "dimension": "m", "description": "Spatial resolution in meters for DCAT 3 alignment." }
+      }
+    },
+    "core:DomainConcept": {
+      "parent": "core:InformationEntity",
+      "abstract": false,
+      "description": "Canonical enterprise business concept.",
+      "properties": {
+        "canonicalDefinition": { "type": "string", "required": true, "description": "Formal domain definition." }
+      }
+    },
+    "core:Schema": {
+      "parent": "core:InformationEntity",
+      "abstract": false,
+      "description": "Formal machine-readable interface or data contract.",
+      "properties": {
+        "schemaFormat": { "enum": ["json-schema", "openapi", "asyncapi", "protobuf", "sql", "shacl"], "description": "Specification format." },
+        "specUri": { "type": "uri", "description": "Canonical schema document URI." }
+      }
+    },
+    "core:Prompt": {
+      "parent": "core:InformationEntity",
+      "abstract": false,
+      "description": "Governed prompt template.",
+      "properties": {
+        "templateHash": { "type": "string", "required": true, "description": "Content digest." }
+      }
+    },
+    "core:ModelWeights": {
+      "parent": "core:InformationEntity",
+      "abstract": false,
+      "description": "Immutable trained ML model weights.",
+      "properties": {
+        "parameterCount": { "type": "quantity", "dimension": "1", "description": "Parameter count." },
+        "digest": { "type": "string", "required": true, "description": "Cryptographic digest." }
+      }
+    },
+    "core:SourceCode": {
+      "parent": "core:InformationEntity",
+      "abstract": false,
+      "description": "Versioned source code artifact.",
+      "properties": {
+        "commitHash": { "type": "string", "description": "Git commit hash." },
+        "language": { "type": "string", "description": "Implementation language." }
+      }
+    },
+    "core:ProcessSpec": {
+      "parent": "core:InformationEntity",
+      "abstract": false,
+      "description": "Abstract process or customer journey blueprint.",
+      "properties": {
+        "trigger": { "type": "string", "description": "Initiating trigger." },
+        "outcome": { "type": "string", "description": "Expected outcome." },
+        "steps": { "type": "string", "list": true, "description": "Ordered step descriptions." }
+      }
+    },
+    "core:KnowledgeArtifact": {
+      "parent": "core:InformationEntity",
+      "abstract": false,
+      "description": "Documentation, runbook, pattern, or architecture description.",
+      "properties": {
+        "docKind": { "enum": ["document", "runbook", "pattern", "glossary", "architecture-desc"], "description": "Artifact category." },
+        "docUrl": { "type": "uri", "description": "Published document URI." }
+      }
+    },
+    "core:DatasetSeries": {
+      "parent": "core:InformationEntity",
+      "abstract": false,
+      "description": "Ordered collection of datasets aligned with W3C DCAT 3 dcat:DatasetSeries.",
+      "properties": {
+        "seriesMembers": { "ref": "core:InformationEntity", "list": true, "description": "Ordered member datasets." },
+        "cadence": { "type": "string", "description": "Publication cadence." },
+        "previousSeriesVersion": { "ref": "core:DatasetSeries", "description": "Prior version in dcat:previousVersion chain." }
+      }
+    },
+    "core:Execution": {
+      "parent": "core:Occurrent",
+      "abstract": false,
+      "description": "Time-bounded process, deployment, audit, or mission execution.",
+      "properties": {
+        "spec": { "ref": "core:ProcessSpec", "description": "Executed specification." },
+        "executor": { "ref": "core:Continuant", "required": true, "description": "Executing actor or system." },
+        "outcome": { "enum": ["succeeded", "failed", "aborted"], "description": "Execution result." }
+      }
+    },
+    "core:Interaction": {
+      "parent": "core:Occurrent",
+      "abstract": false,
+      "description": "Time-bounded exchange between two continuants.",
+      "properties": {
+        "initiator": { "ref": "core:Continuant", "required": true, "description": "Initiating entity." },
+        "responder": { "ref": "core:Continuant", "required": true, "description": "Responding entity." },
+        "payload": { "ref": "core:InformationEntity", "description": "Exchanged information." }
+      }
+    },
+    "core:Incident": {
+      "parent": "core:Occurrent",
+      "abstract": false,
+      "description": "Operational disruption, outage, or security breach.",
+      "properties": {
+        "incidentSeverity": { "enum": ["sev1", "sev2", "sev3", "sev4"], "required": true, "description": "Severity level." },
+        "affected": { "ref": "core:Continuant", "list": true, "description": "Impacted entities." }
+      }
+    },
+    "core:CorporateEvolutionEvent": {
+      "parent": "core:Occurrent",
+      "abstract": true,
+      "description": "Structural corporate topology transformation event.",
+      "properties": {
+        "entitiesIn": { "ref": "core:LegalEntity", "list": true, "required": true, "description": "Input legal entities." },
+        "entitiesOut": { "ref": "core:LegalEntity", "list": true, "required": true, "description": "Resulting legal entities." }
+      }
+    },
+    "core:MergerEvent": {
+      "parent": "core:CorporateEvolutionEvent",
+      "abstract": false,
+      "description": "Legal fusion of two or more entities into a successor.",
+      "properties": {
+        "dedupMap": { "ref": "core:IdentityEquivalence", "list": true, "description": "Coequalizer identity equivalences." }
+      }
+    },
+    "core:AcquisitionEvent": {
+      "parent": "core:CorporateEvolutionEvent",
+      "abstract": false,
+      "description": "Acquisition of controlling interest in a target entity.",
+      "properties": {
+        "controlRelator": { "ref": "core:CorporateControlRelator", "required": true, "description": "Resulting control binding." }
+      }
+    },
+    "core:DivisionEvent": {
+      "parent": "core:CorporateEvolutionEvent",
+      "abstract": false,
+      "description": "Corporate spin-off, carve-out, or split-up.",
+      "properties": {
+        "divisionMode": { "enum": ["spin-off", "carve-out", "split-up"], "required": true, "description": "Division pattern." },
+        "tsas": { "ref": "core:TransitionServiceAgreement", "list": true, "description": "Transitional service agreements." }
+      }
+    },
+    "core:JointVentureEvent": {
+      "parent": "core:CorporateEvolutionEvent",
+      "abstract": false,
+      "description": "Formation of a jointly controlled entity.",
+      "properties": {
+        "parentShares": { "type": "map", "description": "Equity share breakdown by legal entity." }
+      }
+    },
+    "core:ChangeEndeavor": {
+      "parent": "core:Occurrent",
+      "abstract": false,
+      "description": "Project or program transforming enterprise architecture.",
+      "properties": {
+        "endeavorKind": { "enum": ["project", "program"], "description": "Endeavor scope." },
+        "budget": { "ref": "core:Budget", "description": "Allocated budget." }
+      }
+    },
+    "core:Employment": {
+      "parent": "core:Relator",
+      "abstract": false,
+      "isRelator": true,
+      "description": "Employment binding grounding the Employee role.",
+      "properties": {
+        "employer": { "ref": "core:CollectiveAgent", "required": true, "description": "Employing organization." },
+        "employee": { "ref": "core:NaturalAgent", "required": true, "description": "Employed person." },
+        "roleTitle": { "type": "string", "description": "Job role title." }
+      }
+    },
+    "core:Ownership": {
+      "parent": "core:Relator",
+      "abstract": false,
+      "isRelator": true,
+      "description": "Ownership of a continuant by a party.",
+      "properties": {
+        "ownerParty": { "ref": "core:Party", "required": true, "description": "Owning party." },
+        "asset": { "ref": "core:Continuant", "required": true, "description": "Owned continuant." },
+        "share": { "type": "quantity", "dimension": "1", "description": "Ownership fraction [0,1]." }
+      }
+    },
+    "core:CorporateControlRelator": {
+      "parent": "core:Relator",
+      "abstract": false,
+      "isRelator": true,
+      "description": "Equity and voting control link inside an enterprise group.",
+      "properties": {
+        "parentOrg": { "ref": "core:CollectiveAgent", "required": true, "description": "Controlling parent." },
+        "subsidiary": { "ref": "core:LegalEntity", "required": true, "description": "Controlled subsidiary." },
+        "equity": { "type": "quantity", "dimension": "1", "required": true, "description": "Equity fraction [0,1]." },
+        "voting": { "type": "quantity", "dimension": "1", "required": true, "description": "Voting fraction [0,1]." },
+        "consolidation": { "enum": ["Full", "Proportional", "Equity", "None"], "required": true, "description": "Financial consolidation mode." }
+      }
+    },
+    "core:SuccessionRelator": {
+      "parent": "core:Relator",
+      "abstract": false,
+      "isRelator": true,
+      "description": "Legal succession link across mergers or divisions.",
+      "properties": {
+        "predecessor": { "ref": "core:LegalEntity", "required": true, "description": "Predecessor legal entity." },
+        "successor": { "ref": "core:LegalEntity", "required": true, "description": "Successor legal entity." },
+        "evolutionEvent": { "ref": "core:CorporateEvolutionEvent", "required": true, "description": "Causing corporate event." }
+      }
+    },
+    "core:IdentityEquivalence": {
+      "parent": "core:Relator",
+      "abstract": false,
+      "isRelator": true,
+      "description": "Coequalizer equivalence unifying duplicate pre-merger IDs.",
+      "properties": {
+        "canonicalTarget": { "ref": "core:Thing", "required": true, "description": "Canonical surviving ID." },
+        "mergedAliasIds": { "type": "string", "list": true, "required": true, "description": "Merged historical canonical IDs." },
+        "mergerEvent": { "ref": "core:MergerEvent", "required": true, "description": "Authorizing merger event." }
+      }
+    },
+    "core:ClonedFrom": {
+      "parent": "core:Relator",
+      "abstract": false,
+      "isRelator": true,
+      "description": "Genealogy link from a newly minted clone ID to its source.",
+      "properties": {
+        "clone": { "ref": "core:Continuant", "required": true, "description": "Freshly cloned continuant." },
+        "sourceEntity": { "ref": "core:Continuant", "required": true, "description": "Original continuant." },
+        "divisionEvent": { "ref": "core:DivisionEvent", "required": true, "description": "Division event creating the clone." }
+      }
+    },
+    "core:TransitionServiceAgreement": {
+      "parent": "core:Relator",
+      "abstract": false,
+      "isRelator": true,
+      "description": "Time-bounded post-division shared service contract.",
+      "properties": {
+        "tsaProvider": { "ref": "core:LegalEntity", "required": true, "description": "Providing legal entity." },
+        "tsaConsumer": { "ref": "core:LegalEntity", "required": true, "description": "Consuming spin-off entity." },
+        "services": { "ref": "core:SoftwareArtifact", "list": true, "required": true, "description": "Covered shared services." },
+        "until": { "type": "datetime", "required": true, "description": "Hard expiry timestamp." }
+      }
+    },
+    "core:Delegation": {
+      "parent": "core:Relator",
+      "abstract": false,
+      "isRelator": true,
+      "description": "Accountable authority delegation chain to a person or AI agent.",
+      "properties": {
+        "principal": { "ref": "core:Party", "required": true, "description": "Delegating party." },
+        "delegate": { "ref": "core:Thing", "required": true, "description": "NaturalAgent or AiAgent delegate." },
+        "scope": { "type": "string", "required": true, "description": "Authorized action scope." },
+        "delegationUntil": { "type": "datetime", "description": "Delegation expiry timestamp." },
+        "budgetCap": { "type": "quantity", "dimension": "CCY", "description": "Delegated spend ceiling." }
+      }
+    },
+    "core:Contract": {
+      "parent": "core:Relator",
+      "abstract": false,
+      "isRelator": true,
+      "description": "Binding legal agreement among two or more parties.",
+      "properties": {
+        "contractParties": { "ref": "core:Party", "list": true, "required": true, "description": "Contracting parties." },
+        "subjectRefs": { "ref": "core:Continuant", "list": true, "description": "Covered assets or offerings." },
+        "contractUntil": { "type": "date", "description": "Contract expiration date." }
+      }
+    },
+    "core:ServiceBinding": {
+      "parent": "core:Relator",
+      "abstract": false,
+      "isRelator": true,
+      "description": "Runtime invocation binding between caller and service or port.",
+      "properties": {
+        "caller": { "ref": "core:Continuant", "required": true, "description": "Calling artifact or port." },
+        "callee": { "ref": "core:Continuant", "required": true, "description": "Target API, service, or port." },
+        "bindingProtocol": { "type": "string", "description": "Interaction protocol." },
+        "latencyMs": { "type": "quantity", "dimension": "s", "description": "Observed or budgeted hop latency." }
+      }
+    },
+    "core:DataFlowBinding": {
+      "parent": "core:Relator",
+      "abstract": false,
+      "isRelator": true,
+      "description": "Directed data flow carrying information entities between continuants.",
+      "properties": {
+        "flowSource": { "ref": "core:Continuant", "required": true, "description": "Source continuant." },
+        "flowTarget": { "ref": "core:Continuant", "required": true, "description": "Target continuant." },
+        "carriedInfo": { "ref": "core:InformationEntity", "list": true, "description": "Carried information entities." },
+        "flowMode": { "enum": ["batch", "stream", "on-demand"], "description": "Transfer mode." }
+      }
+    },
+    "core:DeploymentBinding": {
+      "parent": "core:Relator",
+      "abstract": false,
+      "isRelator": true,
+      "description": "Acyclic deployment of software or virtual workload onto a host.",
+      "properties": {
+        "workload": { "ref": "core:Artifact", "required": true, "description": "Deployed artifact." },
+        "host": { "ref": "core:Artifact", "required": true, "description": "Hosting platform or physical node." }
+      }
+    },
+    "core:ProtectionBinding": {
+      "parent": "core:Relator",
+      "abstract": false,
+      "isRelator": true,
+      "description": "Security boundary or guardrail protecting a target continuant.",
+      "properties": {
+        "guard": { "ref": "core:Continuant", "required": true, "description": "Protecting guard carrying SecurityBoundary trait." },
+        "protectedTarget": { "ref": "core:Continuant", "required": true, "description": "Protected target." }
+      }
+    },
+    "core:RealisationBinding": {
+      "parent": "core:Relator",
+      "abstract": false,
+      "isRelator": true,
+      "description": "Cross-layer refinement realization link.",
+      "properties": {
+        "realiser": { "ref": "core:Continuant", "required": true, "description": "Implementing continuant." },
+        "realised": { "ref": "core:Thing", "required": true, "description": "Realized capability, offering, or requirement." }
+      }
+    },
+    "core:PhysicalLink": {
+      "parent": "core:Relator",
+      "abstract": false,
+      "isRelator": true,
+      "description": "Physical communication, electrical, or mechanical link.",
+      "properties": {
+        "endA": { "ref": "core:Continuant", "required": true, "description": "First physical endpoint or port." },
+        "endB": { "ref": "core:Continuant", "required": true, "description": "Second physical endpoint or port." },
+        "medium": { "enum": ["fiber", "rf", "copper", "hv-ac", "v2x", "mechanical"], "required": true, "description": "Physical medium." }
+      }
+    },
+    "core:LexicalAlignment": {
+      "parent": "core:Relator",
+      "abstract": false,
+      "isRelator": true,
+      "description": "Governs multilingual term equivalence, synonym mapping, and disambiguation for a consortium or enterprise group.",
+      "properties": {
+        "aligningParty": { "ref": "core:Party", "required": true, "description": "Party or consortium declaring the lexical alignment." },
+        "alignedTarget": { "ref": "core:Thing", "required": true, "description": "Target entity, kind, or concept." },
+        "surfaceForm": { "type": "string", "required": true, "description": "Natural-language term or local synonym." },
+        "lang": { "type": "string", "required": true, "description": "BCP-47 language tag." },
+        "equivalenceRelation": { "enum": ["preferredLabel", "exactSynonym", "altSynonym", "narrowerSynonym", "broaderSynonym", "deprecatedAlias"], "required": true, "description": "Semantic equivalence relation." },
+        "targetConcept": { "type": "string", "required": true, "description": "Canonical ETALON concept URI or kind ID." },
+        "scopeVertical": { "type": "string", "description": "Optional vertical namespace scope for homonym disambiguation." },
+        "scopeJurisdiction": { "type": "string", "description": "Optional jurisdiction scope." }
+      }
+    },
+    "core:TeleologicalGoal": {
+      "parent": "core:Normative",
+      "abstract": false,
+      "description": "Purpose, strategy, objective, business case, or roadmap item.",
+      "properties": {
+        "goalKind": { "enum": ["purpose", "strategy", "objective", "business-case", "roadmap"], "required": true, "description": "Goal category." },
+        "measure": { "type": "string", "description": "Target metric name." },
+        "targetValue": { "type": "quantity", "description": "Quantitative target." }
+      }
+    },
+    "core:Rule": {
+      "parent": "core:Normative",
+      "abstract": false,
+      "description": "Principle, policy, requirement, quality, standard, or regulation.",
+      "properties": {
+        "ruleKind": { "enum": ["principle", "policy", "requirement", "quality", "standard", "regulation"], "required": true, "description": "Rule category." },
+        "predicate": { "type": "string", "description": "Formal L_ETALON predicate identifier or expression." }
+      }
+    },
+    "core:OperationalEnvelope": {
+      "parent": "core:Normative",
+      "abstract": false,
+      "description": "Authorized/safe parameter polytope unifying ODD, flight, grid, and risk envelopes.",
+      "properties": {
+        "bounds": { "type": "map", "required": true, "description": "Named dimension bounds." },
+        "fallbackAction": { "ref": "core:MinimalRiskCondition", "description": "Mandatory safe fallback state." }
+      }
+    },
+    "core:ConservationInvariant": {
+      "parent": "core:Normative",
+      "abstract": false,
+      "description": "Quantitative balance equation enforced on a ledger or physical network.",
+      "properties": {
+        "ledgerRef": { "ref": "core:Ledger", "required": true, "description": "Governed ledger." },
+        "equation": { "type": "string", "required": true, "description": "Conservation formula." }
+      }
+    },
+    "core:SafetyCase": {
+      "parent": "core:Normative",
+      "abstract": false,
+      "description": "Structured assurance argument over hazards and verification evidence.",
+      "properties": {
+        "hazards": { "ref": "core:Hazard", "list": true, "description": "Addressed hazards." },
+        "evidence": { "ref": "core:AssuranceEvidence", "list": true, "description": "Supporting evidence." }
+      }
+    },
+    "core:Hazard": {
+      "parent": "core:Normative",
+      "abstract": false,
+      "description": "Potential source of harm or catastrophic failure.",
+      "properties": {
+        "hazardSeverity": { "enum": ["catastrophic", "critical", "marginal", "negligible"], "required": true, "description": "Severity class." }
+      }
+    },
+    "core:MinimalRiskCondition": {
+      "parent": "core:Normative",
+      "abstract": false,
+      "description": "Target safe fallback state when an operational envelope is exited.",
+      "properties": {
+        "targetState": { "type": "string", "required": true, "description": "Safe state description." },
+        "maxTransitionTime": { "type": "quantity", "dimension": "s", "required": true, "description": "Maximum transition duration." }
+      }
+    },
+    "core:AssuranceEvidence": {
+      "parent": "core:Normative",
+      "abstract": false,
+      "description": "Verified compliance or safety artifact.",
+      "properties": {
+        "evidenceArtifact": { "ref": "core:KnowledgeArtifact", "required": true, "description": "Evidence document." },
+        "verifiedAt": { "type": "datetime", "required": true, "description": "Verification timestamp." }
+      }
+    },
+    "core:Risk": {
+      "parent": "core:Normative",
+      "abstract": false,
+      "description": "Quantified risk exposure and treatment posture.",
+      "properties": {
+        "likelihood": { "type": "quantity", "dimension": "1", "description": "Annualized probability [0,1]." },
+        "impact": { "type": "quantity", "dimension": "CCY", "description": "Financial impact." },
+        "treatment": { "enum": ["accept", "reduce", "transfer", "avoid"], "description": "Risk treatment strategy." }
+      }
+    },
+    "core:Decision": {
+      "parent": "core:Normative",
+      "abstract": false,
+      "description": "Architectural Decision Record (ADR) with acyclic supersession.",
+      "properties": {
+        "context": { "type": "string", "required": true, "description": "Decision context." },
+        "decidedOn": { "type": "date", "required": true, "description": "Decision date." },
+        "supersedes": { "ref": "core:Decision", "description": "Acyclic superseded prior decision." }
+      }
+    },
+    "core:Waiver": {
+      "parent": "core:Normative",
+      "abstract": false,
+      "description": "Time-bounded exception suspending a specific normative rule.",
+      "properties": {
+        "waivedRule": { "ref": "core:Normative", "required": true, "description": "Rule temporarily waived." },
+        "waiverUntil": { "type": "datetime", "required": true, "description": "Expiry timestamp." },
+        "approvedBy": { "ref": "core:GovernanceBoard", "required": true, "description": "Approving governance board." },
+        "acceptedRisk": { "ref": "core:Risk", "required": true, "description": "Accepted residual risk." }
+      }
+    },
+    "core:Architecture": {
+      "parent": "core:EpistemicConstruct",
+      "abstract": false,
+      "description": "Open compositional architecture or stakeholder viewpoint.",
+      "properties": {
+        "archKind": { "enum": ["reference", "solution", "current", "target", "transition", "viewpoint"], "required": true, "description": "Architecture role." },
+        "inPorts": { "ref": "core:Port", "list": true, "description": "Input cospan ports." },
+        "outPorts": { "ref": "core:Port", "list": true, "description": "Output cospan ports." },
+        "elements": { "ref": "core:Thing", "list": true, "description": "Scoped twin elements." }
+      }
+    },
+    "core:EvolutionTrajectory": {
+      "parent": "core:EpistemicConstruct",
+      "abstract": false,
+      "description": "Branching multi-scenario trajectory over bitemporal commits.",
+      "properties": {
+        "branches": { "type": "string", "list": true, "required": true, "description": "Active world branch identifiers." },
+        "forkCommit": { "type": "string", "description": "Common ancestor commit hash." }
+      }
+    },
+    "core:Observation": {
+      "parent": "core:EpistemicConstruct",
+      "abstract": false,
+      "description": "Order-1 telemetry measurement.",
+      "properties": {
+        "metric": { "type": "string", "required": true, "description": "Observed metric name." },
+        "observedValue": { "type": "quantity", "required": true, "description": "Measured quantity." },
+        "sourceEntity": { "ref": "core:Continuant", "description": "Measured continuant." }
+      }
+    },
+    "core:Change": {
+      "parent": "core:EpistemicConstruct",
+      "abstract": false,
+      "description": "Order-2 causal commit record.",
+      "properties": {
+        "commitHash": { "type": "string", "required": true, "description": "SHA-256 causal commit digest." },
+        "by": { "ref": "core:Party", "required": true, "description": "Authoring party." },
+        "via": { "type": "string", "required": true, "description": "Authoring tool." }
+      }
+    },
+    "core:Signal": {
+      "parent": "core:EpistemicConstruct",
+      "abstract": false,
+      "description": "Order-3 emitted governance, sheaf, conservation, or envelope signal.",
+      "properties": {
+        "signalSeverity": { "enum": ["info", "warning", "critical"], "required": true, "description": "Alert severity." },
+        "signalKind": { "enum": ["rule-violation", "sheaf-obstruction", "conservation-breach", "tsa-expiry", "conflict", "envelope-breach", "lexical-ambiguity"], "required": true, "description": "Signal taxonomy." },
+        "drawnFrom": { "ref": "core:Thing", "list": true, "description": "Contributing entities." }
+      }
+    },
+    "core:Improvement": {
+      "parent": "core:EpistemicConstruct",
+      "abstract": false,
+      "description": "Order-4 remediation proposal resolving active signals.",
+      "properties": {
+        "proposal": { "type": "string", "required": true, "description": "Remediation plan." },
+        "resolves": { "ref": "core:Signal", "list": true, "required": true, "description": "Addressed signals." },
+        "improvementStatus": { "enum": ["proposed", "accepted", "rejected", "done"], "description": "Resolution state." }
+      }
+    }
+  },
+  "roles": {
+    "core:Employee": {
+      "category": "role",
+      "parent": null,
+      "allowedKinds": ["core:NaturalAgent"],
+      "groundedByRelators": ["core:Employment"]
+    },
+    "core:Customer": {
+      "category": "role",
+      "parent": null,
+      "allowedKinds": ["core:NaturalAgent", "core:LegalEntity", "core:EnterpriseGroup"],
+      "groundedByRelators": ["core:Contract", "ins:InsurancePolicy"]
+    },
+    "core:Supplier": {
+      "category": "role",
+      "parent": null,
+      "allowedKinds": ["core:LegalEntity", "core:NaturalAgent"],
+      "groundedByRelators": ["core:Contract", "core:TransitionServiceAgreement"]
+    },
+    "core:Partner": {
+      "category": "role",
+      "parent": null,
+      "allowedKinds": ["core:LegalEntity", "core:Consortium"],
+      "groundedByRelators": ["core:Contract"]
+    },
+    "core:Regulator": {
+      "category": "role",
+      "parent": null,
+      "allowedKinds": ["core:LegalEntity"],
+      "groundedByRelators": ["core:Contract", "core:Rule"]
+    },
+    "core:HumanInTheLoop": {
+      "category": "role",
+      "parent": null,
+      "allowedKinds": ["core:NaturalAgent"],
+      "groundedByRelators": ["core:Delegation"]
+    },
+    "core:Insured": {
+      "category": "role",
+      "parent": null,
+      "allowedKinds": ["core:NaturalAgent", "core:LegalEntity", "core:VehicleOrCraft", "core:Facility"],
+      "groundedByRelators": ["ins:InsurancePolicy"]
+    },
+    "core:Policyholder": {
+      "category": "role",
+      "parent": "core:Customer",
+      "allowedKinds": ["core:NaturalAgent", "core:LegalEntity"],
+      "groundedByRelators": ["ins:InsurancePolicy"]
+    },
+    "core:GridOperator": {
+      "category": "role",
+      "parent": null,
+      "allowedKinds": ["core:LegalEntity", "core:NaturalAgent"],
+      "groundedByRelators": ["pwr:GridConnection", "pwr:PowerPurchaseAgreement"]
+    },
+    "core:MissionOperator": {
+      "category": "role",
+      "parent": null,
+      "allowedKinds": ["core:LegalEntity", "core:NaturalAgent"],
+      "groundedByRelators": ["spc:RfLinkBinding", "core:Contract"]
+    },
+    "core:LifecyclePhase": {
+      "category": "phase",
+      "parent": null,
+      "allowedKinds": ["core:Artifact", "core:LegalEntity", "core:Offering"],
+      "groundedByRelators": []
+    },
+    "core:VehicleMode": {
+      "category": "phase",
+      "parent": null,
+      "allowedKinds": ["core:VehicleOrCraft"],
+      "groundedByRelators": []
+    },
+    "core:SecurityBoundary": {
+      "category": "trait",
+      "parent": null,
+      "allowedKinds": ["core:SoftwareArtifact", "core:NetworkNode", "core:Zone"],
+      "groundedByRelators": []
+    },
+    "core:SafetyCritical": {
+      "category": "trait",
+      "parent": null,
+      "allowedKinds": ["core:SoftwareArtifact", "core:ComputeNode", "core:Sensor", "core:Actuator"],
+      "groundedByRelators": []
+    },
+    "core:ExportControlled": {
+      "category": "trait",
+      "parent": null,
+      "allowedKinds": ["core:InformationEntity", "core:SoftwareArtifact", "core:PhysicalArtifact"],
+      "groundedByRelators": []
+    }
+  },
+  "invariants": [
+    "ai-accountable-agency",
+    "sovereign-data-residency",
+    "tsa-expiry",
+    "acyclic-partial-orders",
+    "global-6d-uniqueness",
+    "zero-ambiguity-multilingual-lexicon"
+  ],
+  "lexicon": [
+    { "concept": "core:LegalEntity", "lang": "en", "form": "legal entity", "relation": "preferredLabel" },
+    { "concept": "core:LegalEntity", "lang": "fr", "form": "entité juridique", "relation": "preferredLabel" },
+    { "concept": "core:LegalEntity", "lang": "fr", "form": "personne morale", "relation": "exactSynonym" },
+    { "concept": "core:LegalEntity", "lang": "de", "form": "Rechtsträger", "relation": "preferredLabel" },
+    { "concept": "core:LegalEntity", "lang": "es", "form": "entidad jurídica", "relation": "preferredLabel" },
+    { "concept": "core:LegalEntity", "lang": "ja", "form": "法人", "relation": "preferredLabel" },
+    { "concept": "core:EnterpriseGroup", "lang": "en", "form": "enterprise group", "relation": "preferredLabel" },
+    { "concept": "core:EnterpriseGroup", "lang": "fr", "form": "groupe d'entreprises", "relation": "preferredLabel" },
+    { "concept": "core:EnterpriseGroup", "lang": "de", "form": "Unternehmensgruppe", "relation": "preferredLabel" },
+    { "concept": "core:EnterpriseGroup", "lang": "es", "form": "grupo empresarial", "relation": "preferredLabel" },
+    { "concept": "core:EnterpriseGroup", "lang": "ja", "form": "企業グループ", "relation": "preferredLabel" },
+    { "concept": "core:DeploymentBinding", "lang": "en", "form": "deployment provisioning", "relation": "preferredLabel" },
+    { "concept": "core:DeploymentBinding", "lang": "fr", "form": "provisionnement applicatif", "relation": "preferredLabel" },
+    { "concept": "core:DeploymentBinding", "lang": "fr", "form": "provision", "relation": "altSynonym", "scope": { "vertical": "core" } },
+    { "concept": "core:Contract", "lang": "en", "form": "contract", "relation": "preferredLabel" },
+    { "concept": "core:Contract", "lang": "fr", "form": "contrat", "relation": "preferredLabel" },
+    { "concept": "core:Contract", "lang": "de", "form": "Vertrag", "relation": "preferredLabel" },
+    { "concept": "core:Contract", "lang": "es", "form": "contrato", "relation": "preferredLabel" },
+    { "concept": "core:Contract", "lang": "ja", "form": "契約", "relation": "preferredLabel" },
+    { "concept": "core:Incident", "lang": "en", "form": "incident", "relation": "preferredLabel" },
+    { "concept": "core:Incident", "lang": "fr", "form": "incident", "relation": "preferredLabel" },
+    { "concept": "core:Incident", "lang": "de", "form": "Vorfall", "relation": "preferredLabel" },
+    { "concept": "core:Incident", "lang": "es", "form": "incidente", "relation": "preferredLabel" },
+    { "concept": "core:Incident", "lang": "ja", "form": "インシデント", "relation": "preferredLabel" },
+    { "concept": "core:HumanInTheLoop", "lang": "en", "form": "human in the loop", "relation": "preferredLabel" },
+    { "concept": "core:HumanInTheLoop", "lang": "fr", "form": "humain dans la boucle", "relation": "preferredLabel" },
+    { "concept": "core:HumanInTheLoop", "lang": "de", "form": "Mensch in der Schleife", "relation": "preferredLabel" },
+    { "concept": "core:HumanInTheLoop", "lang": "es", "form": "humano en el circuito", "relation": "preferredLabel" },
+    { "concept": "core:HumanInTheLoop", "lang": "ja", "form": "ヒューマン・イン・ザ・ループ", "relation": "preferredLabel" }
+  ]
+}

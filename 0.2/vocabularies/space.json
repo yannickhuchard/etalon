@@ -1,0 +1,126 @@
+{
+  "etalonFormal": "0.2-formal",
+  "namespace": "spc",
+  "version": "0.2.0",
+  "name": "ETALON Space Industry & Mission Operations Vertical",
+  "extendsVocabularies": ["core"],
+  "dimensions": { "base": [], "units": {} },
+  "kinds": {
+    "spc:LaunchVehicle": {
+      "parent": "core:VehicleOrCraft",
+      "abstract": false,
+      "description": "Orbital or suborbital launch vehicle.",
+      "properties": {
+        "payloadToLeo": { "type": "quantity", "dimension": "kg", "description": "Reference LEO lift capacity." }
+      }
+    },
+    "spc:Spacecraft": {
+      "parent": "core:VehicleOrCraft",
+      "abstract": false,
+      "description": "Satellite or deep-space craft.",
+      "properties": {
+        "orbitalFrame": { "ref": "core:OrbitalFrame", "required": true, "description": "Assigned orbital regime and frame." },
+        "remainingDeltaV": { "type": "quantity", "dimension": "m/s", "required": true, "description": "Available propulsive delta-v." },
+        "deorbitReserveDeltaV": { "type": "quantity", "dimension": "m/s", "required": true, "description": "Locked EOL de-orbit delta-v." }
+      }
+    },
+    "spc:Payload": {
+      "parent": "core:Equipment",
+      "abstract": false,
+      "description": "Optical, SAR, RF, or PNT mission payload.",
+      "properties": {
+        "payloadKind": { "enum": ["optical", "sar", "rf-transponder", "gnss-pnt", "science"], "required": true, "description": "Payload mission type." }
+      }
+    },
+    "spc:SpaceSubsystem": {
+      "parent": "core:Equipment",
+      "abstract": false,
+      "description": "Spacecraft bus subsystem (ADCS, EPS, Propulsion, Thermal, Avionics).",
+      "properties": {
+        "subsystemKind": { "enum": ["ADCS", "EPS", "Propulsion", "Thermal", "Avionics"], "required": true, "description": "Bus subsystem role." }
+      }
+    },
+    "spc:GroundStation": {
+      "parent": "core:Facility",
+      "abstract": false,
+      "description": "Terrestrial TT&C and payload downlink station.",
+      "properties": {
+        "gOverT": { "type": "quantity", "dimension": "1", "description": "Antenna figure of merit in dB/K." }
+      }
+    },
+    "spc:MissionControlCenter": {
+      "parent": "core:Facility",
+      "abstract": false,
+      "description": "Flight dynamics and mission operations center.",
+      "properties": {
+        "missionCode": { "type": "string", "required": true, "description": "Mission designator." }
+      }
+    },
+    "spc:Constellation": {
+      "parent": "core:Continuant",
+      "abstract": false,
+      "description": "Coordinated satellite constellation providing global PNT or comms.",
+      "properties": {
+        "constellationName": { "type": "string", "required": true, "description": "Constellation name." },
+        "activeSatellites": { "type": "quantity", "dimension": "1", "required": true, "description": "Operational spacecraft count." },
+        "ephemerisAge": { "type": "quantity", "dimension": "s", "description": "Latest broadcast ephemeris age." }
+      }
+    },
+    "spc:ContactWindow": {
+      "parent": "core:Occurrent",
+      "abstract": false,
+      "description": "Scheduled satellite-to-ground pass window.",
+      "properties": {
+        "spacecraft": { "ref": "spc:Spacecraft", "required": true, "description": "Contacted spacecraft." },
+        "groundStation": { "ref": "spc:GroundStation", "required": true, "description": "Receiving ground station." }
+      }
+    },
+    "spc:OrbitalManeuver": {
+      "parent": "core:Execution",
+      "abstract": false,
+      "description": "Propulsive station-keeping, collision-avoidance, or de-orbit burn.",
+      "properties": {
+        "deltaVUsed": { "type": "quantity", "dimension": "m/s", "required": true, "description": "Burn delta-v consumed." }
+      }
+    },
+    "spc:ConjunctionAssessment": {
+      "parent": "core:Occurrent",
+      "abstract": false,
+      "description": "Orbital debris or spacecraft close-approach risk assessment.",
+      "properties": {
+        "missDistance": { "type": "quantity", "dimension": "m", "required": true, "description": "Predicted closest approach." }
+      }
+    },
+    "spc:RfLinkBinding": {
+      "parent": "core:Relator",
+      "abstract": false,
+      "isRelator": true,
+      "description": "RF communication or GNSS navigation link binding.",
+      "properties": {
+        "transmitter": { "ref": "core:Continuant", "required": true, "description": "Transmitting space/ground asset." },
+        "receiver": { "ref": "core:Continuant", "required": true, "description": "Receiving terminal or vehicle GNSS." },
+        "linkMarginDb": { "type": "quantity", "dimension": "1", "required": true, "description": "Link margin in dB." },
+        "carrierFreq": { "type": "quantity", "dimension": "Hz", "description": "Carrier center frequency." }
+      }
+    },
+    "spc:FlightAndLinkEnvelope": {
+      "parent": "core:OperationalEnvelope",
+      "abstract": false,
+      "description": "Safe spacecraft thermal, power, pointing, and RF link margin polytope.",
+      "properties": {
+        "minLinkMarginDb": { "type": "quantity", "dimension": "1", "required": true, "description": "Minimum link margin in dB." }
+      }
+    }
+  },
+  "roles": {},
+  "invariants": [
+    "propellant-deorbit-reserve",
+    "rf-link-margin-threshold",
+    "itar-ear-export-control"
+  ],
+  "lexicon": [
+    { "concept": "spc:Constellation", "lang": "en", "form": "satellite constellation", "relation": "preferredLabel" },
+    { "concept": "spc:Constellation", "lang": "fr", "form": "constellation satellitaire", "relation": "preferredLabel" },
+    { "concept": "spc:Constellation", "lang": "de", "form": "Satellitenkonstellation", "relation": "preferredLabel" }
+  ]
+}

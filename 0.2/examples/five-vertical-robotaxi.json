@@ -1,0 +1,334 @@
+{
+  "$schema": "../schemas/twin.schema.json",
+  "etalonFormal": "0.2-formal",
+  "twinId": "urn:etalon:twin:five-vertical-robotaxi",
+  "name": "Autonomous Robotaxi Ecosystem (5-Vertical Pushout)",
+  "world": "actual",
+  "asOfValid": "2026-12-04T12:00:00Z",
+  "asOfTx": "2026-12-04T12:00:01Z",
+  "uses": ["core", "ins", "pwr", "spc", "bnk", "aut"],
+  "entities": [
+    {
+      "id": "urn:etalon:id:019ca000-0001-7000-8000-000000000001",
+      "kind": "core:LegalEntity",
+      "name": "AutoGrid Mobility SA",
+      "properties": {
+        "registrationId": "FR-MOB-55102",
+        "country": "FR"
+      }
+    },
+    {
+      "id": "urn:etalon:id:019ca000-0002-7000-8000-000000000002",
+      "kind": "core:LegalEntity",
+      "name": "Helios Mobility Insure SE",
+      "properties": {
+        "registrationId": "DE-INS-33104",
+        "country": "DE"
+      }
+    },
+    {
+      "id": "urn:etalon:id:019ca000-0003-7000-8000-000000000003",
+      "kind": "core:LegalJurisdiction",
+      "name": "European Union GDPR Zone",
+      "properties": {
+        "frameStandard": "ISO-3166-EU",
+        "isoCode": "EU-GDPR"
+      }
+    },
+    {
+      "id": "urn:etalon:id:019ca000-0004-7000-8000-000000000004",
+      "kind": "core:NaturalAgent",
+      "name": "Claire Dupont (Fleet Safety Officer)",
+      "properties": {
+        "legalName": "Claire Dupont",
+        "jurisdiction": "urn:etalon:id:019ca000-0003-7000-8000-000000000003"
+      }
+    },
+    {
+      "id": "urn:etalon:id:019ca000-0005-7000-8000-000000000005",
+      "kind": "core:OrbitalFrame",
+      "name": "Galileo MEO Reference Frame",
+      "properties": {
+        "frameStandard": "ECI-J2000",
+        "regime": "MEO",
+        "referenceFrame": "ECI-J2000"
+      }
+    },
+    {
+      "id": "urn:etalon:id:019ca000-0006-7000-8000-000000000006",
+      "kind": "spc:Constellation",
+      "name": "Galileo PNT Constellation",
+      "properties": {
+        "constellationName": "Galileo",
+        "activeSatellites": { "value": 24, "unit": "1", "mode": "Observed", "confidence": 1.0 },
+        "ephemerisAge": { "value": 12, "unit": "s", "mode": "Observed", "confidence": 1.0 }
+      }
+    },
+    {
+      "id": "urn:etalon:id:019ca000-0007-7000-8000-000000000007",
+      "kind": "spc:FlightAndLinkEnvelope",
+      "name": "PNT Link Margin Envelope",
+      "properties": {
+        "bounds": { "minLinkMarginDb": { "start": "3", "end": null } },
+        "minLinkMarginDb": { "value": 3, "unit": "dB", "mode": "Declared", "confidence": 1.0 }
+      }
+    },
+    {
+      "id": "urn:etalon:id:019ca000-0008-7000-8000-000000000008",
+      "kind": "aut:OperationalDesignDomain",
+      "name": "Paris Urban L4 ODD",
+      "properties": {
+        "bounds": { "maxRainMmH": { "start": "0", "end": "15" } },
+        "maxRainMmH": { "value": 15, "unit": "mm/h", "mode": "Declared", "confidence": 1.0 },
+        "maxLocalizationErrorM": { "value": 0.15, "unit": "m", "mode": "Declared", "confidence": 1.0 },
+        "maxSpeedMs": { "value": 13.9, "unit": "m/s", "mode": "Declared", "confidence": 1.0 }
+      }
+    },
+    {
+      "id": "urn:etalon:id:019ca000-0009-7000-8000-000000000009",
+      "kind": "aut:AutonomousVehicle",
+      "name": "Robotaxi 407",
+      "properties": {
+        "vin": "VF1ROBOTAXI000407",
+        "saeMaxLevel": "L4",
+        "drivingMode": "Automated",
+        "vehiclePhase": "Automated",
+        "oddRef": "urn:etalon:id:019ca000-0008-7000-8000-000000000008",
+        "currentRainMmH": { "value": 2.5, "unit": "mm/h", "mode": "Observed", "confidence": 0.98 },
+        "localizationErrorM": { "value": 0.08, "unit": "m", "mode": "Observed", "confidence": 0.99 },
+        "currentSpeedMs": { "value": 11.2, "unit": "m/s", "mode": "Observed", "confidence": 0.99 },
+        "monthlyCost": { "value": 1850, "unit": "EUR", "mode": "Observed", "confidence": 0.95 },
+        "carbonFootprint": { "value": 42, "unit": "kgCO2e", "mode": "Inferred", "confidence": 0.9 }
+      }
+    },
+    {
+      "id": "urn:etalon:id:019ca000-0010-7000-8000-000000000010",
+      "kind": "pwr:Substation",
+      "name": "West-12 V2G Substation",
+      "properties": {
+        "facilityKind": "substation",
+        "spatialLocation": "urn:etalon:id:019ca000-0003-7000-8000-000000000003",
+        "nominalVoltage": { "value": 20000, "unit": "V", "mode": "Declared", "confidence": 1.0 },
+        "gridFrequency": { "value": 50.01, "unit": "Hz", "mode": "Observed", "confidence": 1.0 },
+        "busGenPower": { "value": 500000, "unit": "W", "mode": "Observed", "confidence": 0.99 },
+        "busLoadPower": { "value": 485000, "unit": "W", "mode": "Observed", "confidence": 0.99 },
+        "busLossPower": { "value": 15000, "unit": "W", "mode": "Inferred", "confidence": 0.95 }
+      }
+    },
+    {
+      "id": "urn:etalon:id:019ca000-0011-7000-8000-000000000011",
+      "kind": "bnk:CoreBankingLedger",
+      "name": "Mobility Settlement Ledger",
+      "properties": {
+        "ledgerKind": "accounting",
+        "iso20022Enabled": true,
+        "debitsTotal": { "value": 250000, "unit": "EUR", "mode": "Observed", "confidence": 1.0 },
+        "creditsTotal": { "value": 250000, "unit": "EUR", "mode": "Observed", "confidence": 1.0 }
+      }
+    },
+    {
+      "id": "urn:etalon:id:019ca000-0012-7000-8000-000000000012",
+      "kind": "ins:ReserveBucket",
+      "name": "AV Fleet RBNS Reserve",
+      "properties": {
+        "ledgerKind": "actuarial",
+        "reserveClass": "RBNS",
+        "reserveBalance": { "value": 1200000, "unit": "EUR", "mode": "Declared", "confidence": 1.0 }
+      }
+    },
+    {
+      "id": "urn:etalon:id:019ca000-0013-7000-8000-000000000013",
+      "kind": "core:ModelWeights",
+      "name": "FleetDispatch-LLM Weights",
+      "properties": {
+        "classification": "confidential",
+        "digest": "sha256:abcd1234",
+        "parameterCount": { "value": 70000000000, "unit": "1", "mode": "Declared", "confidence": 1.0 }
+      }
+    },
+    {
+      "id": "urn:etalon:id:019ca000-0014-7000-8000-000000000014",
+      "kind": "core:ModelRuntime",
+      "name": "FleetDispatch Runtime",
+      "properties": {
+        "weights": "urn:etalon:id:019ca000-0013-7000-8000-000000000013",
+        "modelHosting": "cloud"
+      }
+    },
+    {
+      "id": "urn:etalon:id:019ca000-0015-7000-8000-000000000015",
+      "kind": "core:Service",
+      "name": "AI Safety Guardrail",
+      "traits": ["core:SecurityBoundary"],
+      "properties": {
+        "runtimeClass": "stateless"
+      }
+    },
+    {
+      "id": "urn:etalon:id:019ca000-0016-7000-8000-000000000016",
+      "kind": "core:AiAgent",
+      "name": "Autonomous Fleet Dispatch Agent",
+      "properties": {
+        "goal": "Optimize robotaxi dispatch and V2G grid balancing within safety bounds.",
+        "modelRuntime": "urn:etalon:id:019ca000-0014-7000-8000-000000000014",
+        "autonomy": "acts-alone",
+        "monthlyCost": { "value": 650, "unit": "EUR", "mode": "Declared", "confidence": 1.0 }
+      }
+    },
+    {
+      "id": "urn:etalon:id:019ca000-0017-7000-8000-000000000017",
+      "kind": "core:DomainConcept",
+      "name": "Rider Telemetry PII",
+      "properties": {
+        "classification": "confidential",
+        "infoPersonalData": true,
+        "canonicalDefinition": "EU rider trip origin, destination, and billing identifiers.",
+        "allowedJurisdictions": ["urn:etalon:id:019ca000-0003-7000-8000-000000000003"]
+      }
+    },
+    {
+      "id": "urn:etalon:id:019ca000-0018-7000-8000-000000000018",
+      "kind": "core:Database",
+      "name": "EU Fleet Ledger DB",
+      "properties": {
+        "dbEngine": "PostgreSQL",
+        "dataModel": "relational",
+        "storageCapacity": { "value": 2048, "unit": "GiB", "mode": "Declared", "confidence": 1.0 }
+      }
+    },
+    {
+      "id": "urn:etalon:id:019ca000-0019-7000-8000-000000000019",
+      "kind": "core:Facility",
+      "name": "Paris DC-1",
+      "properties": {
+        "facilityKind": "datacentre",
+        "spatialLocation": "urn:etalon:id:019ca000-0003-7000-8000-000000000003"
+      }
+    }
+  ],
+  "relators": [
+    {
+      "id": "urn:etalon:id:019ca000-1001-7000-8000-000000001001",
+      "kind": "spc:RfLinkBinding",
+      "participants": {
+        "transmitter": "urn:etalon:id:019ca000-0006-7000-8000-000000000006",
+        "receiver": "urn:etalon:id:019ca000-0009-7000-8000-000000000009"
+      },
+      "properties": {
+        "effectiveInterval": { "start": "2026-12-04T00:00:00Z", "end": null },
+        "relatorStatus": "active",
+        "linkMarginDb": { "value": 7.5, "unit": "dB", "mode": "Observed", "confidence": 0.99 }
+      }
+    },
+    {
+      "id": "urn:etalon:id:019ca000-1002-7000-8000-000000001002",
+      "kind": "pwr:GridConnection",
+      "participants": {
+        "asset": "urn:etalon:id:019ca000-0009-7000-8000-000000000009",
+        "substation": "urn:etalon:id:019ca000-0010-7000-8000-000000000010"
+      },
+      "properties": {
+        "effectiveInterval": { "start": "2026-12-04T00:00:00Z", "end": null },
+        "relatorStatus": "active",
+        "bidirectional": true
+      }
+    },
+    {
+      "id": "urn:etalon:id:019ca000-1003-7000-8000-000000001003",
+      "kind": "ins:InsurancePolicy",
+      "participants": {
+        "insurer": "urn:etalon:id:019ca000-0002-7000-8000-000000000002",
+        "policyholder": "urn:etalon:id:019ca000-0001-7000-8000-000000000001",
+        "insuredObject": "urn:etalon:id:019ca000-0009-7000-8000-000000000009"
+      },
+      "properties": {
+        "effectiveInterval": { "start": "2026-01-01T00:00:00Z", "end": "2026-12-31T23:59:59Z" },
+        "relatorStatus": "active",
+        "policyLimit": { "value": 10000000, "unit": "EUR", "mode": "Declared", "confidence": 1.0 },
+        "premium": { "value": 18000, "unit": "EUR", "mode": "Declared", "confidence": 1.0 },
+        "oddLinked": true
+      }
+    },
+    {
+      "id": "urn:etalon:id:019ca000-1004-7000-8000-000000001004",
+      "kind": "core:Delegation",
+      "participants": {
+        "principal": "urn:etalon:id:019ca000-0004-7000-8000-000000000004",
+        "delegate": "urn:etalon:id:019ca000-0016-7000-8000-000000000016"
+      },
+      "properties": {
+        "effectiveInterval": { "start": "2026-01-01T00:00:00Z", "end": null },
+        "relatorStatus": "active",
+        "scope": "fleet-dispatch-and-v2g"
+      }
+    },
+    {
+      "id": "urn:etalon:id:019ca000-1005-7000-8000-000000001005",
+      "kind": "core:ProtectionBinding",
+      "participants": {
+        "guard": "urn:etalon:id:019ca000-0015-7000-8000-000000000015",
+        "protectedTarget": "urn:etalon:id:019ca000-0016-7000-8000-000000000016"
+      },
+      "properties": {
+        "effectiveInterval": { "start": "2026-01-01T00:00:00Z", "end": null },
+        "relatorStatus": "active"
+      }
+    },
+    {
+      "id": "urn:etalon:id:019ca000-1006-7000-8000-000000001006",
+      "kind": "core:DeploymentBinding",
+      "participants": {
+        "workload": "urn:etalon:id:019ca000-0018-7000-8000-000000000018",
+        "host": "urn:etalon:id:019ca000-0019-7000-8000-000000000019"
+      },
+      "properties": {
+        "effectiveInterval": { "start": "2026-01-01T00:00:00Z", "end": null },
+        "relatorStatus": "active"
+      }
+    },
+    {
+      "id": "urn:etalon:id:019ca000-1007-7000-8000-000000001007",
+      "kind": "core:DataFlowBinding",
+      "participants": {
+        "flowSource": "urn:etalon:id:019ca000-0009-7000-8000-000000000009",
+        "flowTarget": "urn:etalon:id:019ca000-0018-7000-8000-000000000018",
+        "carriedInfo": ["urn:etalon:id:019ca000-0017-7000-8000-000000000017"]
+      },
+      "properties": {
+        "effectiveInterval": { "start": "2026-01-01T00:00:00Z", "end": null },
+        "relatorStatus": "active",
+        "flowMode": "stream"
+      }
+    },
+    {
+      "id": "urn:etalon:id:019ca000-1008-7000-8000-000000001008",
+      "kind": "core:Employment",
+      "participants": {
+        "employer": "urn:etalon:id:019ca000-0001-7000-8000-000000000001",
+        "employee": "urn:etalon:id:019ca000-0004-7000-8000-000000000004"
+      },
+      "properties": {
+        "effectiveInterval": { "start": "2025-01-01T00:00:00Z", "end": null },
+        "relatorStatus": "active",
+        "roleTitle": "Fleet Safety Officer"
+      }
+    }
+  ],
+  "roles": [
+    {
+      "entityId": "urn:etalon:id:019ca000-0004-7000-8000-000000000004",
+      "role": "core:Employee",
+      "groundedBy": "urn:etalon:id:019ca000-1008-7000-8000-000000001008"
+    },
+    {
+      "entityId": "urn:etalon:id:019ca000-0004-7000-8000-000000000004",
+      "role": "core:HumanInTheLoop",
+      "groundedBy": "urn:etalon:id:019ca000-1004-7000-8000-000000001004"
+    },
+    {
+      "entityId": "urn:etalon:id:019ca000-0009-7000-8000-000000000009",
+      "role": "core:Insured",
+      "groundedBy": "urn:etalon:id:019ca000-1003-7000-8000-000000001003"
+    }
+  ]
+}

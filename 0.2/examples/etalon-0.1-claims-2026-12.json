@@ -1,0 +1,75 @@
+{
+  "etalon": "0.1",
+  "id": "https://example.com/twins/claims",
+  "name": "Claims at Example Insurance",
+  "uses": ["insurance"],
+  "entities": [
+    {
+      "id": "example-insurance",
+      "type": "etalon:Company",
+      "name": "Example Insurance",
+      "country": "FR"
+    },
+    {
+      "id": "claims-handler-alice",
+      "type": "insurance:ClaimsHandler",
+      "name": "Alice Martin"
+    },
+    {
+      "id": "claim-api",
+      "type": "insurance:ClaimApi",
+      "name": "Claim API",
+      "protocol": "REST",
+      "exposure": "partner",
+      "owner": "example-insurance"
+    },
+    {
+      "id": "claims-container",
+      "type": "etalon:Container",
+      "name": "Claims Container",
+      "image": "registry.example.com/claims-api:2.1.0",
+      "replicas": 3,
+      "memoryGb": 2
+    },
+    {
+      "id": "claims-db",
+      "type": "etalon:RelationalDatabase",
+      "name": "Claims Database",
+      "engine": "PostgreSQL",
+      "sizeGb": 500
+    },
+    {
+      "id": "claim-record",
+      "type": "insurance:Claim",
+      "name": "Motor Claim",
+      "summary": "Claim record entity"
+    },
+    {
+      "id": "leave-vms",
+      "type": "etalon:Decision",
+      "name": "Decommission Legacy Windows VMs",
+      "context": "Migrate claim-api from SOAP on Windows Server 2016 VM to REST on containers.",
+      "decidedOn": "2026-12-01"
+    },
+    {
+      "id": "today",
+      "type": "etalon:CurrentStateArchitecture",
+      "name": "Claims Architecture 2026-12-03",
+      "elements": ["example-insurance", "claim-api", "claims-container", "claims-db"]
+    }
+  ],
+  "relations": [
+    {
+      "id": "r4",
+      "type": "etalon:RunsOn",
+      "from": "claim-api",
+      "to": "claims-container"
+    },
+    {
+      "id": "r5",
+      "type": "etalon:FlowsTo",
+      "from": "claim-api",
+      "to": "claims-db"
+    }
+  ]
+}

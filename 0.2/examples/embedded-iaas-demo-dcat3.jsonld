@@ -1,0 +1,839 @@
+{
+  "@context": {
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "dcterms": "http://purl.org/dc/terms/",
+    "odrl": "http://www.w3.org/ns/odrl/2/",
+    "prov": "http://www.w3.org/ns/prov#",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "spdx": "http://spdx.org/rdf/terms#",
+    "foaf": "http://xmlns.com/foaf/0.1/",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
+  "@id": "urn:etalon:twin:eurocover-embedded-iaas",
+  "@type": "dcat:Catalog",
+  "dcterms:title": "EuroCover Embedded IaaS Consortium — Autonomous Fleet & Remote Taxi Drivers",
+  "dcterms:issued": "2026-12-04T11:30:05Z",
+  "dcterms:modified": "2026-12-04T11:30:05Z",
+  "dcat:themeTaxonomy": {
+    "@id": "urn:etalon:taxonomy:core-multilingual",
+    "@type": "skos:ConceptScheme",
+    "dcterms:title": "ETALON Formal Core Multilingual Concept Taxonomy"
+  },
+  "dcat:dataset": [
+    {
+      "@id": "urn:etalon:id:019cb000-0023-7000-8000-000000000023",
+      "@type": "dcat:Dataset",
+      "dcterms:title": "ProcurementGuard-LLM",
+      "dcat:theme": "urn:etalon:concept:core:ModelWeights",
+      "odrl:hasPolicy": [
+        {
+          "@id": "urn:etalon:id:019cb000-0012-7000-8000-000000000012",
+          "@type": "odrl:Policy",
+          "dcterms:title": "AV Collision, Recovery & Passenger Care"
+        },
+        {
+          "@id": "urn:etalon:id:019cb000-0013-7000-8000-000000000013",
+          "@type": "odrl:Policy",
+          "dcterms:title": "Unsigned OTA Firmware Exclusion"
+        }
+      ]
+    },
+    {
+      "@id": "urn:etalon:id:019cb000-0029-7000-8000-000000000029",
+      "@type": "dcat:Dataset",
+      "dcterms:title": "UNECE R156 Signed OTA Firmware & ASIL-D Certificate",
+      "dcat:theme": "urn:etalon:concept:core:KnowledgeArtifact",
+      "odrl:hasPolicy": [
+        {
+          "@id": "urn:etalon:id:019cb000-0012-7000-8000-000000000012",
+          "@type": "odrl:Policy",
+          "dcterms:title": "AV Collision, Recovery & Passenger Care"
+        },
+        {
+          "@id": "urn:etalon:id:019cb000-0013-7000-8000-000000000013",
+          "@type": "odrl:Policy",
+          "dcterms:title": "Unsigned OTA Firmware Exclusion"
+        }
+      ]
+    },
+    {
+      "@id": "urn:etalon:id:019cb000-0032-7000-8000-000000000032",
+      "@type": "dcat:Dataset",
+      "dcterms:title": "Fleet Claim & Rider Telemetry PII",
+      "dcat:theme": "urn:etalon:concept:core:DomainConcept",
+      "dcterms:description": "EU trip localization, rider shuttle dispatch, and embedded claim identifiers.",
+      "dcterms:spatial": [
+        "urn:etalon:id:019cb000-0006-7000-8000-000000000006"
+      ],
+      "odrl:hasPolicy": [
+        {
+          "@id": "urn:etalon:id:019cb000-0012-7000-8000-000000000012",
+          "@type": "odrl:Policy",
+          "dcterms:title": "AV Collision, Recovery & Passenger Care"
+        },
+        {
+          "@id": "urn:etalon:id:019cb000-0013-7000-8000-000000000013",
+          "@type": "odrl:Policy",
+          "dcterms:title": "Unsigned OTA Firmware Exclusion"
+        }
+      ],
+      "dcat:distribution": [
+        {
+          "@id": "urn:etalon:id:019cb000-0033-7000-8000-000000000033",
+          "@type": "dcat:Distribution",
+          "dcterms:title": "EU Claims & Telemetry DB",
+          "dcat:byteSize": 4398046511104,
+          "dcat:mediaType": "application/sql"
+        }
+      ]
+    },
+    {
+      "@id": "urn:etalon:id:019cb000-4008-7000-8000-000000004008",
+      "@type": "dcat:Dataset",
+      "dcterms:title": "Robotaxi 701 Black-Box & Tele-Op Log Digest",
+      "dcat:theme": "urn:etalon:concept:core:KnowledgeArtifact",
+      "odrl:hasPolicy": [
+        {
+          "@id": "urn:etalon:id:019cb000-0012-7000-8000-000000000012",
+          "@type": "odrl:Policy",
+          "dcterms:title": "AV Collision, Recovery & Passenger Care"
+        },
+        {
+          "@id": "urn:etalon:id:019cb000-0013-7000-8000-000000000013",
+          "@type": "odrl:Policy",
+          "dcterms:title": "Unsigned OTA Firmware Exclusion"
+        }
+      ]
+    },
+    {
+      "@id": "urn:etalon:id:019cb000-4012-7000-8000-000000004012",
+      "@type": "dcat:Dataset",
+      "dcterms:title": "Assistance SLA & Geo-Timestamped Completion Report",
+      "dcat:theme": "urn:etalon:concept:core:KnowledgeArtifact",
+      "odrl:hasPolicy": [
+        {
+          "@id": "urn:etalon:id:019cb000-0012-7000-8000-000000000012",
+          "@type": "odrl:Policy",
+          "dcterms:title": "AV Collision, Recovery & Passenger Care"
+        },
+        {
+          "@id": "urn:etalon:id:019cb000-0013-7000-8000-000000000013",
+          "@type": "odrl:Policy",
+          "dcterms:title": "Unsigned OTA Firmware Exclusion"
+        }
+      ]
+    }
+  ],
+  "dcat:service": [
+    {
+      "@id": "urn:etalon:id:019cb000-0008-7000-8000-000000000008",
+      "@type": "dcat:DataService",
+      "dcterms:title": "EuroCover IaaS Discovery & Bind API",
+      "dcat:theme": "urn:etalon:concept:core:Api",
+      "dcat:servesDataset": [
+        "urn:etalon:id:019cb000-0032-7000-8000-000000000032"
+      ]
+    },
+    {
+      "@id": "urn:etalon:id:019cb000-0009-7000-8000-000000000009",
+      "@type": "dcat:DataService",
+      "dcterms:title": "EuroCover IaaS Platform",
+      "dcat:theme": "urn:etalon:concept:ins:EmbeddedMarketplace",
+      "dcat:servesDataset": [
+        "urn:etalon:id:019cb000-0032-7000-8000-000000000032"
+      ]
+    },
+    {
+      "@id": "urn:etalon:id:019cb000-0025-7000-8000-000000000025",
+      "@type": "dcat:DataService",
+      "dcterms:title": "IaaS Agent Guardrail",
+      "dcat:theme": "urn:etalon:concept:core:Service"
+    }
+  ],
+  "dcat:record": [
+    {
+      "@id": "urn:etalon:record:019cb000-0023-7000-8000-000000000023",
+      "@type": "dcat:CatalogRecord",
+      "foaf:primaryTopic": "urn:etalon:id:019cb000-0023-7000-8000-000000000023",
+      "dcterms:modified": "2026-12-04T11:30:05Z",
+      "prov:wasGeneratedBy": "urn:etalon:twin-snapshot:core-ModelWeights"
+    },
+    {
+      "@id": "urn:etalon:record:019cb000-0029-7000-8000-000000000029",
+      "@type": "dcat:CatalogRecord",
+      "foaf:primaryTopic": "urn:etalon:id:019cb000-0029-7000-8000-000000000029",
+      "dcterms:modified": "2026-12-04T11:30:05Z",
+      "prov:wasGeneratedBy": "urn:etalon:twin-snapshot:core-KnowledgeArtifact"
+    },
+    {
+      "@id": "urn:etalon:record:019cb000-0032-7000-8000-000000000032",
+      "@type": "dcat:CatalogRecord",
+      "foaf:primaryTopic": "urn:etalon:id:019cb000-0032-7000-8000-000000000032",
+      "dcterms:modified": "2026-12-04T11:30:05Z",
+      "prov:wasGeneratedBy": "urn:etalon:twin-snapshot:core-DomainConcept"
+    },
+    {
+      "@id": "urn:etalon:record:019cb000-4008-7000-8000-000000004008",
+      "@type": "dcat:CatalogRecord",
+      "foaf:primaryTopic": "urn:etalon:id:019cb000-4008-7000-8000-000000004008",
+      "dcterms:modified": "2026-12-04T11:30:05Z",
+      "prov:wasGeneratedBy": "urn:etalon:twin-snapshot:core-KnowledgeArtifact"
+    },
+    {
+      "@id": "urn:etalon:record:019cb000-4012-7000-8000-000000004012",
+      "@type": "dcat:CatalogRecord",
+      "foaf:primaryTopic": "urn:etalon:id:019cb000-4012-7000-8000-000000004012",
+      "dcterms:modified": "2026-12-04T11:30:05Z",
+      "prov:wasGeneratedBy": "urn:etalon:twin-snapshot:core-KnowledgeArtifact"
+    },
+    {
+      "@id": "urn:etalon:record:019cb000-0008-7000-8000-000000000008",
+      "@type": "dcat:CatalogRecord",
+      "foaf:primaryTopic": "urn:etalon:id:019cb000-0008-7000-8000-000000000008",
+      "dcterms:modified": "2026-12-04T11:30:05Z",
+      "prov:wasGeneratedBy": "urn:etalon:twin-snapshot:core-Api"
+    },
+    {
+      "@id": "urn:etalon:record:019cb000-0009-7000-8000-000000000009",
+      "@type": "dcat:CatalogRecord",
+      "foaf:primaryTopic": "urn:etalon:id:019cb000-0009-7000-8000-000000000009",
+      "dcterms:modified": "2026-12-04T11:30:05Z",
+      "prov:wasGeneratedBy": "urn:etalon:twin-snapshot:ins-EmbeddedMarketplace"
+    },
+    {
+      "@id": "urn:etalon:record:019cb000-0025-7000-8000-000000000025",
+      "@type": "dcat:CatalogRecord",
+      "foaf:primaryTopic": "urn:etalon:id:019cb000-0025-7000-8000-000000000025",
+      "dcterms:modified": "2026-12-04T11:30:05Z",
+      "prov:wasGeneratedBy": "urn:etalon:twin-snapshot:core-Service"
+    }
+  ],
+  "skos:hasTopConcept": [
+    {
+      "@id": "urn:etalon:concept:aut:AutonomousVehicle",
+      "@type": "skos:Concept",
+      "skos:inScheme": "urn:etalon:taxonomy:core-multilingual",
+      "skos:notation": "aut:AutonomousVehicle",
+      "skos:prefLabel": [
+        {
+          "@value": "autonomes Fahrzeug",
+          "@language": "de"
+        },
+        {
+          "@value": "autonomous vehicle",
+          "@language": "en"
+        },
+        {
+          "@value": "vehículo autónomo",
+          "@language": "es"
+        },
+        {
+          "@value": "véhicule autonome",
+          "@language": "fr"
+        },
+        {
+          "@value": "自動運転車",
+          "@language": "ja"
+        }
+      ],
+      "skos:altLabel": [
+        {
+          "@value": "robotaxi",
+          "@language": "en"
+        },
+        {
+          "@value": "robotaxi",
+          "@language": "fr"
+        }
+      ]
+    },
+    {
+      "@id": "urn:etalon:concept:aut:DisengagementEvent",
+      "@type": "skos:Concept",
+      "skos:inScheme": "urn:etalon:taxonomy:core-multilingual",
+      "skos:notation": "aut:DisengagementEvent",
+      "skos:prefLabel": [
+        {
+          "@value": "Übernahmeereignis",
+          "@language": "de"
+        },
+        {
+          "@value": "disengagement",
+          "@language": "en"
+        },
+        {
+          "@value": "désengagement",
+          "@language": "fr"
+        }
+      ]
+    },
+    {
+      "@id": "urn:etalon:concept:aut:OperationalDesignDomain",
+      "@type": "skos:Concept",
+      "skos:inScheme": "urn:etalon:taxonomy:core-multilingual",
+      "skos:notation": "aut:OperationalDesignDomain",
+      "skos:prefLabel": [
+        {
+          "@value": "Betriebsauslegungsbereich",
+          "@language": "de"
+        },
+        {
+          "@value": "operational design domain",
+          "@language": "en"
+        },
+        {
+          "@value": "domaine de conception opérationnelle",
+          "@language": "fr"
+        }
+      ],
+      "skos:altLabel": [
+        {
+          "@value": "ODD",
+          "@language": "en"
+        }
+      ]
+    },
+    {
+      "@id": "urn:etalon:concept:aut:RemoteTaxiDriver",
+      "@type": "skos:Concept",
+      "skos:inScheme": "urn:etalon:taxonomy:core-multilingual",
+      "skos:notation": "aut:RemoteTaxiDriver",
+      "skos:prefLabel": [
+        {
+          "@value": "Fernsteuerungs-Taxifahrer",
+          "@language": "de"
+        },
+        {
+          "@value": "remote taxi driver",
+          "@language": "en"
+        },
+        {
+          "@value": "conductor remoto de taxi",
+          "@language": "es"
+        },
+        {
+          "@value": "télé-conducteur de taxi",
+          "@language": "fr"
+        },
+        {
+          "@value": "遠隔タクシードライバー",
+          "@language": "ja"
+        }
+      ],
+      "skos:altLabel": [
+        {
+          "@value": "tele-operator",
+          "@language": "en"
+        },
+        {
+          "@value": "télé-conducteur",
+          "@language": "fr"
+        },
+        {
+          "@value": "télé-pilote robotaxi",
+          "@language": "fr"
+        }
+      ]
+    },
+    {
+      "@id": "urn:etalon:concept:bnk:CoreBankingLedger",
+      "@type": "skos:Concept",
+      "skos:inScheme": "urn:etalon:taxonomy:core-multilingual",
+      "skos:notation": "bnk:CoreBankingLedger",
+      "skos:prefLabel": [
+        {
+          "@value": "Kernbank-Hauptbuch",
+          "@language": "de"
+        },
+        {
+          "@value": "core banking ledger",
+          "@language": "en"
+        },
+        {
+          "@value": "grand livre bancaire",
+          "@language": "fr"
+        }
+      ]
+    },
+    {
+      "@id": "urn:etalon:concept:core:Contract",
+      "@type": "skos:Concept",
+      "skos:inScheme": "urn:etalon:taxonomy:core-multilingual",
+      "skos:notation": "core:Contract",
+      "skos:prefLabel": [
+        {
+          "@value": "Vertrag",
+          "@language": "de"
+        },
+        {
+          "@value": "contract",
+          "@language": "en"
+        },
+        {
+          "@value": "contrato",
+          "@language": "es"
+        },
+        {
+          "@value": "contrat",
+          "@language": "fr"
+        },
+        {
+          "@value": "契約",
+          "@language": "ja"
+        }
+      ]
+    },
+    {
+      "@id": "urn:etalon:concept:core:DeploymentBinding",
+      "@type": "skos:Concept",
+      "skos:inScheme": "urn:etalon:taxonomy:core-multilingual",
+      "skos:notation": "core:DeploymentBinding",
+      "skos:prefLabel": [
+        {
+          "@value": "deployment provisioning",
+          "@language": "en"
+        },
+        {
+          "@value": "provisionnement applicatif",
+          "@language": "fr"
+        }
+      ],
+      "skos:altLabel": [
+        {
+          "@value": "provision",
+          "@language": "fr"
+        }
+      ]
+    },
+    {
+      "@id": "urn:etalon:concept:core:EnterpriseGroup",
+      "@type": "skos:Concept",
+      "skos:inScheme": "urn:etalon:taxonomy:core-multilingual",
+      "skos:notation": "core:EnterpriseGroup",
+      "skos:prefLabel": [
+        {
+          "@value": "Unternehmensgruppe",
+          "@language": "de"
+        },
+        {
+          "@value": "enterprise group",
+          "@language": "en"
+        },
+        {
+          "@value": "grupo empresarial",
+          "@language": "es"
+        },
+        {
+          "@value": "groupe d'entreprises",
+          "@language": "fr"
+        },
+        {
+          "@value": "企業グループ",
+          "@language": "ja"
+        }
+      ]
+    },
+    {
+      "@id": "urn:etalon:concept:core:HumanInTheLoop",
+      "@type": "skos:Concept",
+      "skos:inScheme": "urn:etalon:taxonomy:core-multilingual",
+      "skos:notation": "core:HumanInTheLoop",
+      "skos:prefLabel": [
+        {
+          "@value": "Mensch in der Schleife",
+          "@language": "de"
+        },
+        {
+          "@value": "human in the loop",
+          "@language": "en"
+        },
+        {
+          "@value": "humano en el circuito",
+          "@language": "es"
+        },
+        {
+          "@value": "humain dans la boucle",
+          "@language": "fr"
+        },
+        {
+          "@value": "ヒューマン・イン・ザ・ループ",
+          "@language": "ja"
+        }
+      ]
+    },
+    {
+      "@id": "urn:etalon:concept:core:Incident",
+      "@type": "skos:Concept",
+      "skos:inScheme": "urn:etalon:taxonomy:core-multilingual",
+      "skos:notation": "core:Incident",
+      "skos:prefLabel": [
+        {
+          "@value": "Vorfall",
+          "@language": "de"
+        },
+        {
+          "@value": "incident",
+          "@language": "en"
+        },
+        {
+          "@value": "incidente",
+          "@language": "es"
+        },
+        {
+          "@value": "incident",
+          "@language": "fr"
+        },
+        {
+          "@value": "インシデント",
+          "@language": "ja"
+        }
+      ]
+    },
+    {
+      "@id": "urn:etalon:concept:core:LegalEntity",
+      "@type": "skos:Concept",
+      "skos:inScheme": "urn:etalon:taxonomy:core-multilingual",
+      "skos:notation": "core:LegalEntity",
+      "skos:prefLabel": [
+        {
+          "@value": "Rechtsträger",
+          "@language": "de"
+        },
+        {
+          "@value": "legal entity",
+          "@language": "en"
+        },
+        {
+          "@value": "entidad jurídica",
+          "@language": "es"
+        },
+        {
+          "@value": "entité juridique",
+          "@language": "fr"
+        },
+        {
+          "@value": "法人",
+          "@language": "ja"
+        }
+      ],
+      "skos:altLabel": [
+        {
+          "@value": "personne morale",
+          "@language": "fr"
+        }
+      ]
+    },
+    {
+      "@id": "urn:etalon:concept:ins:AssistanceDispatch",
+      "@type": "skos:Concept",
+      "skos:inScheme": "urn:etalon:taxonomy:core-multilingual",
+      "skos:notation": "ins:AssistanceDispatch",
+      "skos:prefLabel": [
+        {
+          "@value": "Hilfseinsatz",
+          "@language": "de"
+        },
+        {
+          "@value": "assistance dispatch",
+          "@language": "en"
+        },
+        {
+          "@value": "despacho de asistencia",
+          "@language": "es"
+        },
+        {
+          "@value": "intervention d'assistance",
+          "@language": "fr"
+        }
+      ]
+    },
+    {
+      "@id": "urn:etalon:concept:ins:AssistanceService",
+      "@type": "skos:Concept",
+      "skos:inScheme": "urn:etalon:taxonomy:core-multilingual",
+      "skos:notation": "ins:AssistanceService",
+      "skos:prefLabel": [
+        {
+          "@value": "Pannenhilfe",
+          "@language": "de"
+        },
+        {
+          "@value": "roadside assistance",
+          "@language": "en"
+        },
+        {
+          "@value": "asistencia en carretera",
+          "@language": "es"
+        },
+        {
+          "@value": "assistance dépannage",
+          "@language": "fr"
+        },
+        {
+          "@value": "ロードアシスタンス",
+          "@language": "ja"
+        }
+      ],
+      "skos:altLabel": [
+        {
+          "@value": "AV roadside assistance",
+          "@language": "en"
+        },
+        {
+          "@value": "dépannage véhicule autonome",
+          "@language": "fr"
+        }
+      ]
+    },
+    {
+      "@id": "urn:etalon:concept:ins:InsuranceClaim",
+      "@type": "skos:Concept",
+      "skos:inScheme": "urn:etalon:taxonomy:core-multilingual",
+      "skos:notation": "ins:InsuranceClaim",
+      "skos:prefLabel": [
+        {
+          "@value": "Schadenfall",
+          "@language": "de"
+        },
+        {
+          "@value": "insurance claim",
+          "@language": "en"
+        },
+        {
+          "@value": "siniestro",
+          "@language": "es"
+        },
+        {
+          "@value": "sinistre",
+          "@language": "fr"
+        },
+        {
+          "@value": "保険金請求",
+          "@language": "ja"
+        }
+      ],
+      "skos:altLabel": [
+        {
+          "@value": "claim",
+          "@language": "en"
+        },
+        {
+          "@value": "dossier de sinistre",
+          "@language": "fr"
+        }
+      ]
+    },
+    {
+      "@id": "urn:etalon:concept:ins:InsuranceClaimNotice",
+      "@type": "skos:Concept",
+      "skos:inScheme": "urn:etalon:taxonomy:core-multilingual",
+      "skos:notation": "ins:InsuranceClaimNotice",
+      "skos:prefLabel": [
+        {
+          "@value": "Schadensmeldung",
+          "@language": "de"
+        },
+        {
+          "@value": "insurance claim notice",
+          "@language": "en"
+        },
+        {
+          "@value": "aviso de siniestro",
+          "@language": "es"
+        },
+        {
+          "@value": "déclaration de sinistre",
+          "@language": "fr"
+        },
+        {
+          "@value": "事故通知",
+          "@language": "ja"
+        }
+      ],
+      "skos:altLabel": [
+        {
+          "@value": "loss notice",
+          "@language": "en"
+        }
+      ]
+    },
+    {
+      "@id": "urn:etalon:concept:ins:InsuranceLossEvent",
+      "@type": "skos:Concept",
+      "skos:inScheme": "urn:etalon:taxonomy:core-multilingual",
+      "skos:notation": "ins:InsuranceLossEvent",
+      "skos:prefLabel": [
+        {
+          "@value": "Schadenereignis",
+          "@language": "de"
+        },
+        {
+          "@value": "insurance loss event",
+          "@language": "en"
+        },
+        {
+          "@value": "événement dommageable",
+          "@language": "fr"
+        }
+      ]
+    },
+    {
+      "@id": "urn:etalon:concept:ins:InsurancePolicy",
+      "@type": "skos:Concept",
+      "skos:inScheme": "urn:etalon:taxonomy:core-multilingual",
+      "skos:notation": "ins:InsurancePolicy",
+      "skos:prefLabel": [
+        {
+          "@value": "Versicherungspolice",
+          "@language": "de"
+        },
+        {
+          "@value": "insurance policy",
+          "@language": "en"
+        },
+        {
+          "@value": "póliza de seguro",
+          "@language": "es"
+        },
+        {
+          "@value": "police d'assurance",
+          "@language": "fr"
+        },
+        {
+          "@value": "保険証券",
+          "@language": "ja"
+        }
+      ],
+      "skos:altLabel": [
+        {
+          "@value": "policy",
+          "@language": "en"
+        },
+        {
+          "@value": "contrat d'assurance",
+          "@language": "fr"
+        },
+        {
+          "@value": "police",
+          "@language": "fr"
+        }
+      ]
+    },
+    {
+      "@id": "urn:etalon:concept:ins:ReserveBucket",
+      "@type": "skos:Concept",
+      "skos:inScheme": "urn:etalon:taxonomy:core-multilingual",
+      "skos:notation": "ins:ReserveBucket",
+      "skos:prefLabel": [
+        {
+          "@value": "Deckungsrückstellung",
+          "@language": "de"
+        },
+        {
+          "@value": "technical reserve",
+          "@language": "en"
+        },
+        {
+          "@value": "reserva técnica",
+          "@language": "es"
+        },
+        {
+          "@value": "provision technique",
+          "@language": "fr"
+        },
+        {
+          "@value": "責任準備金",
+          "@language": "ja"
+        }
+      ],
+      "skos:altLabel": [
+        {
+          "@value": "provision",
+          "@language": "fr"
+        }
+      ]
+    },
+    {
+      "@id": "urn:etalon:concept:ins:UnderwritingProduct",
+      "@type": "skos:Concept",
+      "skos:inScheme": "urn:etalon:taxonomy:core-multilingual",
+      "skos:notation": "ins:UnderwritingProduct",
+      "skos:prefLabel": [
+        {
+          "@value": "Eingebettetes Versicherungsprodukt",
+          "@language": "de"
+        },
+        {
+          "@value": "embedded insurance product",
+          "@language": "en"
+        },
+        {
+          "@value": "producto de seguro embebido",
+          "@language": "es"
+        },
+        {
+          "@value": "produit d'assurance embarquée",
+          "@language": "fr"
+        },
+        {
+          "@value": "組込型保険商品",
+          "@language": "ja"
+        }
+      ],
+      "skos:altLabel": [
+        {
+          "@value": "insurance-as-a-service product",
+          "@language": "en"
+        },
+        {
+          "@value": "assurance embarquée flotte autonome",
+          "@language": "fr"
+        },
+        {
+          "@value": "Eingebettete Flottenversicherung",
+          "@language": "de"
+        }
+      ]
+    },
+    {
+      "@id": "urn:etalon:concept:pwr:Substation",
+      "@type": "skos:Concept",
+      "skos:inScheme": "urn:etalon:taxonomy:core-multilingual",
+      "skos:notation": "pwr:Substation",
+      "skos:prefLabel": [
+        {
+          "@value": "Umspannwerk",
+          "@language": "de"
+        },
+        {
+          "@value": "substation",
+          "@language": "en"
+        },
+        {
+          "@value": "poste électrique",
+          "@language": "fr"
+        }
+      ]
+    },
+    {
+      "@id": "urn:etalon:concept:spc:Constellation",
+      "@type": "skos:Concept",
+      "skos:inScheme": "urn:etalon:taxonomy:core-multilingual",
+      "skos:notation": "spc:Constellation",
+      "skos:prefLabel": [
+        {
+          "@value": "Satellitenkonstellation",
+          "@language": "de"
+        },
+        {
+          "@value": "satellite constellation",
+          "@language": "en"
+        },
+        {
+          "@value": "constellation satellitaire",
+          "@language": "fr"
+        }
+      ]
+    }
+  ]
+}
